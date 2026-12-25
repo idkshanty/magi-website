@@ -182,6 +182,7 @@ nav.querySelectorAll("button").forEach(button => {
   button.addEventListener("click", () => {
     nav.classList.remove("open");
     if (button.id === "post-btn") openPost();
+    else if (button.id === "stories-btn") location.href = "stories.html";
     else document.getElementById("bubble-text").textContent = button.textContent + " is coming soon!";
   });
 });
@@ -194,3 +195,19 @@ if (location.hash === "#home") {
   document.getElementById("mailbox").classList.add("show");
   document.getElementById("bubble-text").textContent = "Welcome back!";
 }
+
+// days apart, counted from the last time we saw each other
+const lastSeen = new Date(2026, 0, 11); // 11 January 2026 (months start at 0)
+
+function updateApart() {
+  const now = new Date();
+  // compare calendar dates, so daylight saving can't shift the count
+  const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const two = n => String(n).padStart(2, "0");
+  document.getElementById("apart-days").textContent = (day(now) - day(lastSeen)) / 86400000;
+  document.getElementById("apart-clock").textContent =
+    `${two(now.getHours())}h ${two(now.getMinutes())}m ${two(now.getSeconds())}s`;
+}
+
+updateApart();
+setInterval(updateApart, 1000);

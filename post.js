@@ -55,6 +55,7 @@ nav.querySelectorAll("button").forEach(button => {
   button.addEventListener("click", () => {
     if (button.id === "mini-btn") location.href = "mini.html";
     else if (button.id === "post-btn") nav.classList.remove("open"); // already here
+    else if (button.id === "stories-btn") location.href = "stories.html";
     else button.textContent = "Coming soon!";
   });
 });

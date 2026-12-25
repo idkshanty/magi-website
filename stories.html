@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mini.css">
+  <style>#guide { width: min(320px, 100% - 16px); }</style>
+</head>
+<body>
+  <button id="menu-btn" aria-label="Open menu">☰</button>
+  <nav id="side-nav">
+    <button id="post-btn">📮 Post Office</button>
+    <button id="mini-btn">🎮 Mini games</button>
+    <button id="stories-btn">📖 Stories</button>
+    <button>🚧 Area under maintenance</button>
+  </nav>
+
+  <a href="MagiHTML.html#home">← Back home</a>
+  <h1>📖 Stories</h1>
+
+  <div id="guide" hidden>
+    <div id="guide-bubble"></div>
+    <img src="head.png" alt="Shanty">
+    <svg viewBox="0 0 100 120">
+      <rect x="40" y="0" width="20" height="18" fill="#a86b4c"/>
+      <path d="M32 14 L8 55 M68 14 L92 55" stroke="#a86b4c" stroke-width="9" stroke-linecap="round"/>
+      <rect x="28" y="12" width="44" height="55" rx="14" fill="#c9184a"/>
+      <path d="M40 66 L36 108 M60 66 L64 108" stroke="#33415c" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="32" cy="113" rx="13" ry="6" fill="#222"/>
+      <ellipse cx="68" cy="113" rx="13" ry="6" fill="#222"/>
+    </svg>
+  </div>
+
+  <script src="stories.js"></script>
+</body>
+</html>

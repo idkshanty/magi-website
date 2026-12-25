@@ -72,8 +72,10 @@
     row++;
     guess = "";
     over = won || row === tries;
-    if (won) message.textContent = "You got it!! 💗";
-    else if (over) message.textContent = `It was ${answer}`;
+    if (won) {
+      message.textContent = "You got it!! 💗";
+      solved("wordle");
+    } else if (over) message.textContent = `It was ${answer}`;
     document.getElementById("wd-again").hidden = !over;
   }
 

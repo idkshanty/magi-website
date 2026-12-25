@@ -1,7 +1,6 @@
 // Shantys Crossword
 const words = [
   { answer: "BROWNIE",    row: 1,  col: 0,  dir: "across", clue: "One of Magi's fav desserts from Chic" },
-  { answer: "MJ",         row: 4,  col: 0,  dir: "across", clue: "The fictional character Maria relates to due to similar initials" },
   { answer: "BALI",       row: 6,  col: 2,  dir: "across", clue: "The vacation spot that was initially planned for the couple when in Malaysia" },
   { answer: "ALEJANDRO",  row: 7,  col: 5,  dir: "across", clue: "The Cuban rat that shouldn't be following you because he likes you and that is not cool" },
   { answer: "ANDREA",     row: 12, col: 7,  dir: "across", clue: "The name of the Italian place's owner who is from Rome" },
@@ -93,6 +92,7 @@ Object.values(cells).forEach(cell => {
     if (cell.input.value) step(cell, 1);
     if (Object.values(cells).every(c => c.input.value === c.letter)) {
       message.textContent = "You solved it!! Shanty is so proud of you 💗";
+      solved("crossword");
     }
   });
 

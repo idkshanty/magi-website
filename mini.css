@@ -136,7 +136,7 @@ h1 {
 #games button:active { transform: scale(0.97); }
 
 /* crossword */
-body.playing #guide { display: none; }
+body.playing #guide:not(.finale) { display: none; }
 
 #crossword button {
   padding: 10px 14px;
