@@ -19,9 +19,18 @@
   <a href="MagiHTML.html#home">← Back home</a>
   <h1>🎮 Mini games</h1>
   <div id="games">
-  <button>🟩 Shantys Wordle</button>
+  <button id="wordle-btn">🟩 Shantys Wordle</button>
   <button id="crossword-btn">✏️ Shantys Crossword</button>
 </div>
+
+  <section id="wordle" hidden>
+    <button id="wd-back">← Back to games</button>
+    <p>Clue: it's a name 👀</p>
+    <div id="wd-board"></div>
+    <p id="wd-message" role="status"></p>
+    <button id="wd-again" hidden>Play again</button>
+    <div id="wd-keys"></div>
+  </section>
 
   <section id="crossword" hidden>
     <button id="cw-back">← Back to games</button>
@@ -52,5 +61,6 @@
 
   <script src="mini.js"></script>
   <script src="crossword.js"></script>
+  <script src="wordle.js"></script>
 </body>
 </html>
