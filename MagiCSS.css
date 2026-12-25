@@ -423,3 +423,30 @@ h1, .card h2, .logo, .me-title {
   color: #800f2f;
   font: inherit;
 }
+
+/* days apart counter */
+#apart {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#apart strong {
+  font-size: 22px;
+  line-height: 1.1;
+  color: #c9184a;
+}
+
+@media (max-width: 420px) {
+  .me-title { font-size: 34px; }
+}
