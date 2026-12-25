@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>magi.io</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="MagiCSS.css?v=7">
+</head>
+<body>
+  <div id="me">
+    <div id="scene" aria-hidden="true">
+      <svg viewBox="20 15 360 285">
+        <!-- crooked chimney -->
+        <g transform="rotate(12 286 150)">
+          <rect x="270" y="80" width="32" height="70" fill="#6b3838"/>
+          <rect x="264" y="70" width="44" height="18" rx="9" fill="#fff"/>
+        </g>
+        <!-- walls and roof -->
+        <rect x="70" y="160" width="260" height="140" fill="#8c5149"/>
+        <polygon points="60,165 200,55 340,165" fill="#4a272e"/>
+        <!-- snow on the roof -->
+        <path d="M200 28 L370 160 Q372 182 350 178 Q335 198 316 165 Q298 172 285 147 Q265 150 250 122 Q232 128 200 92 Q172 130 150 122 Q138 154 115 147 Q102 176 84 165 Q65 198 50 178 Q28 182 30 160 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+        <!-- hole in the roof with a broken beam -->
+        <polygon points="236,100 252,92 258,108 280,106 272,130 258,122 244,128" fill="#1d1016"/>
+        <path d="M240 126 L270 100" stroke="#8a6242" stroke-width="6"/>
+        <!-- doorway and crooked door -->
+        <rect x="175" y="220" width="50" height="80" fill="#160d10"/>
+        <rect x="178" y="224" width="46" height="74" rx="4" fill="#4a2a22" transform="rotate(7 201 261)"/>
+        <circle cx="213" cy="265" r="4" fill="#b8995a"/>
+        <!-- boarded window -->
+        <rect x="97" y="205" width="50" height="45" fill="#ffd166" stroke="#4a2a22" stroke-width="5"/>
+        <path d="M90 212 L154 240 M92 248 L152 208" stroke="#8a6242" stroke-width="10"/>
+        <!-- smashed window -->
+        <rect x="253" y="205" width="50" height="45" fill="#161c33" stroke="#4a2a22" stroke-width="5"/>
+        <path d="M253 205 L272 214 L262 226 Z M303 250 L280 244 L294 228 Z M303 205 L292 218 L287 205 Z" fill="#b9d4ee"/>
+        <!-- cracks -->
+        <path d="M82 170 l14 20 -9 13 13 19 M320 298 l-13 -20 9 -12 -11 -18 M160 170 l-6 14 10 9 -5 15" fill="none" stroke="#3a1f1c" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <button id="menu-btn" aria-label="Open menu">☰</button>
+<nav id="side-nav">
+  <button id="post-btn">📮 Post Office</button>
+  <button>🎮 Mini games</button>
+  <button>📖 Stories</button>
+  <button>🚧 Area under maintenance</button>
+</nav>
+
+    <div class="me-title">magi.io 🌸</div>
+    <div id="bubble"><span id="bubble-text"></span></div>
+    <img id="head" src="head.png" alt="my head">
+    <svg id="body" viewBox="0 0 100 120">
+      <rect x="40" y="0" width="20" height="18" fill="#a86b4c"/>
+      <path d="M32 14 L8 55 M68 14 L92 55" stroke="#a86b4c" stroke-width="9" stroke-linecap="round"/>
+      <rect x="28" y="12" width="44" height="55" rx="14" fill="#c9184a"/>
+      <path d="M40 66 L36 108 M60 66 L64 108" stroke="#33415c" stroke-width="13" stroke-linecap="round"/>
+      <ellipse cx="32" cy="113" rx="13" ry="6" fill="#222"/>
+      <ellipse cx="68" cy="113" rx="13" ry="6" fill="#222"/>
+      <text x="50" y="45" font-size="20" text-anchor="middle">❤️</text>
+    </svg>
+
+    <button id="mailbox" aria-label="Open the mail">
+  <svg viewBox="-10 0 110 130">
+    <!-- post and snow -->
+    <rect x="44" y="70" width="12" height="56" fill="#8a6242"/>
+    <ellipse cx="50" cy="125" rx="24" ry="5" fill="#fff"/>
+    <!-- flag -->
+    <path d="M78 45 V8 H94 V20 H78" fill="#ffd166" stroke="#ffd166" stroke-width="4"/>
+    <!-- box -->
+    <path d="M20 75 V45 Q20 22 45 22 H70 Q92 22 92 45 V75 Z" fill="#c9184a"/>
+    <path d="M8 75 V45 Q8 22 26 22 Q44 22 44 45 V75 Z" fill="#a4133c"/>
+    <rect x="12" y="40" width="28" height="7" rx="3" fill="#160d10"/>
+    <!-- letter hanging out -->
+    <g id="letter">
+      <g transform="rotate(-12 24 56)">
+        <rect x="4" y="44" width="38" height="25" fill="#fff" stroke="#800f2f" stroke-width="1.5"/>
+        <path d="M4 44 L23 58 L42 44" fill="none" stroke="#800f2f" stroke-width="1.5"/>
+        <text x="23" y="65" font-size="10" text-anchor="middle">❤️</text>
+      </g>
+    </g>
+    <!-- snow on top -->
+    <path d="M14 30 Q24 19 45 21 H70 Q82 21 88 31" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<div id="post">
+  <button id="post-back">← Back</button>
+  <h1>📮 Post Office</h1>
+  <div class="card">You've got mail! 💌</div>
+</div>
+
+    <div id="girl">
+      <div id="girl-bubble"></div>
+      <img id="girl-head" src="girl.png" alt="girl's head">
+      <svg id="girl-body" viewBox="0 0 100 100">
+        <rect x="42" y="0" width="16" height="16" fill="#e8b49a"/>
+        <path d="M36 14 L14 48 M64 14 L86 48" stroke="#e8b49a" stroke-width="8" stroke-linecap="round"/>
+        <path d="M36 10 H64 L80 68 H20 Z" fill="#7ba7d9"/>
+        <path d="M40 68 V92 M60 68 V92" stroke="#e8b49a" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="38" cy="95" rx="10" ry="5" fill="#222"/>
+        <ellipse cx="62" cy="95" rx="10" ry="5" fill="#222"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="lock">
+    <p class="lock-text">Enter our password, you should know this ;)</p>
+    <div id="dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div id="keypad"></div>
+  </div>
+
+  <div id="splash">
+    <div class="heart">💗</div>
+    <div class="logo">magi.io</div>
+    <p>Tailor made by Shanty just for You</p>
+  </div>
+
+  <main>
+    <h1>Magi.io 🌸</h1>
+    <div id="list"></div>
+  </main>
+
+  <script src="events.js"></script>
+  <script src="MagiJS.js?v=7"></script>
+</body>
+</html>

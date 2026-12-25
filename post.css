@@ -1,0 +1,128 @@
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-family: "Trebuchet MS", sans-serif;
+  text-align: center;
+  color: #800f2f;
+  background: repeating-linear-gradient(90deg, #a9744f 0 60px, #9c6844 60px 62px);
+}
+
+a {
+  display: block;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  text-decoration: none;
+}
+
+h1 {
+  font-family: "Pacifico", cursive;
+  font-weight: normal;
+  color: white;
+}
+
+#letters {
+  max-width: 420px;
+  margin: auto;
+}
+
+#letters button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 20px;
+  border: 2px solid #800f2f;
+  border-radius: 8px;
+  background: #fff8f0;
+  color: #800f2f;
+  font: inherit;
+}
+
+#guide {
+  position: fixed;
+  right: 8px;
+  bottom: 0;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#guide[hidden] { display: none; }
+
+#guide-bubble {
+  width: 100%;
+  min-height: 90px;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: white;
+  color: #800f2f;
+}
+
+#guide img {
+  height: 18vh;
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1vh;
+}
+
+#guide svg {
+  height: 10vh;
+  transform: translateX(-1.6vh);
+}
+
+body { padding-top: 70px; } /* so Back home isn't under the menu button */
+
+#menu-btn {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 11;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  font-size: 22px;
+}
+
+#side-nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 72px 12px 12px;
+  box-sizing: border-box;
+  background: #ffe5ec;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.4s, visibility 0.4s;
+}
+
+#side-nav.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+#side-nav button {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  font: inherit;
+  text-align: left;
+}
+

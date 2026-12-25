@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 70px 20px 20px;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", sans-serif;
+  text-align: center;
+  background: linear-gradient(160deg, #0b1437, #2b3a73);
+  color: white;
+}
+
+a {
+  display: block;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  text-decoration: none;
+}
+
+h1 {
+  font-family: "Pacifico", cursive;
+  font-weight: normal;
+}
+
+.card {
+  max-width: 420px;
+  margin: 0 auto 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: white;
+  color: #800f2f;
+}
+
+/* menu */
+#menu-btn {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 11;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  font-size: 22px;
+}
+
+#side-nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 72px 12px 12px;
+  background: #ffe5ec;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.4s, visibility 0.4s;
+}
+
+#side-nav.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+#side-nav button {
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  font: inherit;
+  text-align: left;
+}
+
+/* tour guide shant */
+#guide {
+  position: fixed;
+  right: 8px;
+  bottom: 0;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#guide[hidden] { display: none; }
+
+#guide-bubble {
+  width: 100%;
+  min-height: 90px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background: white;
+  color: #800f2f;
+}
+
+#guide img {
+  height: 18vh;
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1vh;
+}
+
+#guide svg {
+  height: 10vh;
+  transform: translateX(-1.6vh);
+}
+
+#games button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 16px;
+  padding: 22px;
+  border: none;
+  border-radius: 24px;
+  background: white;
+  color: #800f2f;
+  font-family: "Pacifico", cursive;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#games button:active { transform: scale(0.97); }
