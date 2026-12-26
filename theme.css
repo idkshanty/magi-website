@@ -247,3 +247,17 @@ body.playing h1, body.playing > a { display: none; }
 #shop #pay:disabled { opacity: 0.45; cursor: default; }
 #shop #checkout-back { padding: 10px; background: #ffe5ec; }
 
+/* the Lounge link looks like the other menu buttons */
+#side-nav a {
+  display: block;
+  width: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: none;
+}
+
