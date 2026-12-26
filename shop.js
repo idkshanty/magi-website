@@ -26,7 +26,7 @@
     } catch {}
   }
 
-  const icons = { cap: "0 0 100 70", shirt: "5 5 90 66", underwear: "22 50 56 34", pants: "20 54 60 58", shoes: "15 92 70 30" };
+  const icons = { cap: "0 0 100 70", bow: "52 14 48 40", shirt: "5 5 90 66", underwear: "22 50 56 34", pants: "20 54 60 58", shoes: "15 92 70 30" };
 
   function render() {
     // peek under the pants while picking underwear
@@ -49,7 +49,7 @@
       total() ? `Lets check out ($${total()})` : "Lets check out";
   }
 
-  ["cap", "shirt", "underwear", "pants", "shoes"].forEach(s => {
+  ["cap", "bow", "shirt", "underwear", "pants", "shoes"].forEach(s => {
     const tab = document.createElement("button");
     tab.dataset.slot = s;
     tab.textContent = s[0].toUpperCase() + s.slice(1);
@@ -62,7 +62,7 @@
   });
 
   document.getElementById("shop-strip").addEventListener("click", () => {
-    Object.assign(trying, { cap: "none", shirt: "none", pants: "none", shoes: "none" });
+    Object.assign(trying, { cap: "none", bow: "none", shirt: "none", pants: "none", shoes: "none" });
     save();
     render();
   });

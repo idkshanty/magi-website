@@ -198,7 +198,7 @@ body.playing h1, body.playing > a { display: none; }
   box-shadow: 0 -4px 16px rgba(60, 0, 25, 0.15);
 }
 #shop-tabs { display: flex; gap: 4px; }
-#shop-tabs button { flex: 1; padding: 8px 0; font-size: 12px; }
+#shop-tabs button { flex: 1 1 auto; padding: 8px 0; font-size: 11px; }
 #shop button.on { background: #c9184a; color: white; }
 
 #shop-options { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
