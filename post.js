@@ -7,12 +7,8 @@ async function guideSays(lines) {
   document.body.style.paddingBottom = "60vh"; // room to scroll past him
 
   for (const line of lines) {
-    bubble.textContent = "";
-    for (const letter of line) {
-      bubble.textContent += letter;
-      await wait(50);
-    }
-    await wait(2500);
+    bubble.textContent = line;
+    await wait(Math.max(3000, line.length * 50)); // time to read
   }
 }
 

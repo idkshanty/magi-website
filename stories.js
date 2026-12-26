@@ -6,12 +6,8 @@ async function guideSays(lines) {
   document.getElementById("guide").hidden = false;
 
   for (const [i, line] of lines.entries()) {
-    bubble.textContent = "";
-    for (const letter of line) {
-      bubble.textContent += letter;
-      await wait(50);
-    }
-    if (i < lines.length - 1) await wait(2500); // time to read
+    bubble.textContent = line;
+    if (i < lines.length - 1) await wait(Math.max(3000, line.length * 50)); // time to read
   }
 }
 

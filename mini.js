@@ -1,31 +1,13 @@
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
-async function guideSays(line) {
-  const guide = document.getElementById("guide");
-  const bubble = document.getElementById("guide-bubble");
-  guide.hidden = false;
-
-  for (const letter of line) {
-    bubble.textContent += letter;
-    await wait(50);
-  }
-
-  await wait(2500);
-  guide.hidden = true; // he leaves
-}
-
 async function guideSays(lines) {
   const guide = document.getElementById("guide");
   const bubble = document.getElementById("guide-bubble");
   guide.hidden = false;
 
   for (const line of lines) {
-    bubble.textContent = "";
-    for (const letter of line) {
-      bubble.textContent += letter;
-      await wait(50);
-    }
-    await wait(2500);
+    bubble.textContent = line;
+    await wait(Math.max(3000, line.length * 50)); // time to read
   }
   guide.hidden = true; // he leaves
 }
