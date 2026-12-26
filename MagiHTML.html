@@ -5,37 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>magi.io</title>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="MagiCSS.css?v=9">
+  <link rel="stylesheet" href="MagiCSS.css?v=10">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <div id="me">
     <div id="scene" aria-hidden="true">
-      <svg viewBox="20 15 360 285">
-        <!-- crooked chimney -->
-        <g transform="rotate(12 286 150)">
-          <rect x="270" y="80" width="32" height="70" fill="#6b3838"/>
-          <rect x="264" y="70" width="44" height="18" rx="9" fill="#fff"/>
-        </g>
-        <!-- walls and roof -->
-        <rect x="70" y="160" width="260" height="140" fill="#8c5149"/>
-        <polygon points="60,165 200,55 340,165" fill="#4a272e"/>
-        <!-- snow on the roof -->
-        <path d="M200 28 L370 160 Q372 182 350 178 Q335 198 316 165 Q298 172 285 147 Q265 150 250 122 Q232 128 200 92 Q172 130 150 122 Q138 154 115 147 Q102 176 84 165 Q65 198 50 178 Q28 182 30 160 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-        <!-- hole in the roof with a broken beam -->
-        <polygon points="236,100 252,92 258,108 280,106 272,130 258,122 244,128" fill="#1d1016"/>
-        <path d="M240 126 L270 100" stroke="#8a6242" stroke-width="6"/>
-        <!-- doorway and crooked door -->
-        <rect x="175" y="220" width="50" height="80" fill="#160d10"/>
-        <rect x="178" y="224" width="46" height="74" rx="4" fill="#4a2a22" transform="rotate(7 201 261)"/>
-        <circle cx="213" cy="265" r="4" fill="#b8995a"/>
-        <!-- boarded window -->
-        <rect x="97" y="205" width="50" height="45" fill="#ffd166" stroke="#4a2a22" stroke-width="5"/>
-        <path d="M90 212 L154 240 M92 248 L152 208" stroke="#8a6242" stroke-width="10"/>
-        <!-- smashed window -->
-        <rect x="253" y="205" width="50" height="45" fill="#161c33" stroke="#4a2a22" stroke-width="5"/>
-        <path d="M253 205 L272 214 L262 226 Z M303 250 L280 244 L294 228 Z M303 205 L292 218 L287 205 Z" fill="#b9d4ee"/>
-        <!-- cracks -->
-        <path d="M82 170 l14 20 -9 13 13 19 M320 298 l-13 -20 9 -12 -11 -18 M160 170 l-6 14 10 9 -5 15" fill="none" stroke="#3a1f1c" stroke-width="3"/>
+      <svg viewBox="0 0 220 180">
+        <!-- chimney -->
+        <rect x="150" y="34" width="22" height="44" fill="#9b3d3d"/>
+        <rect x="146" y="28" width="30" height="10" rx="5" fill="#fff"/>
+        <!-- walls -->
+        <rect x="40" y="88" width="140" height="84" fill="#f3d9b1"/>
+        <polygon points="40,90 110,40 180,90" fill="#f3d9b1"/>
+        <!-- roof with snow on it -->
+        <path d="M20 95 L110 30 L200 95" fill="none" stroke="#8f2d3b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 87 L110 22 L200 87" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- round attic window -->
+        <circle cx="110" cy="72" r="12" fill="#ffd97a" stroke="#fff" stroke-width="4"/>
+        <rect x="52" y="112" width="34" height="32" rx="3" fill="#ffd97a" stroke="#fff" stroke-width="4"/>
+        <path d="M69 112 V144 M52 128 H86" stroke="#fff" stroke-width="3"/>
+        <rect x="134" y="112" width="34" height="32" rx="3" fill="#ffd97a" stroke="#fff" stroke-width="4"/>
+        <path d="M151 112 V144 M134 128 H168" stroke="#fff" stroke-width="3"/>
+        <!-- door with a wreath -->
+        <path d="M94 172 V128 Q94 114 110 114 Q126 114 126 128 V172 Z" fill="#8f2d3b"/>
+        <circle cx="110" cy="134" r="8" fill="none" stroke="#2f8f4e" stroke-width="5"/>
+        <circle cx="110" cy="142" r="3" fill="#ff4d4d"/>
+        <circle cx="119" cy="154" r="2.5" fill="#ffd23f"/>
+        <!-- snow at the bottom -->
+        <ellipse cx="110" cy="172" rx="92" ry="7" fill="#fff"/>
+        <!-- christmas lights -->
+        <path d="M24 92 L110 30 L196 92 M40 100 H180" fill="none" stroke="#1f4d35" stroke-width="1.5"/>
+        <circle cx="24" cy="92" r="7" fill="#ff4d4d" opacity="0.35"/><circle cx="24" cy="92" r="3.5" fill="#ff4d4d"/>
+        <circle cx="38" cy="82" r="7" fill="#ffd23f" opacity="0.35"/><circle cx="38" cy="82" r="3.5" fill="#ffd23f"/>
+        <circle cx="53" cy="71" r="7" fill="#4ade80" opacity="0.35"/><circle cx="53" cy="71" r="3.5" fill="#4ade80"/>
+        <circle cx="67" cy="61" r="7" fill="#4cc9f0" opacity="0.35"/><circle cx="67" cy="61" r="3.5" fill="#4cc9f0"/>
+        <circle cx="81" cy="51" r="7" fill="#ff70c0" opacity="0.35"/><circle cx="81" cy="51" r="3.5" fill="#ff70c0"/>
+        <circle cx="96" cy="40" r="7" fill="#ff4d4d" opacity="0.35"/><circle cx="96" cy="40" r="3.5" fill="#ff4d4d"/>
+        <circle cx="110" cy="30" r="7" fill="#ffd23f" opacity="0.35"/><circle cx="110" cy="30" r="3.5" fill="#ffd23f"/>
+        <circle cx="124" cy="40" r="7" fill="#4ade80" opacity="0.35"/><circle cx="124" cy="40" r="3.5" fill="#4ade80"/>
+        <circle cx="139" cy="51" r="7" fill="#4cc9f0" opacity="0.35"/><circle cx="139" cy="51" r="3.5" fill="#4cc9f0"/>
+        <circle cx="153" cy="61" r="7" fill="#ff70c0" opacity="0.35"/><circle cx="153" cy="61" r="3.5" fill="#ff70c0"/>
+        <circle cx="167" cy="71" r="7" fill="#ff4d4d" opacity="0.35"/><circle cx="167" cy="71" r="3.5" fill="#ff4d4d"/>
+        <circle cx="182" cy="82" r="7" fill="#ffd23f" opacity="0.35"/><circle cx="182" cy="82" r="3.5" fill="#ffd23f"/>
+        <circle cx="196" cy="92" r="7" fill="#4ade80" opacity="0.35"/><circle cx="196" cy="92" r="3.5" fill="#4ade80"/>
+        <circle cx="40" cy="100" r="7" fill="#ff4d4d" opacity="0.35"/><circle cx="40" cy="100" r="3.5" fill="#ff4d4d"/>
+        <circle cx="56" cy="100" r="7" fill="#ffd23f" opacity="0.35"/><circle cx="56" cy="100" r="3.5" fill="#ffd23f"/>
+        <circle cx="71" cy="100" r="7" fill="#4ade80" opacity="0.35"/><circle cx="71" cy="100" r="3.5" fill="#4ade80"/>
+        <circle cx="87" cy="100" r="7" fill="#4cc9f0" opacity="0.35"/><circle cx="87" cy="100" r="3.5" fill="#4cc9f0"/>
+        <circle cx="102" cy="100" r="7" fill="#ff70c0" opacity="0.35"/><circle cx="102" cy="100" r="3.5" fill="#ff70c0"/>
+        <circle cx="118" cy="100" r="7" fill="#ff4d4d" opacity="0.35"/><circle cx="118" cy="100" r="3.5" fill="#ff4d4d"/>
+        <circle cx="133" cy="100" r="7" fill="#ffd23f" opacity="0.35"/><circle cx="133" cy="100" r="3.5" fill="#ffd23f"/>
+        <circle cx="149" cy="100" r="7" fill="#4ade80" opacity="0.35"/><circle cx="149" cy="100" r="3.5" fill="#4ade80"/>
+        <circle cx="164" cy="100" r="7" fill="#4cc9f0" opacity="0.35"/><circle cx="164" cy="100" r="3.5" fill="#4cc9f0"/>
+        <circle cx="180" cy="100" r="7" fill="#ff70c0" opacity="0.35"/><circle cx="180" cy="100" r="3.5" fill="#ff70c0"/>
       </svg>
     </div>
 
@@ -102,6 +125,6 @@
   </main>
 
   <script src="events.js"></script>
-  <script src="MagiJS.js?v=9"></script>
+  <script src="MagiJS.js?v=10"></script>
 </body>
 </html>

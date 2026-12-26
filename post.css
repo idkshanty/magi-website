@@ -125,3 +125,9 @@ body { padding-top: 70px; } /* so Back home isn't under the menu button */
   text-align: left;
 }
 
+.empty {
+  padding: 20px;
+  border: 2px solid #800f2f;
+  border-radius: 8px;
+  background: #fff8f0;
+}

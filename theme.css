@@ -1,0 +1,85 @@
+/* shared polish for every page */
+@view-transition { navigation: auto; } /* soft fade between pages */
+
+button, input { font-family: inherit; }
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+
+button:active, a:active { transform: scale(0.95); }
+
+/* cards, bubbles and floating panels */
+.card, #bubble, #guide-bubble, #fund, #apart, .empty {
+  box-shadow: 0 6px 18px rgba(60, 0, 25, 0.18);
+}
+
+a, #menu-btn, #games button, #crossword > button, #wd-back, #wd-again {
+  box-shadow: 0 3px 10px rgba(60, 0, 25, 0.16);
+}
+
+#games button {
+  border-radius: 16px;
+  font-weight: bold;
+}
+
+#post-btn, #mini-btn, #stories-btn, #side-nav button {
+  font-size: 15px;
+}
+
+.empty, .card { border-radius: 18px; }
+
+/* little tail so the speech bubble points down at him */
+#bubble { position: relative; }
+
+#bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  margin-left: -10px;
+  border: 10px solid transparent;
+  border-bottom: 0;
+  border-top-color: white;
+}
+
+/* side menu slides in */
+#side-nav {
+  border-radius: 0 20px 20px 0;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+
+#side-nav.open { box-shadow: 8px 0 30px rgba(60, 0, 25, 0.25); }
+
+/* top row on the home page: same height for all of it */
+#menu-btn { border-radius: 14px; }
+
+#apart, #fund { border-radius: 14px; }
+
+#fund-fill {
+  border-radius: 7px;
+  background: linear-gradient(90deg, #ff8fab, #c9184a);
+  transition: width 0.3s ease;
+}
+
+#keypad button { box-shadow: 0 4px 12px rgba(128, 15, 47, 0.18); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  @view-transition { navigation: none; }
+}
+
+/* keep the open menu above everything on the home page */
+#side-nav { z-index: 10; }
+#menu-btn { z-index: 11; }
+
+/* more room while playing, so the Wordle keyboard fits on a phone */
+body.playing h1, body.playing > a { display: none; }
+#wd-board { width: 100%; max-width: min(330px, 38vh); }
