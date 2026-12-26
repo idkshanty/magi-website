@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini games</title>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="mini.css">
+  <link rel="stylesheet" href="mini.css?v=2">
   <link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
@@ -29,7 +29,12 @@
 
   <section id="wordle" hidden>
     <button id="wd-back">← Back to games</button>
-    <p>Clue: it's a name 👀</p>
+    <div id="wd-switch">
+      <button id="wd-prev">❮ Previous</button>
+      <b id="wd-number"></b>
+      <button id="wd-next">Next ❯</button>
+    </div>
+    <p id="wd-clue"></p>
     <div id="wd-board"></div>
     <p id="wd-message" role="status"></p>
     <button id="wd-again" hidden>Play again</button>
@@ -63,6 +68,6 @@
   <script src="outfit.js?v=3"></script>
   <script src="mini.js"></script>
   <script src="crossword.js"></script>
-  <script src="wordle.js"></script>
+  <script src="wordle.js?v=2"></script>
 </body>
 </html>

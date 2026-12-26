@@ -283,3 +283,8 @@ body.playing #guide:not(.finale) { display: none; }
 .wd-row span.correct, #wd-keys button.correct { background: #6aaa64; border-color: #6aaa64; color: white; }
 .wd-row span.present, #wd-keys button.present { background: #c9b458; border-color: #c9b458; color: white; }
 .wd-row span.absent, #wd-keys button.absent { background: #787c7e; border-color: #787c7e; color: white; }
+
+#wd-switch { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; }
+#wd-switch button { padding: 6px 10px; border: none; border-radius: 10px; background: white; color: #800f2f; cursor: pointer; }
+#wd-switch button:disabled { opacity: 0.4; cursor: default; }
+#wd-clue { margin: 8px 0; }

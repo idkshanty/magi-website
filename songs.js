@@ -17,6 +17,7 @@ const MINE = [
     artist: "PARTYNEXTDOOR",
     cover: "https://cdn-images.dzcdn.net/images/cover/0c218ca025ff3a0f27f0a435f1f9870c/500x500-000000-80-0-0.jpg",
     link: "https://music.apple.com/us/album/some-of-your-love/6803235614?i=6803236411",
+    ribbon: "Recommended",
   },
 ];
 
@@ -83,6 +84,13 @@ function card(song) {
     cover.textContent = "🎵";
   }
   face.appendChild(cover);
+  if (song.ribbon) {
+    const ribbon = document.createElement("em");
+    ribbon.className = "ribbon";
+    ribbon.textContent = song.ribbon;
+    face.classList.add("has-ribbon");
+    face.appendChild(ribbon);
+  }
   const title = document.createElement("b");
   title.textContent = song.title;
   const artist = document.createElement("span");

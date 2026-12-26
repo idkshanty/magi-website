@@ -1,23 +1,20 @@
 // Shantys Wordle
 {
-  const answer = "HAROLD";
+  // add a line here for another puzzle
+  const puzzles = [
+    { answer: "CASPER", clue: "it's a name 👀" },
+    { answer: "KRABI", clue: "Place the couple has visited" },
+  ];
   const tries = 6;
   const board = document.getElementById("wd-board");
   const keyboard = document.getElementById("wd-keys");
   const message = document.getElementById("wd-message");
   const section = document.getElementById("wordle");
 
-  let row = 0;
-  let guess = "";
-  let over = false;
-
-  const rows = Array.from({ length: tries }, () => {
-    const line = document.createElement("div");
-    line.className = "wd-row";
-    for (let i = 0; i < answer.length; i++) line.appendChild(document.createElement("span"));
-    board.appendChild(line);
-    return [...line.children];
-  });
+  // each puzzle keeps its own guesses, so she can switch back and forth
+  const played = puzzles.map(() => []);
+  let current = 0;
+  let answer, rows, row, guess, over;
 
   const keys = {};
   ["QWERTYUIOP", "ASDFGHJKL", "⏎ZXCVBNM⌫"].forEach(letters => {
@@ -57,26 +54,61 @@
 
   const rank = { absent: 1, present: 2, correct: 3 };
 
+  function mark(word, at) {
+    score(word).forEach((result, i) => {
+      rows[at][i].textContent = word[i];
+      rows[at][i].className = result;
+      const key = keys[word[i]];
+      if (rank[result] > (rank[key.className] || 0)) key.className = result;
+    });
+  }
+
+  function finish() {
+    const won = played[current].includes(answer);
+    over = won || row === tries;
+    message.textContent = won ? "You got it!! 💗" : over ? `It was ${answer}` : "";
+    document.getElementById("wd-again").hidden = !over;
+    return won;
+  }
+
+  // draw the chosen puzzle, with whatever she has guessed so far
+  function show(index) {
+    current = index;
+    answer = puzzles[current].answer;
+    board.replaceChildren();
+    // keep the tiles small enough for the keyboard to stay on screen
+    board.style.maxWidth = `min(${answer.length * 52}px, ${answer.length * 5}vh)`;
+    rows = Array.from({ length: tries }, () => {
+      const line = document.createElement("div");
+      line.className = "wd-row";
+      line.style.gridTemplateColumns = `repeat(${answer.length}, 1fr)`;
+      for (let i = 0; i < answer.length; i++) line.appendChild(document.createElement("span"));
+      board.appendChild(line);
+      return [...line.children];
+    });
+    Object.values(keys).forEach(key => {
+      if (!key.classList.contains("wide")) key.className = "";
+    });
+    played[current].forEach(mark);
+    row = played[current].length;
+    guess = "";
+    document.getElementById("wd-clue").textContent = `Clue: ${puzzles[current].clue}`;
+    document.getElementById("wd-number").textContent = `Wordle ${current + 1} of ${puzzles.length}`;
+    document.getElementById("wd-prev").disabled = current === 0;
+    document.getElementById("wd-next").disabled = current === puzzles.length - 1;
+    finish();
+  }
+
   function submit() {
     if (guess.length < answer.length) {
       message.textContent = "Not enough letters";
       return;
     }
-    score(guess).forEach((result, i) => {
-      rows[row][i].className = result;
-      const key = keys[guess[i]];
-      if (rank[result] > (rank[key.className] || 0)) key.className = result;
-    });
-
-    const won = guess === answer;
+    mark(guess, row);
+    played[current].push(guess);
     row++;
     guess = "";
-    over = won || row === tries;
-    if (won) {
-      message.textContent = "You got it!! 💗";
-      solved("wordle");
-    } else if (over) message.textContent = `It was ${answer}`;
-    document.getElementById("wd-again").hidden = !over;
+    if (finish()) solved("wordle");
   }
 
   function press(key) {
@@ -98,17 +130,19 @@
     else if (/^[a-z]$/i.test(e.key)) press(e.key.toUpperCase());
   });
 
-  document.getElementById("wd-again").addEventListener("click", e => {
-    row = 0;
-    guess = "";
-    over = false;
-    message.textContent = "";
-    rows.flat().forEach(tile => { tile.textContent = ""; tile.className = ""; });
-    Object.values(keys).forEach(key => {
-      if (!key.classList.contains("wide")) key.className = "";
-    });
-    e.target.hidden = true;
+  document.getElementById("wd-again").addEventListener("click", () => {
+    played[current] = [];
+    show(current);
   });
+
+  [["wd-prev", -1], ["wd-next", 1]].forEach(([id, step]) => {
+    document.getElementById(id).addEventListener("click", e => {
+      e.currentTarget.blur();
+      show(current + step);
+    });
+  });
+
+  show(0);
 
   // open and close
   document.getElementById("wordle-btn").addEventListener("click", e => {
