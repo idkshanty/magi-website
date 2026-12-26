@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Updates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mini.css">
+  <link rel="stylesheet" href="theme.css?v=4">
+  <style>
+    body { max-width: 460px; margin: auto; }
+    main.card { margin: 16px 0; text-align: left; }
+    main h2 { margin: 0 0 4px; font-size: 22px; }
+    section { padding: 14px 0 4px; }
+    section + section { margin-top: 10px; border-top: 1px solid #ffc2d1; }
+    .release { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .release h3 { margin: 0; font-size: 17px; color: #c9184a; }
+    .release span { font-size: 13px; opacity: 0.6; }
+    ul { margin: 10px 0; padding-left: 18px; line-height: 1.45; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <button id="menu-btn" aria-label="Open menu">☰</button>
+  <nav id="side-nav">
+    <button id="post-btn">📮 Post Office</button>
+    <button id="mini-btn">🎮 Mini games</button>
+    <button id="stories-btn">📖 Stories</button>
+  <a href="lounge.html">🛋️ Lounge</a>
+  <a href="songs.html">🎶 Some Sexy Songs For You</a>
+    <button>🚧 Area under maintenance</button>
+    <a href="updates.html">🗓️ Updates</a>
+  </nav>
+
+  <a href="MagiHTML.html#home">← Back home</a>
+  <h1>🗓️ Updates</h1>
+
+  <main class="card">
+    <h2>Version History</h2>
+    <section>
+      <div class="release"><h3>Phase 0</h3><span>26 Dec 2026</span></div>
+      <ul>
+        <li>Website created 🌸</li>
+        <li>Shanty's crossword and Wordle in Mini games</li>
+        <li>A pink theme</li>
+        <li>A surprise for finishing both puzzles</li>
+        <li>The Stories page</li>
+        <li>A days apart counter</li>
+      </ul>
+    </section>
+    <section>
+      <div class="release"><h3>Phase 1</h3><span>27 Dec 2026</span></div>
+      <ul>
+        <li>New home page: tap Shanty's face to add to his travel fund</li>
+        <li>New Christmas house with lights</li>
+        <li>A message at the Post Office</li>
+        <li>A tidier, smoother look</li>
+        <li>Clothes shop with checkout</li>
+        <li>Colourful hair bows and more underwear</li>
+        <li>Shanty's Lounge</li>
+        <li>Some Sexy Songs For You, with a box to add your own</li>
+        <li>A night-time look for the songs page</li>
+        <li>This Updates page</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const nav = document.getElementById("side-nav");
+    document.getElementById("menu-btn").addEventListener("click", () => nav.classList.toggle("open"));
+    const pages = { "post-btn": "post.html", "mini-btn": "mini.html", "stories-btn": "stories.html" };
+    nav.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+      if (pages[button.id]) location.href = pages[button.id];
+      else button.textContent = "Coming soon!";
+    }));
+    document.addEventListener("click", e => {
+      if (!e.target.closest("#side-nav, #menu-btn")) nav.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
