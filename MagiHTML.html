@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>magi.io</title>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="MagiCSS.css?v=10">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="MagiCSS.css?v=11">
+  <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
   <div id="me">
@@ -62,6 +62,23 @@
       </svg>
     </div>
 
+    <button id="storefront" aria-label="Go into the shop">
+      <svg viewBox="0 0 200 180">
+        <rect x="18" y="52" width="164" height="122" fill="#f7cfd8"/>
+        <rect x="24" y="14" width="152" height="34" rx="8" fill="#800f2f"/>
+        <text x="100" y="37" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">SHANTYS SHOP</text>
+        <path d="M10 52 H190 L182 78 Q171 90 160 78 Q149 90 138 78 Q127 90 116 78 Q105 90 94 78 Q83 90 72 78 Q61 90 50 78 Q39 90 28 78 L18 78 Z" fill="#c9184a"/>
+        <rect x="30" y="94" width="72" height="62" rx="4" fill="#ffe9a8" stroke="#fff" stroke-width="5"/>
+        <text x="50" y="132" font-size="26" text-anchor="middle">👕</text>
+        <text x="82" y="132" font-size="26" text-anchor="middle">🧢</text>
+        <rect x="118" y="94" width="48" height="80" rx="4" fill="#8f2d3b"/>
+        <rect x="126" y="102" width="32" height="30" rx="3" fill="#ffe9a8"/>
+        <circle cx="127" cy="142" r="4" fill="#ffd23f"/>
+        <ellipse cx="100" cy="174" rx="95" ry="6" fill="#fff"/>
+      </svg>
+    </button>
+    <button id="shop-arrow" aria-label="Go to the shop">❮</button>
+
     <button id="fund-face" aria-label="Tap Shanty's face to add $5">
       <img src="head3.png" alt="" draggable="false">
     </button>
@@ -88,7 +105,7 @@
 
     <div class="me-title">magi.io 🌸</div>
     <div id="bubble"><span id="bubble-text"></span></div>
-    <img id="head" src="head.png" alt="Shanty's head">
+    <div id="head" class="head"><img src="head3.png" alt="Shanty"><svg class="cap" viewBox="0 0 100 70"></svg></div>
     <svg id="body" viewBox="0 0 100 120">
       <rect x="40" y="0" width="20" height="18" fill="#a86b4c"/>
       <path d="M32 14 L8 55" stroke="#a86b4c" stroke-width="9" stroke-linecap="round"/>
@@ -97,12 +114,38 @@
         <path id="arm-path" fill="none" stroke="#a86b4c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         <text id="arm-hand" font-size="34" text-anchor="middle">👆</text>
       </g>
-      <rect x="28" y="12" width="44" height="55" rx="14" fill="#c9184a"/>
-      <path d="M40 66 L36 108 M60 66 L64 108" stroke="#33415c" stroke-width="13" stroke-linecap="round"/>
-      <ellipse cx="32" cy="113" rx="13" ry="6" fill="#222"/>
-      <ellipse cx="68" cy="113" rx="13" ry="6" fill="#222"/>
-      <text x="50" y="45" font-size="20" text-anchor="middle">❤️</text>
+      <g class="clothes"></g>
     </svg>
+  </div>
+
+  <div id="shop" hidden>
+    <div id="shop-top">
+      <button id="shop-exit">← Leave shop</button>
+      <span>Travel fund <b id="shop-money"></b></span>
+    </div>
+    <div id="fitting">
+      <div class="head"><img src="head3.png" alt="Shanty"><svg class="cap" viewBox="0 0 100 70"></svg></div>
+      <svg class="shop-body" viewBox="0 0 100 120">
+        <rect x="40" y="0" width="20" height="18" fill="#a86b4c"/>
+        <path d="M32 14 L8 55 M68 14 L92 55" stroke="#a86b4c" stroke-width="9" stroke-linecap="round"/>
+        <g class="clothes"></g>
+      </svg>
+    </div>
+    <div id="shop-panel">
+      <div id="shop-tabs"></div>
+      <div id="shop-options"></div>
+      <button id="shop-strip">Take it all off (keep underwear)</button>
+      <button id="shop-pay">Lets check out</button>
+    </div>
+    <div id="checkout" hidden>
+      <div class="card">
+        <h2>🛍️ Checkout</h2>
+        <ul id="bill"></ul>
+        <div id="bill-sums"></div>
+        <button id="pay">Pay</button>
+        <button id="checkout-back">Keep shopping</button>
+      </div>
+    </div>
   </div>
 
   <div id="lock">
@@ -125,6 +168,8 @@
   </main>
 
   <script src="events.js"></script>
-  <script src="MagiJS.js?v=10"></script>
+  <script src="outfit.js"></script>
+  <script src="MagiJS.js?v=12"></script>
+  <script src="shop.js"></script>
 </body>
 </html>

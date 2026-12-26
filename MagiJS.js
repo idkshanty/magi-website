@@ -91,6 +91,7 @@ async function showMe() {
   await wait(4000); // time to read
   bubble.textContent = "";
   await wait(500);
+  if (me.classList.contains("at-shop")) return; // she already walked off to the shop
   bubble.textContent = "This is the new feature that will let you tap on shanty's head and provide him with the funds to go see his wife";
   me.classList.add("pointing"); // he points at the bar
   aimArm();
@@ -111,7 +112,7 @@ function aimArm() {
   hand.setAttribute("y", tip.y);
 }
 addEventListener("resize", aimArm);
-document.getElementById("head").addEventListener("load", aimArm);
+document.querySelector("#head img").addEventListener("load", aimArm);
 
 // travel fund: every tap on his face adds $5
 const GOAL = 1000;
@@ -130,6 +131,13 @@ function showFund() {
 }
 
 document.getElementById("fund-face").addEventListener("click", () => {
+  // little wobble on every tap, even once the fund is full
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelector("#fund-face img").animate(
+      { rotate: ["0deg", "-14deg", "12deg", "-7deg", "4deg", "0deg"] },
+      { duration: 400, easing: "ease-in-out" }
+    );
+  }
   if (fund >= GOAL) return;
   fund = Math.min(GOAL, fund + STEP);
   try {
