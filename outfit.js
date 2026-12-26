@@ -1,0 +1,95 @@
+// Shanty's clothes. Used by every page, so the outfit stays on him everywhere.
+// Body drawings use the 100 x 120 body; hats use a 100 x 70 box over his hair.
+const legs = (color, end) =>
+  `<path d="M30 58 H70 L${end > 90 ? 71 : 72} ${end} H56 L50 74 L44 ${end} H${end > 90 ? 29 : 28} Z" fill="${color}"/>`;
+const shirtArt = (color, long, extra = "") => {
+  const x = long ? [15, 85, 48] : [23, 77, 29];
+  return `<path class="sleeve-l" d="M32 16 L${x[0]} ${x[2]}" stroke="${color}" stroke-width="13" stroke-linecap="round"/>` +
+    `<path class="sleeve-r" d="M68 16 L${x[1]} ${x[2]}" stroke="${color}" stroke-width="13" stroke-linecap="round"/>` +
+    `<rect x="28" y="12" width="44" height="54" rx="13" fill="${color}"/>${extra}`;
+};
+const feet = (shape) => shape(32) + shape(68);
+const briefs = (color, extra = "") =>
+  `<path d="M29 57 H71 L69 77 H55 L50 68 L45 77 H31 Z" fill="${color}" stroke="#00000033"/>${extra}`;
+const emoji = (e, x, y, size) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${e}</text>`;
+const cap = (color, brim) =>
+  `<path d="M14 52 Q14 8 50 8 Q86 8 86 52 Z" fill="${color}"/>` +
+  `<path d="M10 52 Q50 42 90 52 Q94 66 50 62 Q6 66 10 52 Z" fill="${brim}"/>` +
+  `<circle cx="50" cy="9" r="4" fill="${brim}"/>`;
+
+const SHOP = {
+  cap: [
+    { id: "none", name: "No cap", price: 0, art: "" },
+    { id: "red", name: "Red cap", price: 15, art: cap("#d62839", "#a4161a") },
+    { id: "black", name: "Black cap", price: 15, art: cap("#2b2b2b", "#111") },
+    { id: "beanie", name: "Beanie", price: 20, art: `<path d="M16 50 Q16 6 50 6 Q84 6 84 50 Z" fill="#3a6ea5"/><rect x="13" y="44" width="74" height="16" rx="7" fill="#274c77"/>` },
+    { id: "santa", name: "Santa hat", price: 25, art: `<path d="M16 50 Q30 0 62 8 Q90 14 92 46 Q76 24 80 50 Z" fill="#d62839"/><rect x="12" y="44" width="74" height="16" rx="8" fill="#fff"/><circle cx="91" cy="48" r="8" fill="#fff"/>` },
+    { id: "crown", name: "Crown", price: 60, art: `<path d="M22 56 L18 14 L36 34 L50 6 L64 34 L82 14 L78 56 Z" fill="#ffd23f" stroke="#c99700" stroke-width="2"/><circle cx="50" cy="44" r="5" fill="#d62839"/>` },
+  ],
+  shirt: [
+    { id: "heart", name: "Heart tee", price: 0, art: shirtArt("#c9184a", false, emoji("❤️", 50, 45, 20)) },
+    { id: "white", name: "White tee", price: 20, art: shirtArt("#f4f4f4", false) },
+    { id: "hoodie", name: "Black hoodie", price: 45, art: shirtArt("#232323", true, `<path d="M38 12 Q50 28 62 12" fill="none" stroke="#555" stroke-width="4"/><path d="M36 48 H64 L68 62 H32 Z" fill="#333"/>`) },
+    { id: "hawaii", name: "Hawaiian", price: 35, art: shirtArt("#1b998b", false, emoji("🌺", 39, 32, 13) + emoji("🌺", 61, 45, 13) + emoji("🌺", 42, 60, 13)) },
+    { id: "xmas", name: "Xmas sweater", price: 40, art: shirtArt("#1f6f43", true, `<path d="M29 46 l7-6 7 6 7-6 7 6 7-6 7 6" fill="none" stroke="#fff" stroke-width="3"/>` + emoji("🎄", 50, 36, 17)) },
+    { id: "suit", name: "Suit", price: 80, art: shirtArt("#1d2a44", true, `<path d="M42 12 L50 46 L58 12 Z" fill="#fff"/><path d="M50 18 L46 40 L50 46 L54 40 Z" fill="#c9184a"/>`) },
+  ],
+  underwear: [
+    { id: "white", name: "White briefs", price: 0, art: briefs("#fff") },
+    { id: "black", name: "Black briefs", price: 10, art: briefs("#222") },
+    { id: "hearts", name: "Heart boxers", price: 15, art: briefs("#ffb3c6", emoji("❤️", 38, 70, 8) + emoji("❤️", 62, 70, 8)) },
+    { id: "santa", name: "Santa boxers", price: 20, art: briefs("#d62839", `<rect x="29" y="57" width="42" height="5" fill="#fff"/>` + emoji("🎅", 50, 68, 9)) },
+  ],
+  pants: [
+    { id: "none", name: "No pants", price: 0, art: "" },
+    { id: "jeans", name: "Jeans", price: 0, art: legs("#33415c", 108) },
+    { id: "black", name: "Black pants", price: 30, art: legs("#1c1c1c", 108) },
+    { id: "shorts", name: "Shorts", price: 25, art: legs("#c2a878", 85) },
+    { id: "joggers", name: "Joggers", price: 35, art: legs("#8d99ae", 108) + `<path d="M32 62 L31 106 M68 62 L69 106" stroke="#fff" stroke-width="2.5"/>` },
+    { id: "pyjama", name: "Pyjamas", price: 30, art: legs("#b5179e", 108) + emoji("⭐", 38, 82, 8) + emoji("⭐", 63, 96, 8) },
+  ],
+  shoes: [
+    { id: "none", name: "Barefoot", price: 0, art: "" },
+    { id: "black", name: "Black shoes", price: 0, art: feet(x => `<ellipse cx="${x}" cy="113" rx="13" ry="6" fill="#222"/>`) },
+    { id: "sneakers", name: "Sneakers", price: 45, art: feet(x => `<ellipse cx="${x}" cy="112" rx="14" ry="7" fill="#fff" stroke="#888"/><path d="M${x - 9} 112 q9 5 18 -2" fill="none" stroke="#d62839" stroke-width="2.5"/>`) },
+    { id: "boots", name: "Boots", price: 60, art: feet(x => `<path d="M${x - 8} 96 H${x + 8} V108 Q${x + 15} 110 ${x + 13} 118 H${x - 12} Z" fill="#7f5539"/>`) },
+    { id: "crocs", name: "Crocs", price: 30, art: feet(x => `<ellipse cx="${x}" cy="112" rx="14" ry="7" fill="#70e000"/><path d="M${x - 6} 110 h.1 M${x} 109 h.1 M${x + 6} 110 h.1" stroke="#2d6a00" stroke-width="3" stroke-linecap="round"/>`) },
+    { id: "bunny", name: "Bunny slippers", price: 25, art: feet(x => `<path d="M${x - 5} 110 l-4 -13 M${x + 5} 110 l4 -13" stroke="#ffc2d1" stroke-width="5" stroke-linecap="round"/><ellipse cx="${x}" cy="113" rx="13" ry="7" fill="#ffc2d1"/>` + emoji("··", x, 114, 11)) },
+  ],
+};
+
+const DEFAULT_OUTFIT = { cap: "none", shirt: "heart", underwear: "white", pants: "jeans", shoes: "black" };
+const getItem = (slot, id) => SHOP[slot].find(item => item.id === id);
+
+// what he has on, and what has been paid for
+function loadWardrobe() {
+  const wardrobe = { wearing: { ...DEFAULT_OUTFIT }, owned: [] };
+  try {
+    const saved = JSON.parse(localStorage.getItem("wardrobe"));
+    for (const slot in SHOP) {
+      if (getItem(slot, saved.wearing[slot])) wardrobe.wearing[slot] = saved.wearing[slot];
+    }
+    wardrobe.owned = [...saved.owned];
+  } catch {}
+  return wardrobe;
+}
+
+function bodyArt(outfit) {
+  const shirt = outfit.shirt === "none"
+    ? `<rect x="28" y="12" width="44" height="54" rx="14" fill="#a86b4c"/><circle cx="50" cy="50" r="1.5" fill="#7a4a33"/>`
+    : getItem("shirt", outfit.shirt).art;
+  return `<path d="M40 66 L36 108 M60 66 L64 108" stroke="#a86b4c" stroke-width="11" stroke-linecap="round"/>` +
+    `<rect x="28" y="40" width="44" height="27" rx="8" fill="#a86b4c"/>` +
+    getItem("underwear", outfit.underwear).art + shirt +
+    getItem("pants", outfit.pants).art + getItem("shoes", outfit.shoes).art;
+}
+
+// draw an outfit onto every character inside `root`
+function dress(outfit, root = document) {
+  root.querySelectorAll(".clothes").forEach(g => g.innerHTML = bodyArt(outfit));
+  root.querySelectorAll("svg.cap").forEach(svg => svg.innerHTML = getItem("cap", outfit.cap).art);
+}
+
+dress(loadWardrobe().wearing);
+// coming back with the browser's Back button
+addEventListener("pageshow", () => dress(loadWardrobe().wearing));

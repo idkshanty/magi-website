@@ -171,7 +171,7 @@ h1, .card h2, .logo, .me-title {
 #head {
   height: 34vh;
   z-index: 1;
-  margin-bottom: -1vh;
+  margin-bottom: -2vh;
 }
 
 /* the face she taps, beside the fund bar */
@@ -203,7 +203,6 @@ h1, .card h2, .logo, .me-title {
 #body {
   flex-shrink: 0;
   height: 18vh;
-  transform: translateX(-3vh);
   overflow: visible;
 }
 

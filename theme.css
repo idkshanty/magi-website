@@ -83,3 +83,167 @@ a, #menu-btn, #games button, #crossword > button, #wd-back, #wd-again {
 /* more room while playing, so the Wordle keyboard fits on a phone */
 body.playing h1, body.playing > a { display: none; }
 #wd-board { width: 100%; max-width: min(330px, 38vh); }
+
+/* his head, with room for a cap on top */
+.head {
+  position: relative;
+  flex-shrink: 0;
+}
+.head img { display: block; height: 100%; }
+.head svg.cap, #guide svg.cap {
+  position: absolute;
+  left: 9%;
+  top: 4%;
+  width: 82%;
+  height: auto;
+  overflow: visible;
+  transform: none;
+}
+#guide .head { height: 18vh; z-index: 1; margin-bottom: -1vh; }
+#guide .head img { height: 100%; margin: 0; }
+#guide > svg { transform: none; }
+#me.pointing #body .sleeve-r { display: none; }
+
+/* walking between the house and the shop */
+#scene svg, #storefront, #head, #body {
+  transition: translate 0.8s ease, visibility 0.8s;
+}
+#me.at-shop #scene svg { translate: 110vw 0; }
+#me.at-shop #head, #me.at-shop #body { translate: 18vw 0; }
+
+#storefront {
+  position: absolute;
+  left: 2vw;
+  bottom: 26vh;
+  z-index: 0;
+  width: clamp(130px, 40vw, 300px);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  translate: -110vw 0;
+  visibility: hidden;
+}
+#storefront svg { display: block; width: 100%; }
+#me.at-shop #storefront { translate: 0 0; visibility: visible; }
+
+#shop-arrow {
+  position: absolute;
+  left: 8px;
+  top: 44%;
+  z-index: 2;
+  width: 44px;
+  height: 56px;
+  border: none;
+  border-radius: 14px;
+  background: white;
+  color: #c9184a;
+  font-size: 24px;
+  cursor: pointer;
+}
+#me.at-shop #shop-arrow { left: auto; right: 8px; }
+
+/* inside the shop */
+#shop {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  color: #800f2f;
+  /* wallpaper above a wooden floor */
+  background: repeating-linear-gradient(90deg, #ffd6df 0 28px, #ffe5ec 28px 56px);
+}
+#shop[hidden], #checkout[hidden], #pay[hidden] { display: none; }
+
+#shop button {
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  cursor: pointer;
+}
+
+#shop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+#shop-top button, #shop-top span { padding: 10px 14px; border-radius: 12px; background: white; }
+
+#fitting {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 6px;
+  background: linear-gradient(transparent 82%, #b9845a 82% 83%, #c99a6b 83%);
+}
+#fitting .head { height: 44%; z-index: 1; margin-bottom: -2%; }
+.shop-body { height: 52%; flex-shrink: 0; overflow: visible; }
+
+#shop-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 20px 20px 0 0;
+  background: #fff0f3;
+  box-shadow: 0 -4px 16px rgba(60, 0, 25, 0.15);
+}
+#shop-tabs { display: flex; gap: 4px; }
+#shop-tabs button { flex: 1; padding: 8px 0; font-size: 12px; }
+#shop button.on { background: #c9184a; color: white; }
+
+#shop-options { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
+#shop-options button {
+  flex: 0 0 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border: 2px solid #ffc2d1;
+  font-size: 11px;
+}
+#shop-options svg { width: 60px; height: 40px; }
+#shop-options button.on { background: #ffc2d1; color: #800f2f; border-color: #c9184a; }
+
+#shop-strip { padding: 9px; }
+#shop #shop-pay, #shop #pay { padding: 12px; background: #c9184a; color: white; font-weight: bold; }
+
+#checkout {
+  z-index: 3;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(60, 0, 25, 0.55);
+}
+#checkout .card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  max-height: 100%;
+  margin: 0;
+  overflow-y: auto;
+  text-align: center;
+}
+#bill { margin: 0; padding: 0; list-style: none; }
+#bill li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #ffc2d1; }
+#bill li span { flex: 1; text-align: left; }
+#bill-sums p { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0; }
+#bill-sums p.short, #bill-sums p:only-child { justify-content: center; font-weight: bold; }
+#shop #pay:disabled { opacity: 0.45; cursor: default; }
+#shop #checkout-back { padding: 10px; background: #ffe5ec; }
+

@@ -6,7 +6,7 @@
   <title>Post Office</title>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="post.css">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
     <button id="menu-btn" aria-label="Open menu">☰</button>
@@ -25,17 +25,15 @@
 
   <div id="guide" hidden>
   <div id="guide-bubble"></div>
-  <img src="head.png" alt="Shanty">
+  <div class="head"><img src="head3.png" alt="Shanty"><svg class="cap" viewBox="0 0 100 70"></svg></div>
   <svg viewBox="0 0 100 120">
     <rect x="40" y="0" width="20" height="18" fill="#a86b4c"/>
     <path d="M32 14 L8 55 M68 14 L92 55" stroke="#a86b4c" stroke-width="9" stroke-linecap="round"/>
-    <rect x="28" y="12" width="44" height="55" rx="14" fill="#c9184a"/>
-    <path d="M40 66 L36 108 M60 66 L64 108" stroke="#33415c" stroke-width="13" stroke-linecap="round"/>
-    <ellipse cx="32" cy="113" rx="13" ry="6" fill="#222"/>
-    <ellipse cx="68" cy="113" rx="13" ry="6" fill="#222"/>
+    <g class="clothes"></g>
   </svg>
 </div>
 
+  <script src="outfit.js"></script>
   <script src="post.js"></script>
 </body>
 </html>
