@@ -261,3 +261,6 @@ body.playing h1, body.playing > a { display: none; }
   box-shadow: none;
 }
 
+
+#fitting { position: relative; }
+#shop #shop-turn { position: absolute; top: 4px; right: 10px; z-index: 2; padding: 8px 12px; }
