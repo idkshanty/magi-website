@@ -127,3 +127,22 @@ h2 { color: #ffc2e2; }
 .cover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
 #add { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 143, 199, 0.35); }
 #add label { color: #ffe5ec; }
+
+/* corner ribbon across a cover */
+.track .song a.has-ribbon { position: relative; overflow: hidden; border-radius: 16px; }
+.ribbon {
+  position: absolute;
+  top: 20px;
+  right: -38px;
+  width: 150px;
+  padding: 4px 0;
+  transform: rotate(45deg);
+  background: linear-gradient(90deg, #ff4d8d, #c9184a);
+  color: white;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
