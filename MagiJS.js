@@ -26,9 +26,9 @@ function checkPassword() {
     lock.classList.add("hide");
     showMe();
   } else {
-    dots.classList.add("shake");
+    dots.classList.add("wrong");
     setTimeout(() => {
-      dots.classList.remove("shake");
+      dots.classList.remove("wrong");
       typed = "";
       updateDots();
     }, 400);
@@ -82,106 +82,78 @@ events
 
 // pop-up after the right password
 const wait = ms => new Promise(done => setTimeout(done, ms));
-
-async function typeInto(box, line) {
-  box.textContent = "";
-  for (const letter of line) {
-    box.textContent += letter;
-    await wait(50);
-  }
-}
+const me = document.getElementById("me");
+const bubble = document.getElementById("bubble-text");
 
 async function showMe() {
-  const me = document.getElementById("me");
-  const text = document.getElementById("bubble-text");
-  const head = document.getElementById("head");
-  const girl = document.getElementById("girl");
-  const girlBubble = document.getElementById("girl-bubble");
-  new Image().src = "head2.png"; // load it early
-
-  const lines = [
-    "Oh wow congrats on guessing the password.....",
-    "You must be wondering what this thing is, but worry not, I wanted to make something crazy for you and here it is.",
-    "I have put a lot of effort and thinking (I have twisted the gray gears in my head too much) and this is the result",
-    "Moving on, I am Shantyy your tourguide and I welcome you to your own personalized website!!!!"
-  ];
-
-  me.classList.add("show");
-  await wait(1200);
-
-  for (let i = 0; i < lines.length; i++) {
-    await typeInto(text, lines[i]);
-    await wait(2500); // time to read
-
-    // move to the side after the first line
-    if (i === 0) {
-      text.textContent = "";
-      me.classList.add("side");
-      await wait(1200);
-    }
-  }
-
-  // the girl pops in
-  text.textContent = "";
-  girl.classList.add("in");
-  head.src = "head2.png";
-  await wait(1000);
-  await typeInto(girlBubble, "Can you hurry up, shes busy she doesnt have time to listen to ur yapping");
-  await wait(2500);
-
-  // she leaves
-  girl.classList.remove("in");
-  await wait(1000);
-  head.src = "head.png";
-
-  // night falls and the house appears
-  me.classList.add("night", "hush");
-  await wait(3000);
-  me.classList.remove("hush");
-
-  // next scene
-  const homeLines = [
-    "Oh shit my bad my bad, That right there is my wife by the way, I love her too much but moving on",
-    "This right is your home page, welcome to the home page, this is where you will find mine and my wifes home",
-    "I apologise, my wife that scolded me just now isnt there in real life, shes just a figment of my imagination",
-    "She is currently working in the mountains and not with me so I will now cry",
-    "But yes, this is where I live, since I will be updating this website often, the state of the house will tell you the state of shantys mind",
-    "So now as you can see its christmas and there is snow, but shanty feels a little bit sad because his wife is not there with him."
-  ];
-
-  for (let i = 0; i < homeLines.length; i++) {
-    await typeInto(text, homeLines[i]);
-    await wait(3000);
-
-    // clear between lines, but keep the last one on screen
-    if (i < homeLines.length - 1) {
-      text.textContent = "";
-      await wait(600);
-    }
-  }
-
-  // mailbox scene
-  text.textContent = "";
-  me.classList.add("mail");
-  document.getElementById("mailbox").classList.add("show");
-  await wait(1500);
-  await typeInto(text, "Omg look, it looks like there is a mail in there for you. Maybe you should check it out heheheheheeheheh");
-
-  // show the menu
-  me.classList.add("home");
+  me.classList.add("show", "home");
+  bubble.textContent = "Heyy you are back, welcome back, Shanty has new things for you";
+  await wait(4000); // time to read
+  bubble.textContent = "";
+  await wait(500);
+  bubble.textContent = "This is the new feature that will let you tap on shanty's head and provide him with the funds to go see his wife";
+  me.classList.add("pointing"); // he points at the bar
+  aimArm();
+  await wait(8000);
+  me.classList.remove("pointing");
 }
 
-// menu and mailbox
-const nav = document.getElementById("side-nav");
-const openPost = () => location.href = "post.html";
+// stretch his arm from the shoulder up to just under the bar, on any screen size
+function aimArm() {
+  if (!me.classList.contains("pointing")) return;
+  const svg = document.getElementById("body");
+  const bar = document.getElementById("fund").getBoundingClientRect();
+  const tip = new DOMPoint(bar.right - 22, bar.bottom + 34)
+    .matrixTransform(svg.getScreenCTM().inverse());
+  document.getElementById("arm-path").setAttribute("d", `M68 18 L${tip.x} 22 L${tip.x} ${tip.y}`);
+  const hand = document.getElementById("arm-hand");
+  hand.setAttribute("x", tip.x);
+  hand.setAttribute("y", tip.y);
+}
+addEventListener("resize", aimArm);
+document.getElementById("head").addEventListener("load", aimArm);
 
-document.getElementById("mailbox").addEventListener("click", openPost);
+// travel fund: every tap on his face adds $5
+const GOAL = 1000;
+const STEP = 5;
+let fund = 0;
+try {
+  fund = Math.min(GOAL, Number(localStorage.getItem("travelFund")) || 0);
+} catch {}
+
+function showFund() {
+  const track = document.getElementById("fund-track");
+  track.setAttribute("aria-valuemax", GOAL);
+  track.setAttribute("aria-valuenow", fund);
+  document.getElementById("fund-fill").style.width = `${fund / GOAL * 100}%`;
+  document.getElementById("fund-text").textContent = `$${fund} / $${GOAL}`;
+}
+
+document.getElementById("fund-face").addEventListener("click", () => {
+  if (fund >= GOAL) return;
+  fund = Math.min(GOAL, fund + STEP);
+  try {
+    localStorage.setItem("travelFund", fund);
+  } catch {}
+  showFund();
+  if (fund === GOAL) {
+    me.classList.remove("pointing");
+    bubble.textContent = "The fund is full!! Shanty is on his way to his wife 💗";
+  }
+});
+
+showFund();
+
+// menu
+const nav = document.getElementById("side-nav");
+
 document.getElementById("menu-btn").addEventListener("click", () => nav.classList.toggle("open"));
 
 nav.querySelectorAll("button").forEach(button => {
   button.addEventListener("click", () => {
     nav.classList.remove("open");
-    if (button.id === "post-btn") openPost();
+    if (button.id === "post-btn") location.href = "post.html";
+    else if (button.id === "mini-btn") location.href = "mini.html";
     else if (button.id === "stories-btn") location.href = "stories.html";
     else document.getElementById("bubble-text").textContent = button.textContent + " is coming soon!";
   });
@@ -191,9 +163,8 @@ nav.querySelectorAll("button").forEach(button => {
 if (location.hash === "#home") {
   splash.style.display = "none";
   lock.classList.add("hide");
-  document.getElementById("me").classList.add("show", "side", "night", "mail", "home");
-  document.getElementById("mailbox").classList.add("show");
-  document.getElementById("bubble-text").textContent = "Welcome back!";
+  me.classList.add("show", "home");
+  bubble.textContent = "Welcome back!";
 }
 
 // days apart, counted from the last time we saw each other

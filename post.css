@@ -108,7 +108,6 @@ body { padding-top: 70px; } /* so Back home isn't under the menu button */
   background: #ffe5ec;
   transform: translateX(-100%);
   visibility: hidden;
-  transition: transform 0.4s, visibility 0.4s;
 }
 
 #side-nav.open {
