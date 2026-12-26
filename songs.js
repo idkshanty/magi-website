@@ -1,11 +1,26 @@
-// Shanty's top songs. Add a line here to add another.
+// Shanty's top songs. Add an entry here to add another.
 const MINE = [
-  { title: "Only U", artist: "PARTYNEXTDOOR" },
-  { title: "For Certain", artist: "PARTYNEXTDOOR" },
-  { title: "Some of Your Love", artist: "PARTYNEXTDOOR" },
+  {
+    title: "Only U",
+    artist: "PARTYNEXTDOOR",
+    cover: "https://cdn-images.dzcdn.net/images/cover/10f33f922e266ccb6e5d76f07d93de63/500x500-000000-80-0-0.jpg",
+    link: "https://music.apple.com/us/album/only-u/6800903576?i=6800903778",
+  },
+  {
+    title: "For Certain",
+    artist: "PARTYNEXTDOOR",
+    cover: "https://cdn-images.dzcdn.net/images/cover/0fa427f56dffe98c584e7a7b6c4fc2a7/500x500-000000-80-0-0.jpg",
+    link: "https://music.apple.com/us/album/f-o-r-c-e-r-t-a-i-n/1738702582?i=1738703118",
+  },
+  {
+    title: "Some of Your Love",
+    artist: "PARTYNEXTDOOR",
+    cover: "https://cdn-images.dzcdn.net/images/cover/0c218ca025ff3a0f27f0a435f1f9870c/500x500-000000-80-0-0.jpg",
+    link: "https://music.apple.com/us/album/some-of-your-love/6803235614?i=6803236411",
+  },
 ];
 
-// ask Apple's free song search (no key needed)
+// Deezer's free song search (no key needed). Apple's did not work on iPhone.
 let calls = 0;
 function search(term, limit) {
   return new Promise((resolve, reject) => {
@@ -18,19 +33,23 @@ function search(term, limit) {
     };
     const fail = () => { finish(); reject(new Error("search failed")); };
     const timer = setTimeout(fail, 8000);
-    window[name] = data => { finish(); resolve(data.results); };
+    window[name] = reply => {
+      if (!reply.data) return fail();
+      finish();
+      resolve(reply.data);
+    };
     script.onerror = fail;
-    script.src = "https://itunes.apple.com/search?media=music&entity=song" +
-      `&limit=${limit}&term=${encodeURIComponent(term)}&callback=${name}`;
+    script.src = "https://api.deezer.com/search?output=jsonp" +
+      `&limit=${limit}&q=${encodeURIComponent(term)}&callback=${name}`;
     document.head.appendChild(script);
   });
 }
 
 const toSong = r => ({
-  title: r.trackName,
-  artist: r.artistName,
-  cover: (r.artworkUrl100 || "").replace("100x100", "400x400"),
-  link: r.trackViewUrl || "",
+  title: r.title,
+  artist: r.artist.name,
+  cover: r.album.cover_big,
+  link: `https://music.apple.com/search?term=${encodeURIComponent(`${r.title} ${r.artist.name}`)}`,
 });
 
 function load(key, fallback) {
@@ -72,27 +91,8 @@ function card(song) {
   return item;
 }
 
-// his songs, with covers looked up once and then remembered
-const covers = load("myCovers", {});
-function showMine() {
-  document.getElementById("mine").replaceChildren(
-    ...MINE.map(song => card({ ...song, ...covers[song.title] })));
-}
-showMine();
-
-const plain = text => text.toLowerCase().replace(/[^a-z0-9]/g, "");
-MINE.filter(song => !covers[song.title]).forEach(async song => {
-  try {
-    const results = await search(`${song.artist} ${song.title}`, 10);
-    const match = results.find(r =>
-      plain(r.artistName).includes(plain(song.artist)) && plain(r.trackName).startsWith(plain(song.title)));
-    if (!match) return;
-    const { cover, link } = toSong(match);
-    covers[song.title] = { cover, link };
-    store("myCovers", covers);
-    showMine();
-  } catch {}
-});
+// his songs
+document.getElementById("mine").replaceChildren(...MINE.map(card));
 
 // her songs
 let yours = load("herSongs", []);
