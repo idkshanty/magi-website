@@ -67,6 +67,17 @@
     render();
   });
 
+  // turn around to see the back
+  const turnButton = document.getElementById("shop-turn");
+  function faceBack(back) {
+    shop.classList.toggle("back", back);
+    turnButton.textContent = back ? "🔄 Face me" : "🔄 Turn around";
+  }
+  turnButton.addEventListener("click", () => {
+    faceBack(!shop.classList.contains("back"));
+    render();
+  });
+
   // checkout
   function showCheckout(message = "") {
     const items = unpaid();
@@ -133,6 +144,7 @@
     wardrobe = loadWardrobe();
     trying = { ...wardrobe.wearing };
     slot = "cap";
+    faceBack(false);
     render();
     shop.hidden = false;
   });
@@ -140,6 +152,7 @@
   document.getElementById("shop-exit").addEventListener("click", () => {
     shop.hidden = true;
     checkout.hidden = true;
+    faceBack(false);
     dress(wardrobe.wearing);
   });
 }
