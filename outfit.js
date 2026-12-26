@@ -17,6 +17,12 @@ const cap = (color, brim) =>
   `<path d="M10 52 Q50 42 90 52 Q94 66 50 62 Q6 66 10 52 Z" fill="${brim}"/>` +
   `<circle cx="50" cy="9" r="4" fill="${brim}"/>`;
 
+// a hair bow, clipped to the side
+const bow = (color) =>
+  `<g transform="translate(76 34) rotate(18)" stroke="#00000055" stroke-linejoin="round">` +
+  `<path d="M0 0 L-17 -11 Q-22 0 -17 11 Z M0 0 L17 -11 Q22 0 17 11 Z M-3 3 L-10 19 L-2 16 Z M3 3 L10 19 L2 16 Z" fill="${color}"/>` +
+  `<circle r="5" fill="${color}"/></g>`;
+
 const SHOP = {
   cap: [
     { id: "none", name: "No cap", price: 0, art: "" },
@@ -25,6 +31,15 @@ const SHOP = {
     { id: "beanie", name: "Beanie", price: 20, art: `<path d="M16 50 Q16 6 50 6 Q84 6 84 50 Z" fill="#3a6ea5"/><rect x="13" y="44" width="74" height="16" rx="7" fill="#274c77"/>` },
     { id: "santa", name: "Santa hat", price: 25, art: `<path d="M16 50 Q30 0 62 8 Q90 14 92 46 Q76 24 80 50 Z" fill="#d62839"/><rect x="12" y="44" width="74" height="16" rx="8" fill="#fff"/><circle cx="91" cy="48" r="8" fill="#fff"/>` },
     { id: "crown", name: "Crown", price: 60, art: `<path d="M22 56 L18 14 L36 34 L50 6 L64 34 L82 14 L78 56 Z" fill="#ffd23f" stroke="#c99700" stroke-width="2"/><circle cx="50" cy="44" r="5" fill="#d62839"/>` },
+  ],
+  bow: [
+    { id: "none", name: "No bow", price: 0, art: "" },
+    { id: "pink", name: "Pink bow", price: 10, art: bow("#ff70a6") },
+    { id: "red", name: "Red bow", price: 10, art: bow("#d62839") },
+    { id: "blue", name: "Blue bow", price: 10, art: bow("#4cc9f0") },
+    { id: "purple", name: "Purple bow", price: 10, art: bow("#9d4edd") },
+    { id: "yellow", name: "Yellow bow", price: 10, art: bow("#ffd23f") },
+    { id: "white", name: "White bow", price: 10, art: bow("#ffffff") },
   ],
   shirt: [
     { id: "heart", name: "Heart tee", price: 0, art: shirtArt("#c9184a", false, emoji("❤️", 50, 45, 20)) },
@@ -58,7 +73,7 @@ const SHOP = {
   ],
 };
 
-const DEFAULT_OUTFIT = { cap: "none", shirt: "heart", underwear: "white", pants: "jeans", shoes: "black" };
+const DEFAULT_OUTFIT = { cap: "none", bow: "none", shirt: "heart", underwear: "white", pants: "jeans", shoes: "black" };
 const getItem = (slot, id) => SHOP[slot].find(item => item.id === id);
 
 // what he has on, and what has been paid for
@@ -87,7 +102,7 @@ function bodyArt(outfit) {
 // draw an outfit onto every character inside `root`
 function dress(outfit, root = document) {
   root.querySelectorAll(".clothes").forEach(g => g.innerHTML = bodyArt(outfit));
-  root.querySelectorAll("svg.cap").forEach(svg => svg.innerHTML = getItem("cap", outfit.cap).art);
+  root.querySelectorAll("svg.cap").forEach(svg => svg.innerHTML = getItem("cap", outfit.cap).art + getItem("bow", outfit.bow).art);
 }
 
 dress(loadWardrobe().wearing);
