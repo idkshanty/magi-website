@@ -54,3 +54,7 @@ nav.querySelectorAll("button").forEach(button => {
     else button.textContent = "Coming soon!";
   });
 });
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#side-nav, #menu-btn")) document.getElementById("side-nav").classList.remove("open");
+});

@@ -182,3 +182,7 @@ function updateApart() {
 
 updateApart();
 setInterval(updateApart, 1000);
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#side-nav, #menu-btn")) document.getElementById("side-nav").classList.remove("open");
+});

@@ -233,9 +233,9 @@ h1, .card h2, .logo, .me-title {
 /* the faraway house */
 #scene svg {
   position: absolute;
-  right: 4vw;
+  left: 2vw;
   bottom: 27vh;
-  width: clamp(90px, 26vw, 200px);
+  width: clamp(110px, 32vw, 240px);
 }
 
 /* snowfield stretching into the distance */
