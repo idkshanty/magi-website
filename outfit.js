@@ -11,6 +11,9 @@ const shirtArt = (color, long, extra = "") => {
 const feet = (shape) => shape(32) + shape(68);
 const briefs = (color, extra = "") =>
   `<path d="M29 57 H71 L69 77 H55 L50 68 L45 77 H31 Z" fill="${color}" stroke="#00000033"/>${extra}`;
+const thong = (color, extra = "") =>
+  `<path d="M29 58 Q50 63 71 58" fill="none" stroke="${color}" stroke-width="3"/>` +
+  `<path d="M39 60 Q50 63 61 60 L52 76 H48 Z" fill="${color}" stroke="#00000033"/>${extra}`;
 const emoji = (e, x, y, size) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle">${e}</text>`;
 const cap = (color, brim) =>
   `<path d="M14 52 Q14 8 50 8 Q86 8 86 52 Z" fill="${color}"/>` +
@@ -54,6 +57,10 @@ const SHOP = {
     { id: "black", name: "Black briefs", price: 10, art: briefs("#222") },
     { id: "hearts", name: "Heart boxers", price: 15, art: briefs("#ffb3c6", emoji("❤️", 38, 70, 8) + emoji("❤️", 62, 70, 8)) },
     { id: "santa", name: "Santa boxers", price: 20, art: briefs("#d62839", `<rect x="29" y="57" width="42" height="5" fill="#fff"/>` + emoji("🎅", 50, 68, 9)) },
+    { id: "thong-pink", name: "Pink thong", price: 15, art: thong("#ff5c8a") },
+    { id: "thong-black", name: "Black thong", price: 15, art: thong("#222") },
+    { id: "thong-red", name: "Red thong", price: 15, art: thong("#d62839") },
+    { id: "thong-xmas", name: "Xmas thong", price: 20, art: thong("#1f6f43", emoji("🎄", 50, 70, 9)) },
   ],
   pants: [
     { id: "none", name: "No pants", price: 0, art: "" },
@@ -89,19 +96,23 @@ function loadWardrobe() {
   return wardrobe;
 }
 
-function bodyArt(outfit) {
+function bodyArt(outfit, sitting = false) {
   const shirt = outfit.shirt === "none"
     ? `<rect x="28" y="12" width="44" height="54" rx="14" fill="#a86b4c"/><circle cx="50" cy="50" r="1.5" fill="#7a4a33"/>`
     : getItem("shirt", outfit.shirt).art;
-  return `<path d="M40 66 L36 108 M60 66 L64 108" stroke="#a86b4c" stroke-width="11" stroke-linecap="round"/>` +
+  // seen from the front, sitting legs look shorter and further apart
+  const lower = art => sitting
+    ? `<g transform="translate(50 66) scale(1.3 0.7) translate(-50 -66)">${art}</g>`
+    : art;
+  return lower(`<path d="M40 66 L36 108 M60 66 L64 108" stroke="#a86b4c" stroke-width="11" stroke-linecap="round"/>`) +
     `<rect x="28" y="40" width="44" height="27" rx="8" fill="#a86b4c"/>` +
     getItem("underwear", outfit.underwear).art + shirt +
-    getItem("pants", outfit.pants).art + getItem("shoes", outfit.shoes).art;
+    lower(getItem("pants", outfit.pants).art + getItem("shoes", outfit.shoes).art);
 }
 
 // draw an outfit onto every character inside `root`
 function dress(outfit, root = document) {
-  root.querySelectorAll(".clothes").forEach(g => g.innerHTML = bodyArt(outfit));
+  root.querySelectorAll(".clothes").forEach(g => g.innerHTML = bodyArt(outfit, g.classList.contains("sitting")));
   root.querySelectorAll("svg.cap").forEach(svg => svg.innerHTML = getItem("cap", outfit.cap).art + getItem("bow", outfit.bow).art);
 }
 

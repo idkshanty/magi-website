@@ -1,0 +1,31 @@
+body { background: linear-gradient(#ffe5ec, #f6d7b8); }
+
+#greeting, #room, #talk {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto 12px;
+}
+
+#greeting {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 6px 18px rgba(60, 0, 25, 0.18);
+}
+
+#room { height: auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(60, 0, 25, 0.18); }
+
+#talk label { display: block; margin-bottom: 8px; font-weight: bold; }
+
+#thought {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ffc2d1;
+  border-radius: 12px;
+  color: #800f2f;
+  font-size: 16px;
+  resize: vertical;
+}
