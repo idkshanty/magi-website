@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Some Sexy Songs For You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mini.css">
+  <link rel="stylesheet" href="theme.css?v=4">
+  <link rel="stylesheet" href="songs.css">
+</head>
+<body>
+  <button id="menu-btn" aria-label="Open menu">☰</button>
+  <nav id="side-nav">
+    <button id="post-btn">📮 Post Office</button>
+    <button id="mini-btn">🎮 Mini games</button>
+    <button id="stories-btn">📖 Stories</button>
+  <a href="lounge.html">🛋️ Lounge</a>
+  <a href="songs.html">🎶 Some Sexy Songs For You</a>
+    <button>🚧 Area under maintenance</button>
+  </nav>
+
+  <a href="MagiHTML.html#home">← Back home</a>
+  <h1>🎶 Some Sexy Songs For You</h1>
+
+  <h2>Shantys top songs</h2>
+  <div class="carousel">
+    <button class="prev" aria-label="Scroll back">❮</button>
+    <div class="track" id="mine"></div>
+    <button class="next" aria-label="Scroll forward">❯</button>
+  </div>
+
+  <form id="add" class="card">
+    <label for="song">add your songs so that shanty can see them in the future and also feel free to add songs that you want him to listen to!</label>
+    <input id="song" autocomplete="off" placeholder="Type a song name" maxlength="80">
+    <div id="suggestions"></div>
+    <button id="add-btn" disabled>Add</button>
+  </form>
+
+  <h2>Your songs</h2>
+  <p id="empty">No songs yet. Add your first one!</p>
+  <div class="carousel">
+    <button class="prev" aria-label="Scroll back">❮</button>
+    <div class="track" id="yours"></div>
+    <button class="next" aria-label="Scroll forward">❯</button>
+  </div>
+
+  <p id="credit">Covers and search from Apple Music. Tap a cover to listen.</p>
+
+  <script src="songs.js"></script>
+</body>
+</html>

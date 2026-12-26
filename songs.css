@@ -1,0 +1,111 @@
+body { max-width: 460px; margin: auto; }
+
+h2 { font-size: 18px; margin: 18px 0 8px; }
+
+.carousel { display: flex; align-items: center; gap: 4px; }
+
+.carousel > button {
+  flex: 0 0 32px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #c9184a;
+  cursor: pointer;
+}
+
+.track {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 4px 0;
+}
+
+.song {
+  position: relative;
+  flex: 0 0 150px;
+  scroll-snap-align: start;
+}
+
+.track .song a {
+  display: block;
+  width: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #c9184a, #800f2f);
+  color: white;
+  font-size: 44px;
+}
+
+.song b, .song span { display: block; font-size: 14px; }
+.song span { font-size: 12px; opacity: 0.8; }
+
+.remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #800f2f;
+  cursor: pointer;
+}
+
+#add { margin: 18px 0 0; }
+#add label { display: block; margin-bottom: 10px; font-weight: bold; }
+
+#song {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ffc2d1;
+  border-radius: 12px;
+  color: #800f2f;
+  font-size: 16px;
+}
+
+#suggestions button, #add-btn {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 2px solid #ffc2d1;
+  border-radius: 12px;
+  background: white;
+  color: #800f2f;
+  text-align: left;
+  cursor: pointer;
+}
+
+#suggestions button.on { background: #ffc2d1; border-color: #c9184a; }
+
+#add-btn {
+  border: none;
+  background: #c9184a;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+#add-btn:disabled { opacity: 0.45; cursor: default; }
+
+#credit { font-size: 12px; opacity: 0.7; }
+
+.carousel[hidden] { display: none; }
