@@ -109,3 +109,21 @@ h2 { font-size: 18px; margin: 18px 0 8px; }
 #credit { font-size: 12px; opacity: 0.7; }
 
 .carousel[hidden] { display: none; }
+
+/* late-night R&B mood: deep plum with a soft pink glow */
+html { background: #12061f; }
+body {
+  min-height: 100vh;
+  color: #ffe5ec;
+  background:
+    radial-gradient(circle at 50% 0, rgba(255, 77, 141, 0.35), transparent 55%),
+    linear-gradient(170deg, #3a0d4f, #22093a 45%, #12061f);
+  background-attachment: fixed;
+}
+h1 { color: #ff8fc7; text-shadow: 0 0 18px rgba(255, 77, 141, 0.7); }
+h2 { color: #ffc2e2; }
+#empty, #credit { color: #e9cfff; }
+#side-nav { color: #800f2f; }
+.cover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
+#add { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 143, 199, 0.35); }
+#add label { color: #ffe5ec; }
