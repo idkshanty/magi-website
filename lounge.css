@@ -1,4 +1,8 @@
-body { background: linear-gradient(#ffe5ec, #f6d7b8); }
+body { padding: 68px 12px 16px; background: #3b2229 fixed; color: #800f2f; }
+
+body > a { position: absolute; top: 14px; left: 66px; }
+
+h1 { margin: 0 0 10px; color: #ffe5ec; font-size: 26px; }
 
 #greeting, #room, #talk {
   display: block;
@@ -8,14 +12,14 @@ body { background: linear-gradient(#ffe5ec, #f6d7b8); }
   margin: 0 auto 12px;
 }
 
-#greeting {
+#greeting, #talk {
   padding: 14px 16px;
   border-radius: 18px;
-  background: white;
-  box-shadow: 0 6px 18px rgba(60, 0, 25, 0.18);
+  background: #fff4e6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
-#room { height: auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(60, 0, 25, 0.18); }
+#room { height: auto; border-radius: 18px; box-shadow: 0 0 40px rgba(255, 190, 110, 0.3); }
 
 #talk label { display: block; margin-bottom: 8px; font-weight: bold; }
 
@@ -23,9 +27,54 @@ body { background: linear-gradient(#ffe5ec, #f6d7b8); }
   box-sizing: border-box;
   width: 100%;
   padding: 10px;
-  border: 2px solid #ffc2d1;
+  border: 2px solid #e8c9a0;
   border-radius: 12px;
+  /* lined letter paper */
+  background: repeating-linear-gradient(#fffdf8 0 23px, #f1dcc0 23px 24px);
+  background-attachment: local;
   color: #800f2f;
   font-size: 16px;
+  line-height: 24px;
   resize: vertical;
+}
+
+#send {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #c9184a;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#send:disabled { opacity: 0.6; }
+#sent { margin: 8px 0 0; }
+#sent:empty { display: none; }
+
+/* little bits of life */
+.shin { animation: swing 1.6s ease-in-out infinite alternate; }
+.shin.left { transform-origin: 40px 83px; }
+.shin.right { transform-origin: 60px 83px; animation-delay: -1.6s; }
+@keyframes swing { from { transform: rotate(-11deg); } to { transform: rotate(11deg); } }
+
+.flame { transform-box: fill-box; transform-origin: bottom; animation: flicker 0.7s ease-in-out infinite alternate; }
+@keyframes flicker { to { transform: scale(0.92, 1.12); } }
+
+.flake { animation: snow 6s linear infinite; }
+@keyframes snow { from { transform: translateY(8px); } to { transform: translateY(92px); } }
+
+.bulb { animation: twinkle 2.4s ease-in-out infinite alternate; }
+.bulb.b1 { animation-delay: -0.8s; }
+.bulb.b2 { animation-delay: -1.6s; }
+@keyframes twinkle { to { opacity: 0.5; } }
+
+.steam { animation: steam 2.5s ease-in-out infinite; }
+@keyframes steam { from { opacity: 0.8; transform: translateY(3px); } to { opacity: 0; transform: translateY(-7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shin, .flame, .flake, .bulb, .steam { animation: none; }
 }

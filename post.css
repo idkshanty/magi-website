@@ -71,7 +71,7 @@ a {
   left: 50%;
   /* the counter hides everything below his hips */
   bottom: calc(var(--counter) - var(--tall) * 0.09);
-  height: var(--tall);
+  height: calc(var(--tall) * 1.04); /* room for the cap */
   transform: translateX(-50%);
 }
 

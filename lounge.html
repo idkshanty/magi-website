@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="mini.css">
   <link rel="stylesheet" href="theme.css?v=5">
-  <link rel="stylesheet" href="lounge.css">
+  <link rel="stylesheet" href="lounge.css?v=2">
 </head>
 <body>
   <button id="menu-btn" aria-label="Open menu">☰</button>
@@ -26,66 +26,100 @@
 
   <p id="greeting">Hellooooo welcome to shantys lounge, if you ever feel bored or miss shanty and shanty is available, you can come hang out with me and talk to me if you want!!!</p>
 
-  <svg id="room" viewBox="0 0 360 370" role="img" aria-label="Shanty sitting on a sofa in a cosy room">
-    <!-- wall and wooden floor -->
-    <rect width="360" height="370" fill="#f6d7b8"/>
-    <rect y="300" width="360" height="70" fill="#a9744f"/>
-    <path d="M0 322 H360 M0 346 H360" stroke="#8f5f3e" stroke-width="2"/>
-    <!-- fairy lights -->
-    <path d="M0 14 Q90 56 180 22 Q270 56 360 14" fill="none" stroke="#6b4a32" stroke-width="1.5"/>
-    <circle cx="20" cy="22" r="7" fill="#ffd23f" opacity="0.3"/><circle cx="20" cy="22" r="3" fill="#ffd23f"/><circle cx="60" cy="34" r="7" fill="#ff70c0" opacity="0.3"/><circle cx="60" cy="34" r="3" fill="#ff70c0"/><circle cx="100" cy="38" r="7" fill="#4cc9f0" opacity="0.3"/><circle cx="100" cy="38" r="3" fill="#4cc9f0"/><circle cx="140" cy="32" r="7" fill="#4ade80" opacity="0.3"/><circle cx="140" cy="32" r="3" fill="#4ade80"/><circle cx="180" cy="22" r="7" fill="#ffd23f" opacity="0.3"/><circle cx="180" cy="22" r="3" fill="#ffd23f"/><circle cx="220" cy="32" r="7" fill="#ff4d4d" opacity="0.3"/><circle cx="220" cy="32" r="3" fill="#ff4d4d"/><circle cx="260" cy="38" r="7" fill="#4cc9f0" opacity="0.3"/><circle cx="260" cy="38" r="3" fill="#4cc9f0"/><circle cx="300" cy="34" r="7" fill="#ff70c0" opacity="0.3"/><circle cx="300" cy="34" r="3" fill="#ff70c0"/><circle cx="340" cy="22" r="7" fill="#4ade80" opacity="0.3"/><circle cx="340" cy="22" r="3" fill="#4ade80"/>
-    <!-- window with a snowy night -->
-    <rect x="18" y="66" width="80" height="92" rx="6" fill="#1b2a5a" stroke="#fff" stroke-width="7"/>
+  <svg id="room" viewBox="0 0 360 370" role="img" aria-label="Shanty on the sofa in a warm room, swinging his legs and holding a lollipop">
+    <defs>
+      <clipPath id="thighs"><rect x="0" y="0" width="100" height="84"/></clipPath>
+      <clipPath id="shin-left"><rect x="0" y="82" width="50" height="50"/></clipPath>
+      <clipPath id="shin-right"><rect x="50" y="82" width="50" height="50"/></clipPath>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- striped wallpaper and wooden floor -->
+    <rect width="360" height="370" fill="#96524a"/><rect x="8" width="12" height="300" fill="#8d4a43"/><rect x="44" width="12" height="300" fill="#8d4a43"/><rect x="80" width="12" height="300" fill="#8d4a43"/><rect x="116" width="12" height="300" fill="#8d4a43"/><rect x="152" width="12" height="300" fill="#8d4a43"/><rect x="188" width="12" height="300" fill="#8d4a43"/><rect x="224" width="12" height="300" fill="#8d4a43"/><rect x="260" width="12" height="300" fill="#8d4a43"/><rect x="296" width="12" height="300" fill="#8d4a43"/><rect x="332" width="12" height="300" fill="#8d4a43"/>
+    <rect y="300" width="360" height="70" fill="#8a5a3b"/>
+    <path d="M0 322 H360 M0 346 H360 " stroke="#6f4429" stroke-width="2"/>
+    <!-- window with snow falling -->
+    <rect x="18" y="66" width="80" height="92" rx="6" fill="#1b2a5a" stroke="#f6e3cc" stroke-width="7"/>
     <circle cx="76" cy="90" r="11" fill="#fff6c9"/>
-    <path d="M36 88 h.1 M50 112 h.1 M32 136 h.1 M80 134 h.1 M64 148 h.1" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-    <path d="M58 66 V158 M18 112 H98" stroke="#fff" stroke-width="4"/>
-    <path d="M12 60 Q30 110 12 166 Z M104 60 Q86 110 104 166 Z" fill="#c9184a"/>
-    <!-- picture frame -->
-    <rect x="270" y="74" width="66" height="54" rx="4" fill="#fff" stroke="#8a6242" stroke-width="6"/>
-    <text x="303" y="111" font-size="28" text-anchor="middle">💑</text>
-    <!-- floor lamp -->
-    <ellipse cx="338" cy="180" rx="34" ry="30" fill="#ffe9a8" opacity="0.55"/>
-    <path d="M338 180 V330" stroke="#5b3b28" stroke-width="4"/>
-    <path d="M322 186 L328 158 H348 L354 186 Z" fill="#c9184a"/>
+    <circle class="flake" style="animation-delay:-0s" cx="28" cy="62" r="2" fill="#fff"/><circle class="flake" style="animation-delay:-2.6s" cx="42" cy="62" r="1.5" fill="#fff"/><circle class="flake" style="animation-delay:-1.2s" cx="54" cy="62" r="2" fill="#fff"/><circle class="flake" style="animation-delay:-4.1s" cx="70" cy="62" r="1.5" fill="#fff"/><circle class="flake" style="animation-delay:-3.3s" cx="84" cy="62" r="2" fill="#fff"/><circle class="flake" style="animation-delay:-5s" cx="92" cy="62" r="1.5" fill="#fff"/><circle class="flake" style="animation-delay:-5.5s" cx="36" cy="62" r="1.5" fill="#fff"/>
+    <path d="M58 66 V158 M18 112 H98" stroke="#f6e3cc" stroke-width="4"/>
+    <path d="M10 60 Q30 112 10 170 Z M106 60 Q86 112 106 170 Z" fill="#e8b84a"/>
+    <path d="M6 60 H110" stroke="#5b3b28" stroke-width="5" stroke-linecap="round"/>
+    <!-- book shelf -->
+    <rect x="268" y="68" width="8" height="30" rx="1" fill="#c9184a"/><rect x="277" y="73" width="7" height="25" rx="1" fill="#2f6f62"/><rect x="285" y="66" width="9" height="32" rx="1" fill="#e8b84a"/><rect x="295" y="71" width="7" height="27" rx="1" fill="#6d597a"/><rect x="303" y="68" width="8" height="30" rx="1" fill="#b5651d"/>
+    <rect x="260" y="98" width="86" height="7" rx="2" fill="#5b3b28"/>
+    <path d="M320 98 h18 l-3 -14 h-12 Z" fill="#c96f4a"/><path d="M329 84 q-14 -6 -12 -18 q10 2 12 14 q2 -16 14 -16 q0 14 -14 20" fill="#4f9d69"/>
+    <!-- fireplace -->
+    <circle cx="316" cy="260" r="80" fill="url(#glow)"/>
+    <rect x="272" y="196" width="88" height="120" fill="#c4a58a"/>
+    <path d="M272 222 h88 M272 248 h88 M272 274 h88 M302 196 v26 M332 222 v26 M302 248 v26" stroke="#a98a70" stroke-width="2"/>
+    <rect x="264" y="186" width="96" height="14" rx="3" fill="#5b3b28"/>
+    <path d="M286 316 V256 Q316 226 346 256 V316 Z" fill="#2b1712"/>
+    <g class="flame"><path d="M316 250 Q340 280 332 298 Q326 312 316 312 Q300 312 298 296 Q298 280 308 272 Q308 284 314 286 Q322 274 316 250 Z" fill="#ff7b2e"/>
+    <path d="M316 280 Q328 296 322 306 Q316 312 310 306 Q304 296 316 280 Z" fill="#ffd23f"/></g>
+    <path d="M294 310 l42 6 M294 316 l42 -6" stroke="#6f4429" stroke-width="6" stroke-linecap="round"/>
+    <!-- picture and candle on the mantel -->
+    <rect x="290" y="152" width="40" height="32" rx="3" fill="#fff" stroke="#8a6242" stroke-width="4"/><text x="310" y="175" font-size="18" text-anchor="middle">💑</text>
+    <rect x="340" y="166" width="9" height="20" rx="2" fill="#fff3d6"/><path class="flame" d="M344.5 154 q6 8 0 12 q-6 -4 0 -12" fill="#ffb347"/>
+    <!-- fairy lights -->
+    <path d="M0 14 Q90 56 180 14 Q270 56 360 14" fill="none" stroke="#4a2e1f" stroke-width="1.5"/>
+    <g class="bulb b0"><circle cx="20" cy="22" r="8" fill="#ffd23f" opacity="0.3"/><circle cx="20" cy="22" r="3" fill="#ffd23f"/></g><g class="bulb b1"><circle cx="52" cy="31" r="8" fill="#ffb347" opacity="0.3"/><circle cx="52" cy="31" r="3" fill="#ffb347"/></g><g class="bulb b2"><circle cx="84" cy="35" r="8" fill="#ff8fab" opacity="0.3"/><circle cx="84" cy="35" r="3" fill="#ff8fab"/></g><g class="bulb b0"><circle cx="116" cy="33" r="8" fill="#ffd23f" opacity="0.3"/><circle cx="116" cy="33" r="3" fill="#ffd23f"/></g><g class="bulb b1"><circle cx="148" cy="26" r="8" fill="#ffb347" opacity="0.3"/><circle cx="148" cy="26" r="3" fill="#ffb347"/></g><g class="bulb b2"><circle cx="180" cy="14" r="8" fill="#ff8fab" opacity="0.3"/><circle cx="180" cy="14" r="3" fill="#ff8fab"/></g><g class="bulb b0"><circle cx="212" cy="26" r="8" fill="#ffd23f" opacity="0.3"/><circle cx="212" cy="26" r="3" fill="#ffd23f"/></g><g class="bulb b1"><circle cx="244" cy="33" r="8" fill="#ffb347" opacity="0.3"/><circle cx="244" cy="33" r="3" fill="#ffb347"/></g><g class="bulb b2"><circle cx="276" cy="35" r="8" fill="#ff8fab" opacity="0.3"/><circle cx="276" cy="35" r="3" fill="#ff8fab"/></g><g class="bulb b0"><circle cx="308" cy="31" r="8" fill="#ffd23f" opacity="0.3"/><circle cx="308" cy="31" r="3" fill="#ffd23f"/></g><g class="bulb b1"><circle cx="340" cy="22" r="8" fill="#ffb347" opacity="0.3"/><circle cx="340" cy="22" r="3" fill="#ffb347"/></g>
     <!-- rug -->
-    <ellipse cx="180" cy="340" rx="140" ry="24" fill="#c9184a" opacity="0.8"/>
-    <ellipse cx="180" cy="340" rx="112" ry="17" fill="none" stroke="#ffc2d1" stroke-width="3"/>
-    <!-- sofa -->
-    <rect x="62" y="188" width="236" height="96" rx="28" fill="#8f2d3b"/>
-    <rect x="52" y="258" width="256" height="54" rx="14" fill="#a83b4c"/>
-    <path d="M180 262 V308" stroke="#8f2d3b" stroke-width="3"/>
-    <rect x="38" y="230" width="44" height="86" rx="20" fill="#b8485a"/>
-    <rect x="278" y="230" width="44" height="86" rx="20" fill="#b8485a"/>
-    <path d="M60 316 v12 M300 316 v12" stroke="#5b3b28" stroke-width="9" stroke-linecap="round"/>
-    <rect x="78" y="220" width="46" height="42" rx="12" fill="#ffc2d1" transform="rotate(-12 101 241)"/>
-    <rect x="238" y="220" width="46" height="42" rx="12" fill="#ffd166" transform="rotate(12 261 241)"/>
-    <!-- plant -->
-    <path d="M22 296 Q2 262 14 248 Q28 266 24 296 Q28 240 42 234 Q48 266 28 296 Q46 264 58 268 Q50 292 28 298" fill="#2f8f4e"/>
-    <path d="M10 296 H42 L37 328 H15 Z" fill="#c96f4a"/>
+    <ellipse cx="150" cy="340" rx="140" ry="24" fill="#e8b84a"/>
+    <ellipse cx="150" cy="340" rx="114" ry="17" fill="none" stroke="#c9184a" stroke-width="3" stroke-dasharray="8 6"/>
 
-    <!-- Shanty on the sofa -->
-    <g transform="translate(112.5 178) scale(1.35)">
-      <rect x="40" y="0" width="20" height="18" fill="#a86b4c"/>
-      <path d="M32 16 L16 46 M68 16 L84 46" stroke="#a86b4c" stroke-width="9" stroke-linecap="round"/>
-      <g class="clothes sitting"></g>
-      <path d="M16 46 L32 68 M84 46 L68 68" stroke="#a86b4c" stroke-width="8" stroke-linecap="round"/>
+    <!-- sofa and Shanty, scaled together to leave room for the fire -->
+    <g transform="translate(-22.4 14) scale(0.88)">
+      <rect x="62" y="188" width="236" height="96" rx="28" fill="#2f6f62"/>
+      <rect x="52" y="258" width="256" height="54" rx="14" fill="#3d8575"/>
+      <path d="M118 262 V308 M242 262 V308" stroke="#2f6f62" stroke-width="3"/>
+      <rect x="38" y="230" width="44" height="86" rx="20" fill="#4a9a88"/>
+      <rect x="278" y="230" width="44" height="86" rx="20" fill="#4a9a88"/>
+      <path d="M60 316 v38 M300 316 v38" stroke="#4a2e1f" stroke-width="9" stroke-linecap="round"/>
+      <rect x="78" y="220" width="46" height="42" rx="12" fill="#ffc2d1" transform="rotate(-12 101 241)"/>
+      <rect x="236" y="220" width="46" height="42" rx="12" fill="#ffd166" transform="rotate(12 259 241)"/>
+      <!-- knitted blanket over the arm -->
+      <path d="M36 236 Q60 222 84 236 L88 296 L76 290 L66 298 L56 290 L46 298 L34 292 Z" fill="#f3d9b1"/>
+      <path d="M38 252 H85 M37 268 H86 M36 282 H87" stroke="#c9184a" stroke-width="4"/>
+      <!-- sleeping cat -->
+      <g class="cat"><ellipse cx="258" cy="260" rx="27" ry="15" fill="#e79a4f"/><circle cx="240" cy="258" r="12" fill="#e79a4f"/>
+      <path d="M230 251 l1 -11 9 7 Z M242 246 l9 -6 0 12 Z" fill="#e79a4f"/>
+      <path d="M233 258 q3 3 6 0 M243 258 q3 3 6 0" fill="none" stroke="#5b3b28" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M283 262 q6 14 -30 13" fill="none" stroke="#c97d35" stroke-width="7" stroke-linecap="round"/></g>
+
+      <!-- Shanty -->
+      <g transform="translate(112.5 178) scale(1.35)">
+        <rect x="40" y="0" width="20" height="18" fill="#a86b4c"/>
+        <path d="M32 16 L16 46 M68 16 L84 46" stroke="#a86b4c" stroke-width="9" stroke-linecap="round"/>
+        <g class="clothes sitting"></g>
+        <path d="M16 46 L32 68 M84 46 L68 68" stroke="#a86b4c" stroke-width="8" stroke-linecap="round"/>
+        <!-- spiral lollipop -->
+        <g transform="translate(68 68) rotate(18)">
+          <path d="M0 6 V-24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <circle cy="-35" r="13" fill="#fff" stroke="#c9184a" stroke-width="1.5"/>
+          <path d="M0 -35 a2 2 0 0 1 4 0 a4 4 0 0 1 -8 0 a6 6 0 0 1 12 0 a8 8 0 0 1 -16 0 a10 10 0 0 1 20 0 a12 12 0 0 1 -24 0" fill="none" stroke="#ff4f81" stroke-width="2.6" stroke-linecap="round"/>
+          <circle r="4.5" fill="#a86b4c"/>
+        </g>
+      </g>
+      <image href="head3.png" x="128" y="56" width="104" height="141"/>
+      <svg class="cap" x="137" y="62" width="85" height="60" viewBox="0 0 100 70" overflow="visible"></svg>
     </g>
-    <image href="head3.png" x="128" y="56" width="104" height="141"/>
-    <svg class="cap" x="137" y="62" width="85" height="60" viewBox="0 0 100 70" overflow="visible"></svg>
 
-    <!-- coffee table with cocoa -->
-    <rect x="262" y="330" width="70" height="10" rx="4" fill="#5b3b28"/>
-    <path d="M270 340 v18 M324 340 v18" stroke="#5b3b28" stroke-width="5"/>
-    <text x="297" y="330" font-size="22" text-anchor="middle">☕</text>
+    <!-- coffee table with cocoa and cookies -->
+    <rect x="256" y="334" width="92" height="10" rx="4" fill="#4a2e1f"/>
+    <path d="M266 344 v18 M338 344 v18" stroke="#4a2e1f" stroke-width="5"/>
+    <path class="steam" d="M282 310 q-6 -8 0 -14 M292 310 q6 -8 0 -14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="287" y="334" font-size="22" text-anchor="middle">☕</text>
+    <text x="322" y="333" font-size="18" text-anchor="middle">🍪</text>
   </svg>
 
   <form id="talk" class="card">
     <label for="thought">Have anything on your mind that you would want to discuss?</label>
-    <p>Shanty has not figured out how to send the messages you type here to him so whatever you type here, just send him a screenshot or you could just leave the message here</p>
-    <textarea id="thought" rows="4" maxlength="2000"></textarea>
+    <textarea id="thought" rows="4" maxlength="2000" placeholder="Dear Shanty..." required></textarea>
+    <button id="send" type="submit">💌 Send to Shanty</button>
+    <p id="sent" role="status"></p>
   </form>
 
-  <script src="outfit.js?v=4"></script>
-  <script src="lounge.js"></script>
+  <script src="outfit.js?v=5"></script>
+  <script src="lounge.js?v=2"></script>
 </body>
 </html>

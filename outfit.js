@@ -119,17 +119,25 @@ function bodyArt(outfit, sitting = false, back = false) {
       ? `<path d="M50 24 V54" stroke="#7a4a33" stroke-width="1.5" stroke-linecap="round"/>`
       : `<circle cx="50" cy="50" r="1.5" fill="#7a4a33"/>`)
     : side(getItem("shirt", outfit.shirt), back);
-  // seen from the front, sitting legs look shorter and further apart
+  // seen from the front, sitting legs look a bit shorter and further apart
   const lower = art => sitting
-    ? `<g transform="translate(50 66) scale(1.3 0.7) translate(-50 -66)">${art}</g>`
+    ? `<g transform="translate(50 66) scale(1.15 0.95) translate(-50 -66)">${art}</g>`
     : art;
-  return lower(`<path d="M40 66 L36 108 M60 66 L64 108" stroke="#a86b4c" stroke-width="11" stroke-linecap="round"/>`) +
+  const bare = `<path d="M40 66 L36 108 M60 66 L64 108" stroke="#a86b4c" stroke-width="11" stroke-linecap="round"/>`;
+  const clothed = getItem("pants", outfit.pants).art + getItem("shoes", outfit.shoes).art;
+  // when sitting, everything below the knee is drawn again for each leg so it can swing
+  const legsOf = art => sitting
+    ? `<g clip-path="url(#thighs)">${art}</g>` +
+      `<g class="shin left" clip-path="url(#shin-left)">${art}</g>` +
+      `<g class="shin right" clip-path="url(#shin-right)">${art}</g>`
+    : art;
+  return lower(legsOf(bare)) +
     `<rect x="28" y="40" width="44" height="27" rx="8" fill="#a86b4c"/>` +
     (back
       // from behind the top stops higher up, so the underwear shows below it
       ? `<g transform="translate(0 12) scale(1 0.88) translate(0 -12)">${shirt}</g>` + side(getItem("underwear", outfit.underwear), back)
       : getItem("underwear", outfit.underwear).art + shirt) +
-    lower(getItem("pants", outfit.pants).art + getItem("shoes", outfit.shoes).art);
+    lower(legsOf(clothed));
 }
 
 // draw an outfit onto every character inside `root`
