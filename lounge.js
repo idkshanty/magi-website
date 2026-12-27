@@ -1,6 +1,6 @@
-// Shanty's Web3Forms access key: messages get emailed to him once this is filled in.
+// Shanty's Web3Forms access key: messages from the lounge get emailed to him.
 // (This kind of key is meant to be public.)
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "f51fa7a3-7b5d-44d7-ad92-b454d6b8153b";
 
 // whatever she types is kept on this device until it has been sent
 const thought = document.getElementById("thought");
