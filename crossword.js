@@ -1,15 +1,16 @@
 // Shantys Crossword
 const words = [
-  { answer: "BROWNIE",    row: 1,  col: 0,  dir: "across", clue: "One of Magi's fav desserts from Chic" },
-  { answer: "BALI",       row: 6,  col: 2,  dir: "across", clue: "The vacation spot that was initially planned for the couple when in Malaysia" },
-  { answer: "ALEJANDRO",  row: 7,  col: 5,  dir: "across", clue: "The Cuban rat that shouldn't be following you because he likes you and that is not cool" },
-  { answer: "ANDREA",     row: 12, col: 7,  dir: "across", clue: "The name of the Italian place's owner who is from Rome" },
-  { answer: "ZANZIBAR",   row: 15, col: 9,  dir: "across", clue: "One of the places where Magi wants to marry Shanty" },
-  { answer: "VOLLEYBALL", row: 0,  col: 2,  dir: "down",   clue: "The sport that initially got Magi to notice Shant" },
-  { answer: "BATMAN",     row: 1,  col: 0,  dir: "down",   clue: "First superhero Shanty portrayed himself as when we first started flirting" },
-  { answer: "MIAMI",      row: 5,  col: 5,  dir: "down",   clue: "The couple's first vacation spot" },
-  { answer: "MELACCA",    row: 6,  col: 7,  dir: "down",   clue: "The vacation spot the couple went to with Shanty's parents" },
-  { answer: "CESSNA",     row: 11, col: 11, dir: "down",   clue: "Referred to as the flying shitbox by Shanty" },
+  { answer: "SINGAPORE", row: 0, col: 6, dir: "across", clue: "The country that doesnt exist but people like it for some reason." },
+  { answer: "COPILOT", row: 3, col: 6, dir: "across", clue: "when shanty flies a cessna, magi will be his ____" },
+  { answer: "ESTATHE", row: 5, col: 0, dir: "across", clue: "Magis favourite drink" },
+  { answer: "SHAGISTAN", row: 6, col: 9, dir: "across", clue: "Shantys hayday username" },
+  { answer: "KILL", row: 7, col: 3, dir: "across", clue: "When some guy says he likes magi this is what we shall do to him" },
+  { answer: "PINGPONG", row: 10, col: 17, dir: "across", clue: "The sport the couple played so much in the cte ground floor" },
+  { answer: "DIWALI", row: 12, col: 9, dir: "across", clue: "festival of lights" },
+  { answer: "SEYCHELLES", row: 0, col: 6, dir: "down", clue: "Island country in the Indian Ocean" },
+  { answer: "AIRASIA", row: 2, col: 9, dir: "down", clue: "The airline that the couple took to go to thailand" },
+  { answer: "GAGANDEEP", row: 2, col: 17, dir: "down", clue: "Indian name magi knows from italy" },
+  { answer: "FRIDAKAHLO", row: 4, col: 13, dir: "down", clue: "Self portrait with thorn necklace and humming bird." },
 ];
 
 const grid = document.getElementById("cw-grid");
