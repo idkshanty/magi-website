@@ -19,65 +19,132 @@ a {
   text-decoration: none;
 }
 
-h1 {
-  font-family: "Pacifico", cursive;
-  font-weight: normal;
+/* the front desk */
+#office {
+  --counter: 150px;
+  --tall: clamp(250px, 100svh - 420px, 480px); /* how tall he stands */
+  position: relative;
+  max-width: 440px;
+  height: calc(var(--counter) + var(--tall) * 0.91 + 160px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 6px solid #5b3b28;
+  border-radius: 20px;
+  /* parcel shelves on a cream wall */
+  background: repeating-linear-gradient(transparent 0 86px, #b9845a 86px 94px) 0 40px, #f6dfc0;
+}
+
+#sign {
+  margin: 12px 12px 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #800f2f;
   color: white;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
-#letters {
-  max-width: 420px;
-  margin: auto;
-}
-
-#letters button {
-  display: block;
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 20px;
-  border: 2px solid #800f2f;
-  border-radius: 8px;
-  background: #fff8f0;
-  color: #800f2f;
-  font: inherit;
-}
-
-#guide {
-  position: fixed;
-  right: 8px;
-  bottom: 0;
-  width: 220px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-#guide[hidden] { display: none; }
-
-#guide-bubble {
-  width: 100%;
-  min-height: 90px;
-  box-sizing: border-box;
-  margin-bottom: 8px;
-  padding: 12px;
+#says {
+  position: relative;
+  z-index: 2;
+  margin: 0 16px;
+  padding: 12px 14px;
   border-radius: 16px;
   background: white;
+  box-shadow: 0 6px 18px rgba(60, 0, 25, 0.18);
+  line-height: 1.35;
+}
+
+#says::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  margin-left: -10px;
+  border: 10px solid transparent;
+  border-bottom: 0;
+  border-top-color: white;
+}
+
+#postman {
+  position: absolute;
+  left: 50%;
+  /* the counter hides everything below his hips */
+  bottom: calc(var(--counter) - var(--tall) * 0.09);
+  height: var(--tall);
+  transform: translateX(-50%);
+}
+
+#counter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--counter);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 16px 10px;
+  border-top: 16px solid #5b3b28;
+  background: repeating-linear-gradient(90deg, #a9744f 0 44px, #8f5f3e 44px 47px);
+}
+
+.prop { position: absolute; top: -48px; font-size: 36px; }
+.bell { left: 12px; }
+.box { right: 12px; }
+
+#name-form label { display: block; margin-bottom: 6px; color: white; font-weight: bold; }
+#name-form div { display: flex; gap: 8px; }
+#name-form[hidden], #track[hidden] { display: none; }
+
+#name {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #800f2f;
+  border-radius: 12px;
+  font-size: 16px; /* stops iPhones zooming in */
+}
+
+#counter button, #tracker button {
+  border: none;
+  border-radius: 12px;
+  background: #c9184a;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#name-form button { padding: 0 18px; }
+#track { padding: 16px; font-size: 18px !important; }
+
+/* the tracking window */
+#tracker {
+  width: min(400px, 100% - 24px);
+  box-sizing: border-box;
+  padding: 16px;
+  border: 3px solid #800f2f;
+  border-radius: 18px;
+  background: #fff8f0;
   color: #800f2f;
+  text-align: center;
 }
 
-#guide img {
-  height: 18vh;
-  position: relative;
-  z-index: 1;
-  margin-bottom: -1vh;
-}
+#tracker::backdrop { background: rgba(60, 0, 25, 0.55); }
+#tracker h2 { margin: 4px 36px 10px; }
+#tracker p { margin: 6px 0; }
+#tracker img { display: block; width: 100%; margin-top: 10px; border-radius: 12px; }
+#tracker .route { font-size: 13px; }
+#tracker #tracker-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; }
 
-#guide svg {
-  height: 10vh;
-  transform: translateX(-1.6vh);
-}
+#countdown { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+#countdown span { min-width: 58px; padding: 8px 4px; border-radius: 12px; background: #ffe5ec; font-size: 11px; }
+#countdown b { display: block; font-size: 22px; }
 
-body { padding-top: 70px; } /* so Back home isn't under the menu button */
+body { padding: 68px 10px 10px; }
+#home-link { position: absolute; top: 14px; left: 66px; }
 
 #menu-btn {
   position: fixed;
@@ -123,11 +190,4 @@ body { padding-top: 70px; } /* so Back home isn't under the menu button */
   color: #800f2f;
   font: inherit;
   text-align: left;
-}
-
-.empty {
-  padding: 20px;
-  border: 2px solid #800f2f;
-  border-radius: 8px;
-  background: #fff8f0;
 }
