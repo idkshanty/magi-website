@@ -147,14 +147,15 @@ body.playing #guide:not(.finale) { display: none; }
   cursor: pointer;
 }
 
-/* 17 columns x 17 rows, shrinks to fit a phone */
+/* 25 columns x 14 rows: squares stay big enough to tap, so phones scroll sideways */
 #cw-grid {
   display: grid;
-  grid-template-columns: repeat(17, minmax(0, 1fr));
-  grid-template-rows: repeat(17, minmax(0, 1fr));
-  aspect-ratio: 1;
-  max-width: 510px;
+  grid-template-columns: repeat(25, minmax(24px, 1fr));
+  grid-template-rows: repeat(14, 26px);
+  max-width: 650px;
   margin: 12px auto;
+  padding-bottom: 6px;
+  overflow-x: auto;
 }
 
 #crossword { margin: 0 -14px; }
