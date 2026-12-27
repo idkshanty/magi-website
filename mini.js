@@ -12,11 +12,6 @@ async function guideSays(lines) {
   guide.hidden = true; // he leaves
 }
 
-const intro = guideSays([
-  "Ahhh yes, Shanty knows how much you love these so he made them special for you",
-  "Aha, welcome to your own mini games designed and run by Shant!!!!!, I will leave you here so you can go have fun and then I will come back to pick you up in a little bit!!!"
-]);
-
 // once both puzzles are solved, he comes back
 const done = new Set();
 try {
@@ -32,7 +27,6 @@ async function solved(game) {
   if (congratulated || !done.has("crossword") || !done.has("wordle")) return;
   congratulated = true;
 
-  await intro; // let him finish his first speech
   const guide = document.getElementById("guide");
   guide.classList.add("finale"); // show him even during a game
   await guideSays([
