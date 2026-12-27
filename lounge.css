@@ -76,5 +76,5 @@ h1 { margin: 0 0 10px; color: #ffe5ec; font-size: 26px; }
 @keyframes steam { from { opacity: 0.8; transform: translateY(3px); } to { opacity: 0; transform: translateY(-7px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .shin, .flame, .flake, .bulb, .steam { animation: none; }
+  .flame, .flake, .bulb, .steam { animation: none; }
 }
