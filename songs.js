@@ -121,6 +121,8 @@ function showYours() {
   }));
   document.getElementById("empty").hidden = yours.length > 0;
   document.getElementById("yours").parentElement.hidden = yours.length === 0;
+  document.getElementById("send-songs").hidden = yours.length === 0;
+  document.getElementById("sent").textContent = ""; // the list has changed
 }
 showYours();
 
@@ -181,6 +183,36 @@ document.querySelectorAll(".carousel").forEach(box => {
   const track = box.querySelector(".track");
   box.querySelector(".prev").addEventListener("click", () => track.scrollBy({ left: -162 }));
   box.querySelector(".next").addEventListener("click", () => track.scrollBy({ left: 162 }));
+});
+
+// emails her list to Shanty through Web3Forms (this kind of key is meant to be public)
+const WEB3FORMS_KEY = "f51fa7a3-7b5d-44d7-ad92-b454d6b8153b";
+
+document.getElementById("send-songs").addEventListener("click", async e => {
+  const button = e.currentTarget;
+  const sent = document.getElementById("sent");
+  button.disabled = true;
+  sent.textContent = "Sending...";
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Songs for you to listen to 🎶",
+        from_name: "Some Sexy Songs For You",
+        message: yours.map((song, i) =>
+          `${i + 1}. ${song.title}${song.artist ? ` by ${song.artist}` : ""}${song.link ? `\n${song.link}` : ""}`
+        ).join("\n\n"),
+      }),
+    });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message);
+    sent.textContent = "Sent! Shanty will give them a listen 💗";
+  } catch {
+    sent.textContent = "That didn't send. Your songs are still here, try again.";
+  }
+  button.disabled = false;
 });
 
 // menu

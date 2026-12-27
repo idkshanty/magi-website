@@ -146,3 +146,19 @@ h2 { color: #ffc2e2; }
   text-transform: uppercase;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
+
+#send-songs {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ff4d8d, #c9184a);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+#send-songs[hidden] { display: none; }
+#send-songs:disabled { opacity: 0.6; }
+#sent:empty { display: none; }
