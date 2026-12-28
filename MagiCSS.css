@@ -357,6 +357,6 @@ h1, .card h2, .logo, .me-title {
 }
 
 /* the name on the intro screen, written by intro-name.js */
-#name-ink { width: min(92vw, 560px); margin: 6px 0; }
+#name-ink { width: min(92vw, 560px); margin: 6px 0; filter: drop-shadow(0 2px 1px #4a0520) drop-shadow(0 6px 6px rgba(40, 0, 18, 0.85)) drop-shadow(0 0 18px rgba(74, 5, 40, 0.8)); }
 #splash { background: linear-gradient(170deg, #c0456c, #8f1d45 55%, #5c0f2b); color: #ffe5ec; }
-#splash p { max-width: 22em; margin: 14px 16px 0; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(17px, 4.8vw, 24px); line-height: 1.35; text-align: center; text-wrap: balance; color: #ffd6e0; text-shadow: 0 2px 10px rgba(40, 0, 15, 0.55); }
+#splash p { max-width: 22em; margin: 14px 16px 0; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(17px, 4.8vw, 24px); line-height: 1.35; text-align: center; text-wrap: balance; color: #ffd6e0; text-shadow: 0 1px 1px #4a0520, 0 3px 4px #3b0318, 0 6px 14px rgba(40, 0, 18, 0.85), 0 0 26px rgba(74, 5, 40, 0.8); }
