@@ -12,7 +12,6 @@ async function guideSays(lines) {
 }
 
 guideSays([
-  "This page will display animated stories shortly. Please be patient until they are uploaded.",
   "Thank you for being a great girlfriend and wife. I wish you Merry Christmas, and I hope you liked my little website that I have made for you. I will be changing it constantly, and I'll tell you when to go look at it. I love you, and I miss you a lot."
 ]);
 
