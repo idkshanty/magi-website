@@ -110,22 +110,22 @@ h2 { font-size: 18px; margin: 18px 0 8px; }
 
 .carousel[hidden] { display: none; }
 
-/* late-night R&B mood: deep plum with a soft pink glow */
-html { background: #12061f; }
+/* late-night R&B mood: deep wine with a soft pink glow */
+html { background: #24060f; }
 body {
   min-height: 100vh;
   color: #ffe5ec;
   background:
-    radial-gradient(circle at 50% 0, rgba(255, 77, 141, 0.35), transparent 55%),
-    linear-gradient(170deg, #3a0d4f, #22093a 45%, #12061f);
+    radial-gradient(circle at 50% 0, rgba(255, 143, 171, 0.35), transparent 55%),
+    linear-gradient(170deg, #5c0f2b, #3d0a1d 45%, #24060f);
   background-attachment: fixed;
 }
-h1 { color: #ff8fc7; text-shadow: 0 0 18px rgba(255, 77, 141, 0.7); }
-h2 { color: #ffc2e2; }
-#empty, #credit { color: #e9cfff; }
+h1 { color: #ff8fab; text-shadow: 0 0 18px rgba(255, 143, 171, 0.7); }
+h2 { color: #ffc2d1; }
+#empty, #credit { color: #ffd6df; }
 #side-nav { color: #800f2f; }
 .cover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
-#add { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 143, 199, 0.35); }
+#add { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 143, 171, 0.35); }
 #add label { color: #ffe5ec; }
 
 /* corner ribbon across a cover */
@@ -137,7 +137,7 @@ h2 { color: #ffc2e2; }
   width: 150px;
   padding: 4px 0;
   transform: rotate(45deg);
-  background: linear-gradient(90deg, #ff4d8d, #c9184a);
+  background: linear-gradient(90deg, #ff5c8a, #c9184a);
   color: white;
   font-size: 11px;
   font-style: normal;
@@ -153,7 +153,7 @@ h2 { color: #ffc2e2; }
   padding: 13px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(90deg, #ff4d8d, #c9184a);
+  background: linear-gradient(90deg, #ff5c8a, #c9184a);
   color: white;
   font: inherit;
   font-weight: bold;

@@ -1,20 +1,3 @@
-const wait = ms => new Promise(done => setTimeout(done, ms));
-
-// he stays on screen so she can reread the last message
-async function guideSays(lines) {
-  const bubble = document.getElementById("guide-bubble");
-  document.getElementById("guide").hidden = false;
-
-  for (const [i, line] of lines.entries()) {
-    bubble.textContent = line;
-    if (i < lines.length - 1) await wait(Math.max(3000, line.length * 50)); // time to read
-  }
-}
-
-guideSays([
-  "Thank you for being a great girlfriend and wife. I wish you Merry Christmas, and I hope you liked my little website that I have made for you. I will be changing it constantly, and I'll tell you when to go look at it. I love you, and I miss you a lot."
-]);
-
 // menu
 const nav = document.getElementById("side-nav");
 document.getElementById("menu-btn").addEventListener("click", () => nav.classList.toggle("open"));

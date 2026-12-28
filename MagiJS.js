@@ -178,6 +178,11 @@ function countVisit() {
   document.getElementById("cal-count").textContent = `💗 ${total} ${total === 1 ? "day" : "days"}`;
 }
 
+// a tab left open overnight still counts the new day when she comes back to it
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && lock.classList.contains("hide")) countVisit();
+});
+
 // coming back from the post office: skip the intro
 if (location.hash === "#home") {
   splash.style.display = "none";

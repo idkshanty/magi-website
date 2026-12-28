@@ -6,7 +6,7 @@ body {
   min-height: 100vh;
   font-family: "Trebuchet MS", sans-serif;
   text-align: center;
-  background: linear-gradient(160deg, #ff8fab, #ffc2d1, #ffe5ec);
+  background: linear-gradient(170deg, #ffb3c6, #ffd6df 45%, #fff0f3);
   background-attachment: fixed;
   color: #800f2f;
 }
