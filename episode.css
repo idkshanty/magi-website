@@ -1,0 +1,59 @@
+body { max-width: 440px; margin: 0 auto; padding: 12px; }
+h1 { margin: 8px 0; font-size: 26px; }
+
+#stage {
+  position: relative;
+  height: clamp(380px, 100svh - 210px, 620px);
+  overflow: hidden;
+  border: 5px solid #800f2f;
+  border-radius: 20px;
+  background: linear-gradient(#9fd3ff 0 68%, #8ccf6f 68%);
+  transition: background 0.6s;
+}
+#stage.villain { background: linear-gradient(#ff8c42 0 68%, #c9a227 68%); }
+
+#house { position: absolute; left: 2%; bottom: 28%; width: 55%; }
+
+.who {
+  position: absolute;
+  bottom: 4%;
+  height: 52%;
+  transition: translate 0.7s ease, opacity 0.5s;
+  animation: bob 2.4s ease-in-out infinite alternate;
+}
+#shanty { left: 2%; }
+#princess { right: 2%; }
+#weather { left: 27%; bottom: 10%; height: 56%; }
+.who.away { opacity: 0; translate: 0 40px; }
+@keyframes bob { to { transform: translateY(-6px); } }
+
+#line {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: white;
+  color: #800f2f;
+  box-shadow: 0 6px 18px rgba(60, 0, 25, 0.2);
+}
+#speaker { display: block; font-size: 12px; text-transform: uppercase; color: #c9184a; }
+#speaker:empty { display: none; }
+
+#controls { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+#controls button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #c9184a;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+#controls button:disabled { opacity: 0.4; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .who { animation: none; }
+}

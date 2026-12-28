@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episode 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mini.css">
+  <link rel="stylesheet" href="theme.css?v=5">
+  <link rel="stylesheet" href="episode.css">
+</head>
+<body>
+  <a href="stories.html">← Back to stories</a>
+  <h1>📖 Episode 1</h1>
+
+  <div id="stage">
+    <svg id="house" viewBox="0 0 200 170" aria-hidden="true">
+      <rect x="30" y="70" width="140" height="100" fill="#e8d3b0"/>
+      <path d="M18 76 L100 18 L182 76 Z" fill="#8f5a44"/>
+      <rect x="86" y="114" width="30" height="56" rx="3" fill="#6f4429"/>
+      <rect x="44" y="92" width="30" height="28" fill="#cfeaff" stroke="#fff" stroke-width="4"/>
+      <rect x="128" y="92" width="30" height="28" fill="#cfeaff" stroke="#fff" stroke-width="4"/>
+    </svg>
+    <img id="shanty" class="who" src="story-shanty.svg" alt="Shanty in a hoodie and shorts">
+    <img id="princess" class="who" src="story-princess.svg" alt="The princess in a blue gown">
+    <img id="weather" class="who" src="story-weather-man.svg" alt="Weather Man, whose head is the sun">
+    <div id="line" aria-live="polite"><b id="speaker"></b><span id="words"></span></div>
+  </div>
+
+  <div id="controls">
+    <button id="back">❮ Back</button>
+    <span id="count"></span>
+    <button id="next">Next ❯</button>
+  </div>
+
+  <script src="episode1.js"></script>
+</body>
+</html>
