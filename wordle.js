@@ -12,25 +12,7 @@
   const section = document.getElementById("wordle");
 
   // each puzzle keeps its own guesses, so she can switch back and forth
-  // saved, so reloading the page doesn't give her a fresh go
-  let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem("wordle")) || {};
-  } catch {}
-  const played = puzzles.map(p => (saved.played && saved.played[p.answer]) || []);
-  let lastDone = saved.lastDone || 0;
-  const wait = 24 * 60 * 60 * 1000;
-  function keep() {
-    try {
-      localStorage.setItem("wordle", JSON.stringify({
-        played: Object.fromEntries(puzzles.map((p, i) => [p.answer, played[i]])),
-        lastDone,
-      }));
-    } catch {}
-  }
-  const finished = i => played[i].includes(puzzles[i].answer) || played[i].length === tries;
-  // how long until she may play an unfinished puzzle
-  const waitLeft = () => finished(current) ? 0 : Math.max(0, lastDone + wait - Date.now());
+  const played = puzzles.map(() => []);
   let current = 0;
   let answer, rows, row, guess, over;
 
@@ -85,6 +67,7 @@
     const won = played[current].includes(answer);
     over = won || row === tries;
     message.textContent = won ? "You got it!! 💗" : over ? `It was ${answer}` : "";
+    document.getElementById("wd-again").hidden = !over;
     return won;
   }
 
@@ -114,22 +97,7 @@
     document.getElementById("wd-prev").disabled = current === 0;
     document.getElementById("wd-next").disabled = current === puzzles.length - 1;
     finish();
-    showWait();
   }
-
-  function showWait() {
-    const left = Math.ceil(waitLeft() / 1000);
-    const timer = document.getElementById("wd-timer");
-    if (left) {
-      const two = n => String(n).padStart(2, "0");
-      timer.textContent = `⏳ Next wordle in ${two(Math.floor(left / 3600))}h ${two(Math.floor(left / 60) % 60)}m ${two(left % 60)}s`;
-    } else {
-      timer.textContent = finished(current) && puzzles.every((p, i) => finished(i))
-        ? "You've done them all, more coming soon 💗" : "";
-    }
-    section.classList.toggle("waiting", left > 0);
-  }
-  setInterval(showWait, 1000);
 
   function submit() {
     if (guess.length < answer.length) {
@@ -140,15 +108,11 @@
     played[current].push(guess);
     row++;
     guess = "";
-    const won = finish();
-    if (over) lastDone = Date.now();
-    keep();
-    showWait();
-    if (won) solved("wordle");
+    if (finish()) solved("wordle");
   }
 
   function press(key) {
-    if (over || waitLeft()) return;
+    if (over) return;
     message.textContent = "";
     if (key === "Enter") return submit();
     if (key === "Backspace") guess = guess.slice(0, -1);
@@ -164,6 +128,11 @@
     if (e.key === "Enter" && e.target.closest("a, button")) return; // let buttons work
     if (e.key === "Enter" || e.key === "Backspace") press(e.key);
     else if (/^[a-z]$/i.test(e.key)) press(e.key.toUpperCase());
+  });
+
+  document.getElementById("wd-again").addEventListener("click", () => {
+    played[current] = [];
+    show(current);
   });
 
   [["wd-prev", -1], ["wd-next", 1]].forEach(([id, step]) => {
