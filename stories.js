@@ -1,6 +1,3 @@
-// he hangs out on the page
-document.getElementById("guide").hidden = false;
-
 // menu
 const nav = document.getElementById("side-nav");
 document.getElementById("menu-btn").addEventListener("click", () => nav.classList.toggle("open"));
