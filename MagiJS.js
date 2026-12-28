@@ -6,7 +6,7 @@ function hideSplash() {
 }
 
 splash.addEventListener("click", hideSplash);
-setTimeout(hideSplash, 4000);
+setTimeout(hideSplash, 6500); // long enough for the name to finish writing
 
 // lock screen
 const PASSWORD = "1808";
