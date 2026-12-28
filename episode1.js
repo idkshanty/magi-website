@@ -6,7 +6,7 @@ const scenes = [
   { who: "Princess", say: "Wait... who is that?", on: ["shanty", "princess"] },
   { who: "Shanty", say: "Who, me?", on: ["shanty", "princess"] },
   { who: "Princess", say: "Yes, you. The one in the hoodie.", on: ["shanty", "princess"] },
-  { who: "Weather Man", say: "Todays forecast: NO princesses for regular guys!", on: ["shanty", "princess", "weather"], villain: true },
+  { who: "A-Presto", say: "Todays forecast: NO princesses for regular guys!", on: ["shanty", "princess", "weather"], villain: true },
   { who: "", say: "To be continued...", on: ["shanty", "princess", "weather"], villain: true },
 ];
 
