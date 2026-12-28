@@ -7,12 +7,19 @@ h1 { margin: 8px 0; font-size: 26px; }
   overflow: hidden;
   border: 5px solid #800f2f;
   border-radius: 20px;
-  background: linear-gradient(#9fd3ff 0 68%, #8ccf6f 68%);
-  transition: background 0.6s;
+  background: #7fc4ff;
 }
-#stage.villain { background: linear-gradient(#ff8c42 0 68%, #c9a227 68%); }
 
-#house { position: absolute; left: 2%; bottom: 28%; width: 55%; }
+/* opening shot: the camera drifts towards the castle */
+#castle { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 58%; animation: closer 9s ease-in-out forwards; }
+@keyframes closer { to { transform: scale(1.14); } }
+.cloud { animation: drift linear infinite alternate; }
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(34px); } }
+.flag { transform-box: fill-box; transform-origin: left; animation: wave 0.9s ease-in-out infinite alternate; }
+@keyframes wave { to { transform: scaleX(0.7) skewY(8deg); } }
+.smoke { opacity: 0; animation: smoke 4s ease-out infinite; }
+@keyframes smoke { 10% { opacity: 0.85; } to { opacity: 0; transform: translate(10px, -34px) scale(1.8); } }
+#stage.paused * { animation-play-state: paused !important; }
 
 .who {
   position: absolute;
@@ -27,6 +34,7 @@ h1 { margin: 8px 0; font-size: 26px; }
 .who.away { opacity: 0; translate: 0 40px; }
 @keyframes bob { to { transform: translateY(-6px); } }
 
+#line[hidden] { display: none; }
 #line {
   position: absolute;
   top: 10px;
@@ -55,5 +63,5 @@ h1 { margin: 8px 0; font-size: 26px; }
 #controls button:disabled { opacity: 0.4; cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
-  .who { animation: none; }
+  .who, #castle, .cloud, .flag, .smoke { animation: none; }
 }
