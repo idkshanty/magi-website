@@ -26,10 +26,23 @@ const scenes = [
   { set: "meet", who: "Carter the Larper", say: "So when can I see you again?", on: ["princess", "larper"], sad: true, took: true, seconds: 5 },
   { set: "meet", who: "Princess", say: "Soon.", on: ["princess", "larper"], sad: true, took: true, seconds: 4 },
   { set: "meet", who: "Princess (under her breath)", say: "Hopefully never.", on: ["princess", "larper"], sad: true, took: true, walk: true, music: true, seconds: 5 },
-  { set: "leave", who: "Princess (thinking)", say: "No one in this town is really fun anymore. Everyone wants me for my possessions and my body.", on: [], seconds: 8 },
-  { set: "leave", who: "Princess (thinking)", say: "I wish I would find one guy that would want me for me, someone sweet and someone caring.", on: [], seconds: 9 },
-  { set: "court", who: N, say: "Then she reaches the volleyball field...", on: [], seconds: 5 },
-  { set: "court", who: "", say: "", on: [], drop: true, seconds: 14 },
+  { set: "leave", music: true, who: "Princess (thinking)", say: "No one in this town is really fun anymore. Everyone wants me for my possessions and my body.", on: [], seconds: 8 },
+  { set: "leave", music: true, who: "Princess (thinking)", say: "I wish I would find one guy that would want me for me, someone sweet and someone caring.", on: [], seconds: 9 },
+  { set: "court", music: true, who: N, say: "Then she reaches the volleyball field...", on: [], seconds: 5 },
+  { set: "court", music: true, who: "", say: "", on: [], drop: true, him: true, seconds: 8 },
+  { set: "court", music: true, who: "", say: "", on: [], seconds: 4 },
+  { set: "court", music: true, who: "", say: "", on: [], him: true, seconds: 4 },
+  { set: "court", who: "Shanty", say: "Wow, who is that? Is that the princess? She is so pretty, what!!", on: [], him: true, seconds: 7 },
+  { set: "court", who: "Shanty", say: "I would imagine my whole life with her, but I don't think she would fancy me. It's okay, I will just be me.", on: [], him: true, seconds: 9 },
+  { set: "court", who: N, say: "The princess watches them play volleyball, but for some reason she finds Shanty a little funny.", on: [], seconds: 8 },
+  { set: "night", who: N, say: "Then it turns into night, and Shanty finally musters the courage to go talk to the princess.", on: [], top: true, seconds: 7 },
+  { set: "night", who: "Shanty", say: "Hey princess, you seem like a really good person. I would like to be friends with you.", on: [], top: true, seconds: 8 },
+  { set: "night", who: "Princess", say: "Sure!", on: [], top: true, sure: true, seconds: 4 },
+  { set: "night", music: true, who: N, say: "The rest is history.", on: [], top: true, sure: true, seconds: 4 },
+  { set: "football", music: true, who: "", say: "", on: [], seconds: 7 },
+  { set: "run", music: true, who: "", say: "", on: [], seconds: 7 },
+  { set: "picnic", music: true, who: "", say: "", on: [], seconds: 7 },
+  { set: "sunset", music: true, who: "", say: "", on: [], seconds: 12 },
 ];
 
 // fit the scenes between "Hopefully never" and the drop to the song
@@ -39,7 +52,7 @@ const lead = DROP - 0.5; // the camera takes half a second to get to him
 const span = scenes.slice(first, drop).reduce((sum, s) => sum + s.seconds, 0);
 if (lead < span) scenes.slice(first, drop).forEach(s => s.seconds *= lead / span);
 const songStart = Math.max(0, lead - span);
-const songTime = index => songStart + scenes.slice(first, index).reduce((sum, s) => sum + s.seconds, 0);
+const songTime = index => songStart + scenes.slice(0, index).reduce((sum, s) => sum + (s.music ? s.seconds : 0), 0);
 
 let player;
 let ready = false;
@@ -55,7 +68,7 @@ window.onYouTubeIframeAPIReady = () => {
         // the silent warm-up from the first tap: stop it again
         if (priming && e.data === 1) {
           priming = false;
-          if (at < first) { player.pauseVideo(); player.unMute(); }
+          if (!scenes[at].music) { player.pauseVideo(); player.unMute(); }
         }
       }
     }
@@ -65,7 +78,7 @@ window.onYouTubeIframeAPIReady = () => {
 // keep the song in step with the scene on screen
 function music() {
   if (!ready) return;
-  if (at < first) return player.pauseVideo();
+  if (!scenes[at].music) return player.pauseVideo();
   priming = false;
   const time = songTime(at) + scenes[at].seconds - left / 1000;
   if (Math.abs(player.getCurrentTime() - time) > 1.5) player.seekTo(time, true);
@@ -125,6 +138,9 @@ function show(index) {
   document.querySelectorAll(".set").forEach(set =>
     set.classList.toggle("on", set.id === "set-" + scene.set));
   stage.classList.toggle("talk", scene.set === "meet");
+  stage.classList.toggle("top", scene.set === "meet" || !!scene.top);
+  stage.classList.toggle("him", !!scene.him);
+  stage.classList.toggle("sure", !!scene.sure);
   stage.classList.toggle("took", !!scene.took);
   stage.classList.toggle("turn", !!scene.turn);
   stage.classList.toggle("go", !!scene.walk);
