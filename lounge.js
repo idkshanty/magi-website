@@ -78,3 +78,15 @@ nav.querySelectorAll("button").forEach(button => {
 document.addEventListener("click", e => {
   if (!e.target.closest("#side-nav, #menu-btn")) nav.classList.remove("open");
 });
+
+// the record player asks first, then takes her to the ballroom
+const ask = document.getElementById("ball-ask");
+const record = document.getElementById("record");
+record.addEventListener("click", () => ask.showModal());
+record.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  ask.showModal();
+});
+document.getElementById("ball-yes").addEventListener("click", () => { location.href = "ballroom.html"; });
+document.getElementById("ball-no").addEventListener("click", () => ask.close());

@@ -1,0 +1,36 @@
+@view-transition { navigation: auto; }
+
+body { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #14040d; font-family: "Trebuchet MS", sans-serif; }
+
+/* on short screens the scene shrinks so the song box never covers our feet */
+#hall { position: fixed; top: 0; left: 0; width: 100%; height: min(100%, calc((100vh - 218px) * 1.456)); height: min(100%, calc((100dvh - 218px) * 1.456)); overflow: visible; }
+
+/* the words float inside the scene */
+h1 { position: fixed; z-index: 1; top: 56px; left: 0; right: 0; margin: 0 auto; max-width: 520px; padding: 0 16px; font: 400 clamp(20px, 5.8vw, 30px)/1.5 "Pacifico", cursive; text-align: center; color: #cfae8c; text-shadow: 0 0 10px rgba(255, 196, 120, 0.18), 0 3px 8px rgba(20, 0, 10, 0.95); }
+
+#song { position: fixed; z-index: 1; bottom: max(10px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; width: min(340px, calc(100% - 28px)); height: 200px; overflow: hidden; border: 2px solid #d9b36c; border-radius: 16px; background: #000; box-shadow: 0 0 30px rgba(0, 0, 0, 0.6); }
+#song iframe { width: 100%; height: 100%; border: 0; }
+#play-song { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 14px 24px; border: none; border-radius: 30px; background: #c9184a; color: white; font: inherit; font-size: 18px; font-weight: bold; white-space: nowrap; cursor: pointer; }
+#play-song[hidden] { display: none; }
+
+a { position: fixed; z-index: 2; top: 12px; left: 12px; padding: 11px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.14); color: #ffe5ec; text-decoration: none; }
+
+/* a slow sway from the feet */
+.couple { transform-origin: 180px 558px; animation: sway 3.2s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: translateX(-9px) rotate(-2deg); } to { transform: translateX(9px) rotate(2deg); } }
+
+.star { animation: twinkle 1.7s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: 0.25; } }
+
+.flame { transform-box: fill-box; transform-origin: bottom; animation: flicker 0.45s ease-in-out infinite alternate; }
+@keyframes flicker { to { transform: scale(0.85, 1.15); } }
+
+.petal { animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(46px, 690px) rotate(520deg); } }
+
+.love { opacity: 0; animation: rise 4.2s ease-in infinite; }
+@keyframes rise { 20% { opacity: 0.95; } to { opacity: 0; transform: translateY(-120px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .flame, .petal { animation: none; }
+}
