@@ -358,3 +358,5 @@ h1, .card h2, .logo, .me-title {
 
 /* the name on the intro screen, written by intro-name.js */
 #name-ink { width: min(92vw, 560px); margin: 6px 0; }
+#splash { background: linear-gradient(170deg, #c0456c, #8f1d45 55%, #5c0f2b); color: #ffe5ec; }
+#splash p { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(20px, 6vw, 30px); letter-spacing: 0.5px; }

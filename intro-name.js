@@ -13,7 +13,7 @@
     ink.drawImage(map, 0, -h);
     const when = ink.getImageData(0, 0, w, h).data;
     const frame = ink.createImageData(w, h);
-    for (let i = 0; i < w * h * 4; i += 4) frame.data.set([201, 24, 74, 0], i);
+    for (let i = 0; i < w * h * 4; i += 4) frame.data.set([255, 244, 247, 0], i);
     const WRITE = 4200; // milliseconds to write it all
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now() + 300;
