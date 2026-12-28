@@ -264,3 +264,40 @@ body.playing h1, body.playing > a { display: none; }
 
 #fitting { position: relative; }
 #shop #shop-turn { position: absolute; top: 4px; right: 10px; z-index: 2; padding: 8px 12px; }
+
+/* back button sits beside the menu button, the same spot on every page */
+body > a[href^="MagiHTML.html"] {
+  position: absolute;
+  top: 12px;
+  left: 66px;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin: 0;
+  border-radius: 14px;
+}
+body.playing > a[href^="MagiHTML.html"] { display: none; }
+
+body > h1 { font-size: clamp(24px, 7vw, 32px); line-height: 1.35; margin: 8px 0 18px; }
+
+/* things float gently into place when a page opens */
+body > h1, .card, #games button, #ep1 { animation: rise 0.45s ease backwards; }
+.card, #games button, #ep1 { animation-delay: 0.08s; }
+@keyframes rise { from { opacity: 0; translate: 0 10px; } }
+
+/* a little lift under the mouse */
+@media (hover: hover) {
+  #games button:hover, #ep1:hover, #side-nav button:hover, #side-nav a:hover { transform: translateY(-2px); }
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  body > h1, .card, #games button, #ep1 { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+body > a[href^="MagiHTML.html"] { bottom: auto; min-height: 0; max-height: 44px; padding: 0 14px; line-height: 1; }
+/* pages without a menu button keep it in the corner, with room under it */
+body:not(:has(#menu-btn)) > a[href^="MagiHTML.html"] { left: 12px; }
+body:not(:has(#menu-btn)):has(> a[href^="MagiHTML.html"]) { padding-top: 70px; }
