@@ -2,6 +2,10 @@
 // say: the line on screen, who: the speaker, on: which characters are showing
 // ("shanty", "princess", "weather"), seconds: how long the scene stays.
 const N = "Narrator";
+// The song. It starts on "Hopefully never", and the camera lands on Shanty at DROP.
+const SONG = "xPEJZ9FeBqs";
+const DROP = 21; // seconds into the song where the beat drops
+
 const scenes = [
   { set: "castle", who: N, say: "The kingdom of Magi Land sits on an elevation of 3000 feet.", on: [], seconds: 6 },
   { set: "castle", who: N, say: "Here there is a castle which has a princess who is referred to as the prettiest person in the whole world by its townspeople.", on: [], seconds: 8 },
@@ -21,11 +25,53 @@ const scenes = [
   { set: "meet", who: "Princess", say: "Thank you a lot for the tomato, Carter, but I have to go.", on: ["princess", "larper"], sad: true, took: true, seconds: 7 },
   { set: "meet", who: "Carter the Larper", say: "So when can I see you again?", on: ["princess", "larper"], sad: true, took: true, seconds: 5 },
   { set: "meet", who: "Princess", say: "Soon.", on: ["princess", "larper"], sad: true, took: true, seconds: 4 },
-  { set: "meet", who: "Princess (under her breath)", say: "Hopefully never.", on: ["princess", "larper"], sad: true, took: true, seconds: 5 },
-  { set: "leave", who: N, say: "And with that, the princess walks away.", on: [], seconds: 6 },
+  { set: "meet", who: "Princess (under her breath)", say: "Hopefully never.", on: ["princess", "larper"], sad: true, took: true, walk: true, music: true, seconds: 5 },
   { set: "leave", who: "Princess (thinking)", say: "No one in this town is really fun anymore. Everyone wants me for my possessions and my body.", on: [], seconds: 8 },
   { set: "leave", who: "Princess (thinking)", say: "I wish I would find one guy that would want me for me, someone sweet and someone caring.", on: [], seconds: 9 },
+  { set: "court", who: N, say: "Then she reaches the volleyball field...", on: [], seconds: 5 },
+  { set: "court", who: "", say: "", on: [], drop: true, seconds: 14 },
 ];
+
+// fit the scenes between "Hopefully never" and the drop to the song
+const first = scenes.findIndex(s => s.music);
+const drop = scenes.findIndex(s => s.drop);
+const lead = DROP - 0.5; // the camera takes half a second to get to him
+const span = scenes.slice(first, drop).reduce((sum, s) => sum + s.seconds, 0);
+if (lead < span) scenes.slice(first, drop).forEach(s => s.seconds *= lead / span);
+const songStart = Math.max(0, lead - span);
+const songTime = index => songStart + scenes.slice(first, index).reduce((sum, s) => sum + s.seconds, 0);
+
+let player;
+let ready = false;
+let priming = false;
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("yt", {
+    videoId: SONG,
+    playerVars: { playsinline: 1, rel: 0 },
+    events: {
+      onReady: () => { ready = true; },
+      onStateChange: e => {
+        // the silent warm-up from the first tap: stop it again
+        if (priming && e.data === 1) {
+          priming = false;
+          if (at < first) { player.pauseVideo(); player.unMute(); }
+        }
+      }
+    }
+  });
+};
+
+// keep the song in step with the scene on screen
+function music() {
+  if (!ready) return;
+  if (at < first) return player.pauseVideo();
+  priming = false;
+  const time = songTime(at) + scenes[at].seconds - left / 1000;
+  if (Math.abs(player.getCurrentTime() - time) > 1.5) player.seekTo(time, true);
+  player.unMute();
+  player.playVideo();
+}
 
 let at = 0;
 let playing = true;
@@ -42,12 +88,20 @@ function run() {
   stage.classList.remove("paused");
   playButton.textContent = "⏸ Pause";
   since = Date.now();
+  music();
+  wait(left);
+}
+
+function wait(ms) {
   timer = setTimeout(() => {
+    // the drop waits for the song itself, in case it was slow to load
+    const state = ready ? player.getPlayerState() : -1;
+    if (scenes[at + 1]?.drop && (state === 1 || state === 3) && player.getCurrentTime() < lead) return wait(40);
     if (at < scenes.length - 1) return show(at + 1);
     playing = false;
     left = 0;
     playButton.textContent = "↺ Replay";
-  }, left);
+  }, ms);
 }
 
 function pause() {
@@ -55,6 +109,7 @@ function pause() {
   playing = false;
   left -= Date.now() - since;
   stage.classList.add("paused");
+  if (ready) player.pauseVideo();
   playButton.textContent = "▶ Play";
 }
 
@@ -72,6 +127,8 @@ function show(index) {
   stage.classList.toggle("talk", scene.set === "meet");
   stage.classList.toggle("took", !!scene.took);
   stage.classList.toggle("turn", !!scene.turn);
+  stage.classList.toggle("go", !!scene.walk);
+  stage.classList.toggle("spot", !!scene.drop);
   document.getElementById("princess").src = scene.sad ? "story-princess-unimpressed.svg" : "story-princess.svg";
   const larper = document.getElementById("larper");
   larper.src = scene.offer ? "story-larper-tomato.svg" : "story-larper.svg";
@@ -83,6 +140,7 @@ function show(index) {
 }
 
 playButton.addEventListener("click", () => {
+  if (!startButton.hidden) return start();
   if (playing) pause();
   else if (left > 0) run();
   else {
@@ -91,7 +149,24 @@ playButton.addEventListener("click", () => {
     show(0);
   }
 });
-document.getElementById("back").addEventListener("click", () => show(at - 1));
-document.getElementById("next").addEventListener("click", () => show(at + 1));
+document.getElementById("back").addEventListener("click", () => (startButton.hidden = true, show(at - 1)));
+document.getElementById("next").addEventListener("click", () => (startButton.hidden = true, show(at + 1)));
 
+// nothing plays until she taps, because phones only allow sound after a tap
+const startButton = document.getElementById("start");
 show(0);
+pause();
+
+function start() {
+  if (startButton.hidden) return;
+  startButton.hidden = true;
+  if (ready) {
+    priming = true;
+    player.mute();
+    player.playVideo();
+  }
+  document.querySelector(".set.on").classList.remove("on");
+  stage.getBoundingClientRect();
+  show(0);
+}
+startButton.addEventListener("click", start);
