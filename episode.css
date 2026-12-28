@@ -147,3 +147,14 @@ h1 { margin: 8px 0; font-size: 26px; }
 @media (prefers-reduced-motion: reduce) {
   .who, .on .breathe, .on .lightning, #stage.laugh .breathe, .on .walker, #set-court.on .spiker, #set-court.on .ball, .on .arrive, .on .float, .on .twinkle, .on .hop, .on .sway, .on .kick, .on .scroll, .on .flutter, #stage.spot .court, #stage.spot #flash, .on .cam, .on .downhill, .on .street, .step, .cloud, .flag, .smoke { animation: none; }
 }
+
+/* rating, on the end card */
+#set-end { align-content: center; justify-items: center; }
+#set-end:not(.on) { visibility: hidden; }
+#rating { position: relative; z-index: 3; display: grid; justify-items: center; gap: 4px; }
+#rating button { border: none; border-radius: 12px; background: #c9184a; color: white; font: inherit; font-weight: bold; cursor: pointer; }
+#rate { padding: 13px 22px; }
+#scores { display: grid; grid-template-columns: repeat(5, 48px); gap: 8px; }
+#scores button { height: 48px; font-size: 18px; }
+#scores[hidden], #rate[hidden] { display: none; }
+#set-end #rated { min-height: 1.4em; padding: 4px 16px; font-size: 16px; }
