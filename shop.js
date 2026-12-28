@@ -10,7 +10,7 @@
   let trying = { ...wardrobe.wearing }; // includes things not paid for yet
   let slot = "cap";
 
-  const owns = (s, id) => id === "none" || getItem(s, id).price === 0 || wardrobe.owned.includes(`${s}:${id}`);
+  const owns = (s, id) => id === "none" || (getItem(s, id).price === 0 && !locked(getItem(s, id))) || wardrobe.owned.includes(`${s}:${id}`);
   const unpaid = () => Object.keys(SHOP)
     .filter(s => trying[s] !== "none" && !owns(s, trying[s]))
     .map(s => ({ slot: s, ...getItem(s, trying[s]) }));
@@ -34,9 +34,10 @@
     [...tabs.children].forEach(tab => tab.classList.toggle("on", tab.dataset.slot === slot));
     options.replaceChildren(...SHOP[slot].map(item => {
       const button = document.createElement("button");
-      const tag = item.id === "none" ? "Free" : owns(slot, item.id) ? "Owned" : `$${item.price}`;
+      const tag = locked(item) ? `🔒 ${item.unlock} logins` : item.id === "none" ? "Free" : owns(slot, item.id) ? "Owned" : `$${item.price}`;
       button.innerHTML = `<svg viewBox="${icons[slot]}">${item.art}</svg><span>${item.name}</span><b>${tag}</b>`;
       button.classList.toggle("on", trying[slot] === item.id);
+      button.disabled = locked(item);
       button.addEventListener("click", () => {
         trying[slot] = item.id;
         save();

@@ -39,6 +39,27 @@ const capBack = (color, strap) =>
   `<rect x="34" y="47" width="32" height="6" rx="2" fill="${strap}"/>` +
   `<circle cx="50" cy="9" r="4" fill="${strap}"/>`;
 
+// the days she has visited, as "2026-12-28"
+const dayKey = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function loginDays() {
+  try {
+    const days = JSON.parse(localStorage.getItem("logins"));
+    return Array.isArray(days) ? days : [];
+  } catch {
+    return [];
+  }
+}
+function recordLogin() {
+  const days = loginDays();
+  if (days.includes(dayKey())) return;
+  try {
+    localStorage.setItem("logins", JSON.stringify([...days, dayKey()]));
+  } catch {}
+}
+// reward clothes stay locked until she has logged in on enough days
+const locked = item => !!item.unlock && loginDays().length < item.unlock;
+
 const SHOP = {
   cap: [
     { id: "none", name: "No cap", price: 0, art: "" },
@@ -47,6 +68,7 @@ const SHOP = {
     { id: "beanie", name: "Beanie", price: 20, art: `<path d="M16 50 Q16 6 50 6 Q84 6 84 50 Z" fill="#3a6ea5"/><rect x="13" y="44" width="74" height="16" rx="7" fill="#274c77"/>` },
     { id: "santa", name: "Santa hat", price: 25, art: `<path d="M16 50 Q30 0 62 8 Q90 14 92 46 Q76 24 80 50 Z" fill="#d62839"/><rect x="12" y="44" width="74" height="16" rx="8" fill="#fff"/><circle cx="91" cy="48" r="8" fill="#fff"/>` },
     { id: "crown", name: "Crown", price: 60, art: `<path d="M22 56 L18 14 L36 34 L50 6 L64 34 L82 14 L78 56 Z" fill="#ffd23f" stroke="#c99700" stroke-width="2"/><circle cx="50" cy="44" r="5" fill="#d62839"/>` },
+    { id: "frog", name: "Frog hat", price: 0, unlock: 5, art: `<path d="M20 48 Q22 12 50 12 Q78 12 80 48 Z" fill="#7ac74f"/><path d="M6 56 Q50 34 94 56 Q90 68 50 58 Q10 68 6 56 Z" fill="#5da83a"/><circle cx="32" cy="14" r="11" fill="#7ac74f"/><circle cx="68" cy="14" r="11" fill="#7ac74f"/><circle cx="32" cy="13" r="6" fill="#fff"/><circle cx="68" cy="13" r="6" fill="#fff"/><circle cx="33" cy="14" r="3" fill="#222"/><circle cx="67" cy="14" r="3" fill="#222"/><path d="M42 30 Q50 37 58 30" fill="none" stroke="#2d5a1b" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="31" r="3.5" fill="#ff8fab"/><circle cx="66" cy="31" r="3.5" fill="#ff8fab"/>` },
   ],
   bow: [
     { id: "none", name: "No bow", price: 0, art: "" },
@@ -65,6 +87,8 @@ const SHOP = {
     { id: "hawaii", name: "Hawaiian", price: 35, art: shirtArt("#1b998b", false, emoji("🌺", 39, 32, 13) + emoji("🌺", 61, 45, 13) + emoji("🌺", 42, 60, 13)) },
     { id: "xmas", name: "Xmas sweater", price: 40, art: shirtArt("#1f6f43", true, `<path d="M29 46 l7-6 7 6 7-6 7 6 7-6 7 6" fill="none" stroke="#fff" stroke-width="3"/>` + emoji("🎄", 50, 36, 17)), back: shirtArt("#1f6f43", true, `<path d="M29 46 l7-6 7 6 7-6 7 6 7-6 7 6" fill="none" stroke="#fff" stroke-width="3"/>`) },
     { id: "suit", name: "Suit", price: 80, art: shirtArt("#1d2a44", true, `<path d="M42 12 L50 46 L58 12 Z" fill="#fff"/><path d="M50 18 L46 40 L50 46 L54 40 Z" fill="#c9184a"/>`), back: shirtArt("#1d2a44", true) },
+    { id: "face", name: "Shanty tee", price: 0, unlock: 10, art: shirtArt("#ffd166", false, `<circle cx="50" cy="40" r="19" fill="#fff" stroke="#c9184a" stroke-width="2"/><image href="head3.png" x="37" y="22" width="26" height="35"/>`), back: shirtArt("#ffd166", false) },
+    { id: "royal", name: "Royal robe", price: 0, unlock: 20, art: shirtArt("#7b0f2b", true, `<path d="M46 14 H54 V66 H46 Z" fill="#fff"/><path d="M45 14 V66 M55 14 V66" stroke="#ffd23f" stroke-width="3"/><path d="M29 16 Q50 36 71 16 L68 10 Q50 24 32 10 Z" fill="#fff" stroke="#ddd"/><path d="M38 22 h.1 M50 27 h.1 M62 22 h.1" stroke="#222" stroke-width="3" stroke-linecap="round"/>` + emoji("♥", 37, 50, 14).replace("<text", '<text fill="#ffd23f"') + emoji("♥", 63, 50, 14).replace("<text", '<text fill="#ffd23f"')), back: shirtArt("#7b0f2b", true, `<path d="M32 10 Q50 28 68 10" fill="none" stroke="#fff" stroke-width="7"/>` + emoji("👑", 50, 48, 18)) },
   ],
   underwear: [
     { id: "white", name: "White briefs", price: 0, art: briefs("#fff"), back: briefsBack("#fff") },
@@ -91,6 +115,7 @@ const SHOP = {
     { id: "boots", name: "Boots", price: 60, art: feet(x => `<path d="M${x - 8} 96 H${x + 8} V108 Q${x + 15} 110 ${x + 13} 118 H${x - 12} Z" fill="#7f5539"/>`) },
     { id: "crocs", name: "Crocs", price: 30, art: feet(x => `<ellipse cx="${x}" cy="112" rx="14" ry="7" fill="#70e000"/><path d="M${x - 6} 110 h.1 M${x} 109 h.1 M${x + 6} 110 h.1" stroke="#2d6a00" stroke-width="3" stroke-linecap="round"/>`) },
     { id: "bunny", name: "Bunny slippers", price: 25, art: feet(x => `<path d="M${x - 5} 110 l-4 -13 M${x + 5} 110 l4 -13" stroke="#ffc2d1" stroke-width="5" stroke-linecap="round"/><ellipse cx="${x}" cy="113" rx="13" ry="7" fill="#ffc2d1"/>` + emoji("··", x, 114, 11)) },
+    { id: "cloud", name: "Cloud slippers", price: 0, unlock: 15, art: feet(x => `<g fill="#fff" stroke="#8ab6e8" stroke-width="1.5"><circle cx="${x - 8}" cy="113" r="6"/><circle cx="${x + 8}" cy="113" r="6"/><circle cx="${x}" cy="109" r="8"/><ellipse cx="${x}" cy="115" rx="12" ry="5"/></g><path d="M${x - 4} 110 h.1 M${x + 4} 110 h.1" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><path d="M${x - 2.5} 113 q2.5 2.5 5 0" fill="none" stroke="#333" stroke-width="1"/>`) },
   ],
 };
 
@@ -103,7 +128,8 @@ function loadWardrobe() {
   try {
     const saved = JSON.parse(localStorage.getItem("wardrobe"));
     for (const slot in SHOP) {
-      if (getItem(slot, saved.wearing[slot])) wardrobe.wearing[slot] = saved.wearing[slot];
+      const item = getItem(slot, saved.wearing[slot]);
+      if (item && !locked(item)) wardrobe.wearing[slot] = saved.wearing[slot];
     }
     wardrobe.owned = [...saved.owned];
   } catch {}

@@ -1,0 +1,36 @@
+/* the tear-off calendar on the home screen */
+#cal { display: none; }
+
+#me.home #cal {
+  position: absolute;
+  right: 8px;
+  top: 43%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 70px;
+  padding: 0 0 6px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+  color: #800f2f;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+#me.home.at-shop #cal { display: none; }
+
+#cal-month {
+  align-self: stretch;
+  padding: 4px 0;
+  background: #c9184a;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#cal-date { font-size: 28px; line-height: 1.25; }
+#cal-count { font-size: 11px; }

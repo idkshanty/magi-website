@@ -86,6 +86,7 @@ const me = document.getElementById("me");
 const bubble = document.getElementById("bubble-text");
 
 async function showMe() {
+  countVisit();
   me.classList.add("show", "home");
   bubble.textContent = "Heyy you are back, welcome back, Shanty has new things for you";
   await wait(4000); // time to read
@@ -167,12 +168,23 @@ nav.querySelectorAll("button").forEach(button => {
   });
 });
 
+// today's login, and the little calendar that shows it
+function countVisit() {
+  recordLogin();
+  const now = new Date();
+  const total = loginDays().length;
+  document.getElementById("cal-month").textContent = now.toLocaleDateString("en", { month: "short" });
+  document.getElementById("cal-date").textContent = now.getDate();
+  document.getElementById("cal-count").textContent = `💗 ${total} ${total === 1 ? "day" : "days"}`;
+}
+
 // coming back from the post office: skip the intro
 if (location.hash === "#home") {
   splash.style.display = "none";
   lock.classList.add("hide");
   me.classList.add("show", "home");
   bubble.textContent = "Welcome back!";
+  countVisit();
 }
 
 // days apart, counted from the last time we saw each other
