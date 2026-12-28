@@ -1,0 +1,34 @@
+@view-transition { navigation: auto; }
+
+body { display: flex; flex-direction: column; gap: 8px; height: 100vh; height: 100dvh; box-sizing: border-box; margin: 0; padding: 60px 10px 10px; overflow: hidden; background: #1c0713; font-family: "Trebuchet MS", sans-serif; }
+
+h1 { margin: 0; font: 400 clamp(19px, 5.6vw, 28px)/1.45 "Pacifico", cursive; text-align: center; color: #ffe5ec; text-shadow: 0 3px 8px rgba(40, 0, 18, 0.9); }
+
+#hall { display: block; flex: 1; min-height: 0; align-self: center; max-width: 100%; aspect-ratio: 360 / 535; border: 3px solid #d9b36c; border-radius: 18px; box-shadow: 0 0 40px rgba(255, 190, 110, 0.25); }
+
+#song { position: relative; flex-shrink: 0; width: 100%; max-width: 360px; height: 200px; margin: 0 auto; overflow: hidden; border-radius: 14px; background: #000; }
+#song iframe { width: 100%; height: 100%; border: 0; }
+#play-song { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 14px 24px; border: none; border-radius: 30px; background: #c9184a; color: white; font: inherit; font-size: 18px; font-weight: bold; white-space: nowrap; cursor: pointer; }
+#play-song[hidden] { display: none; }
+
+a { position: fixed; top: 12px; left: 12px; padding: 11px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.14); color: #ffe5ec; text-decoration: none; }
+
+/* a slow sway from the feet */
+.couple { transform-origin: 180px 558px; animation: sway 3.2s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: translateX(-9px) rotate(-2deg); } to { transform: translateX(9px) rotate(2deg); } }
+
+.star { animation: twinkle 1.7s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: 0.25; } }
+
+.flame { transform-box: fill-box; transform-origin: bottom; animation: flicker 0.45s ease-in-out infinite alternate; }
+@keyframes flicker { to { transform: scale(0.85, 1.15); } }
+
+.petal { animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(46px, 690px) rotate(520deg); } }
+
+.love { opacity: 0; animation: rise 4.2s ease-in infinite; }
+@keyframes rise { 20% { opacity: 0.95; } to { opacity: 0; transform: translateY(-120px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .flame, .petal { animation: none; }
+}

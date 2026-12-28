@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="mini.css?v=4">
   <link rel="stylesheet" href="theme.css?v=6">
-  <link rel="stylesheet" href="lounge.css?v=3">
+  <link rel="stylesheet" href="lounge.css?v=4">
 </head>
 <body>
   <button id="menu-btn" aria-label="Open menu">☰</button>
@@ -26,7 +26,7 @@
 
   <p id="greeting">Hellooooo welcome to shantys lounge, if you ever feel bored or miss shanty and shanty is not available, you can come hang out with me and talk to me if you want!!!</p>
 
-  <svg id="room" viewBox="0 0 360 370" role="img" aria-label="Shanty on the sofa in a warm room, swinging his legs and holding a lollipop">
+  <svg id="room" viewBox="0 0 360 370" role="group" aria-label="Shanty on the sofa in a warm room, swinging his legs and holding a lollipop">
     <defs>
       <clipPath id="thighs"><rect x="0" y="0" width="100" height="84"/></clipPath>
       <clipPath id="shin-left"><rect x="0" y="82" width="50" height="50"/></clipPath>
@@ -110,6 +110,17 @@
     <path class="steam" d="M282 310 q-6 -8 0 -14 M292 310 q6 -8 0 -14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
     <text x="287" y="334" font-size="22" text-anchor="middle">☕</text>
     <text x="322" y="333" font-size="18" text-anchor="middle">🍪</text>
+      <!-- record player on its shelf: the way to the ballroom -->
+      <g id="record" role="button" tabindex="0" aria-label="Play the record and go to the ballroom" transform="translate(196 112)">
+        <rect x="-6" y="-24" width="78" height="72" fill="transparent"/>
+        <rect x="-4" y="38" width="74" height="6" rx="2" fill="#5b3b28"/>
+        <path d="M6 44 v12 M60 44 v12" stroke="#5b3b28" stroke-width="4"/>
+        <rect y="12" width="66" height="27" rx="5" fill="#c9954f" stroke="#7a5230" stroke-width="2"/>
+        <ellipse cx="27" cy="14" rx="24" ry="9" fill="#17131a"/><ellipse cx="27" cy="14" rx="15" ry="5.5" fill="none" stroke="#4b4452" stroke-width="1.5"/><ellipse class="label" cx="27" cy="14" rx="7" ry="2.8" fill="#c9184a"/>
+        <path d="M58 8 L52 14 L38 15" fill="none" stroke="#eee" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="55" cy="28" r="3.5" fill="#f6e3cc"/><circle cx="43" cy="28" r="3.5" fill="#f6e3cc"/>
+        <text class="note" x="14" y="0" font-size="17" fill="#ffd6e0">♪</text><text class="note" x="40" y="-6" font-size="14" fill="#ffd6e0" style="animation-delay:-1.2s">♫</text>
+      </g>
   </svg>
 
   <form id="talk" class="card">
@@ -120,6 +131,12 @@
   </form>
 
   <script src="outfit.js?v=6"></script>
-  <script src="lounge.js?v=3"></script>
+  <dialog id="ball-ask" aria-labelledby="ball-question">
+    <p id="ball-question">Are you sure you want to go to the ballroom?</p>
+    <button id="ball-yes" type="button">Yes 💃</button>
+    <button id="ball-no" type="button">Not yet</button>
+  </dialog>
+
+  <script src="lounge.js?v=5"></script>
 </body>
 </html>
