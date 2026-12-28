@@ -43,6 +43,11 @@ const scenes = [
   { set: "run", music: true, who: "", say: "", on: [], seconds: 7 },
   { set: "picnic", music: true, who: "", say: "", on: [], seconds: 7 },
   { set: "sunset", music: true, who: "", say: "", on: [], seconds: 12 },
+  { set: "study", who: "", say: "", on: [], top: true, seconds: 4 },
+  { set: "study", who: "Mysterious Man", say: "The princess will be mine.", on: [], top: true, seconds: 5 },
+  { set: "study", who: "Mysterious Man", say: "I will end Shanty and steal the princess from him.", on: [], top: true, seconds: 6 },
+  { set: "study", who: "Mysterious Man", say: "Muahahahahahaha!", on: [], top: true, laugh: true, seconds: 4 },
+  { set: "end", who: "", say: "", on: [], seconds: 6 },
 ];
 
 // fit the scenes between "Hopefully never" and the drop to the song
@@ -141,6 +146,7 @@ function show(index) {
   stage.classList.toggle("top", scene.set === "meet" || !!scene.top);
   stage.classList.toggle("him", !!scene.him);
   stage.classList.toggle("sure", !!scene.sure);
+  stage.classList.toggle("laugh", !!scene.laugh);
   stage.classList.toggle("took", !!scene.took);
   stage.classList.toggle("turn", !!scene.turn);
   stage.classList.toggle("go", !!scene.walk);
