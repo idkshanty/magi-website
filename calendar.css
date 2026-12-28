@@ -1,0 +1,41 @@
+body { max-width: 440px; margin: 0 auto; padding: 14px; }
+
+h2 { margin: 18px 0 10px; font-size: 20px; }
+
+section.card { margin: 0 0 12px; padding: 14px; }
+
+#month-bar { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+
+#month-bar button, .actions button {
+  min-width: 40px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 12px;
+  background: #ffe5ec;
+  color: #800f2f;
+  cursor: pointer;
+}
+
+#days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; text-align: center; }
+#days b { font-size: 11px; opacity: 0.6; }
+#days span { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 50%; font-size: 14px; }
+#days span.in { background: #c9184a; color: white; font-weight: bold; box-shadow: 0 3px 8px rgba(201, 24, 74, 0.35); }
+#days span.today { outline: 3px solid #ffd166; }
+#total { margin: 12px 0 0; text-align: center; font-weight: bold; }
+
+.challenge { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 14px; text-align: left; }
+.challenge > div:first-child { flex: 1; }
+.challenge p { margin: 4px 0; font-size: 13px; }
+
+.bar { height: 14px; margin-top: 8px; overflow: hidden; border-radius: 7px; background: #ffe5ec; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8fab, #c9184a); }
+
+.prize { width: 84px; text-align: center; font-size: 11px; font-weight: bold; }
+.prize svg { display: block; width: 84px; height: 66px; margin-bottom: 4px; border-radius: 14px; background: #fff0f3; }
+.prize.locked svg { filter: saturate(0.45) opacity(0.75); }
+
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.actions button.main { flex: 1; background: #c9184a; color: white; font-weight: bold; }
+.actions button:disabled { opacity: 0.45; cursor: default; }
+
+.hint { margin: 0 0 16px; font-size: 13px; text-align: center; }
