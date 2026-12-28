@@ -1,5 +1,4 @@
 // their song, from the moment she walks in
-const playButton = document.getElementById("play-song");
 let player;
 
 window.onYouTubeIframeAPIReady = () => {
@@ -7,20 +6,15 @@ window.onYouTubeIframeAPIReady = () => {
     videoId: "AKnC-W-JPJk",
     playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
     events: {
-      onReady: () => {
-        player.playVideo();
-        // some phones only allow sound after a tap, so offer one if it stayed quiet
-        setTimeout(() => { playButton.hidden = player.getPlayerState() === 1; }, 1800);
-      },
+      onReady: () => player.playVideo(),
       onStateChange: e => {
-        if (e.data === 1) playButton.hidden = true;
         if (e.data === 0) player.playVideo(); // round again
       }
     }
   });
 };
 
-playButton.addEventListener("click", () => {
-  playButton.hidden = true;
-  player.playVideo();
-});
+// no button: if a phone holds the sound back, her first touch anywhere starts it
+document.addEventListener("pointerup", () => {
+  if (player && player.getPlayerState && player.getPlayerState() !== 1) player.playVideo();
+}, { once: true });

@@ -10,8 +10,6 @@ h1 { position: fixed; z-index: 1; top: 56px; left: 0; right: 0; margin: 0 auto; 
 
 #song { position: fixed; z-index: 1; bottom: max(10px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; width: min(340px, calc(100% - 28px)); height: 200px; overflow: hidden; border: 2px solid #d9b36c; border-radius: 16px; background: #000; box-shadow: 0 0 30px rgba(0, 0, 0, 0.6); }
 #song iframe { width: 100%; height: 100%; border: 0; }
-#play-song { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 14px 24px; border: none; border-radius: 30px; background: #c9184a; color: white; font: inherit; font-size: 18px; font-weight: bold; white-space: nowrap; cursor: pointer; }
-#play-song[hidden] { display: none; }
 
 a { position: fixed; z-index: 2; top: 12px; left: 12px; padding: 11px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.14); color: #ffe5ec; text-decoration: none; }
 
