@@ -10,6 +10,21 @@ const scenes = [
   { set: "throne", who: N, say: "The princess decides to take a stroll through the town today.", on: [], seconds: 6 },
   { set: "hill", who: N, say: "She goes down the hill...", on: [], seconds: 8 },
   { set: "town", who: N, say: "...and starts walking through the town and through the shops.", on: [], seconds: 9 },
+  { set: "meet", who: N, say: "As she passes the fruit stall, a voice calls out from down the street.", on: ["princess"], seconds: 6 },
+  { set: "meet", who: "Larper", say: "Ms princess! Ms princess!", on: ["princess", "larper"], seconds: 5 },
+  { set: "meet", who: "Princess (to herself)", say: "Oh no, it's Larper, the most boring person in this whole town.", on: ["princess", "larper"], sad: true, turn: true, seconds: 7 },
+  { set: "meet", who: "Princess (to herself)", say: "I've heard stories that a snail had reached home faster than words have left his mouth.", on: ["princess", "larper"], sad: true, seconds: 8 },
+  { set: "meet", who: N, say: "This is Larper, the most boring person in the town. Everyone knows he has a thing for the princess.", on: ["princess", "larper"], sad: true, seconds: 8 },
+  { set: "meet", who: N, say: "He is always trying to talk to her and impress her, but she is never interested.", on: ["princess", "larper"], sad: true, seconds: 7 },
+  { set: "meet", who: N, say: "Larper reaches into his pocket and pulls out a tomato.", on: ["princess", "larper"], sad: true, offer: true, seconds: 5 },
+  { set: "meet", who: "Larper", say: "Princess, I grew this tomato for you. My family has the same ethnicity as you, maybe we would be a good match.", on: ["princess", "larper"], sad: true, offer: true, seconds: 9 },
+  { set: "meet", who: "Princess", say: "Thank you a lot for the tomato, Larper, but I have to go.", on: ["princess", "larper"], sad: true, took: true, seconds: 7 },
+  { set: "meet", who: "Larper", say: "So when can I see you again?", on: ["princess", "larper"], sad: true, took: true, seconds: 5 },
+  { set: "meet", who: "Princess", say: "Soon.", on: ["princess", "larper"], sad: true, took: true, seconds: 4 },
+  { set: "meet", who: "Princess (under her breath)", say: "Hopefully never.", on: ["princess", "larper"], sad: true, took: true, seconds: 5 },
+  { set: "leave", who: N, say: "And with that, the princess walks away.", on: [], seconds: 6 },
+  { set: "leave", who: "Princess (thinking)", say: "No one in this town is really fun anymore. Everyone wants me for my possessions and my body.", on: [], seconds: 8 },
+  { set: "leave", who: "Princess (thinking)", say: "I wish I would find one guy that would want me for me, someone sweet and someone caring.", on: [], seconds: 9 },
 ];
 
 let at = 0;
@@ -49,11 +64,18 @@ function show(index) {
   document.getElementById("line").hidden = !scene.say;
   document.getElementById("speaker").textContent = scene.who;
   document.getElementById("words").textContent = scene.say;
-  ["shanty", "princess", "weather"].forEach(id =>
+  ["shanty", "princess", "weather", "larper"].forEach(id =>
     document.getElementById(id).classList.toggle("away", !scene.on.includes(id)));
   // switching "on" also starts that place's animations from the beginning
   document.querySelectorAll(".set").forEach(set =>
     set.classList.toggle("on", set.id === "set-" + scene.set));
+  stage.classList.toggle("talk", scene.set === "meet");
+  stage.classList.toggle("took", !!scene.took);
+  stage.classList.toggle("turn", !!scene.turn);
+  document.getElementById("princess").src = scene.sad ? "story-princess-unimpressed.svg" : "story-princess.svg";
+  const larper = document.getElementById("larper");
+  larper.src = scene.offer ? "story-larper-tomato.svg" : "story-larper.svg";
+  larper.classList.toggle("run", scene.say.startsWith("Ms princess"));
   document.getElementById("back").disabled = at === 0;
   document.getElementById("next").disabled = at === scenes.length - 1;
   left = scene.seconds * 1000;
