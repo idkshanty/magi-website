@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="mini.css?v=4">
   <link rel="stylesheet" href="theme.css?v=6">
-  <link rel="stylesheet" href="lounge.css?v=4">
+  <link rel="stylesheet" href="lounge.css?v=5">
 </head>
 <body>
   <button id="menu-btn" aria-label="Open menu">☰</button>
@@ -60,7 +60,11 @@
     <path d="M316 280 Q328 296 322 306 Q316 312 310 306 Q304 296 316 280 Z" fill="#ffd23f"/></g>
     <path d="M294 310 l42 6 M294 316 l42 -6" stroke="#6f4429" stroke-width="6" stroke-linecap="round"/>
     <!-- picture and candle on the mantel -->
-    <rect x="290" y="152" width="40" height="32" rx="3" fill="#fff" stroke="#8a6242" stroke-width="4"/><text x="310" y="175" font-size="18" text-anchor="middle">💑</text>
+    <g id="frame" role="button" tabindex="0" aria-label="See our story">
+      <rect x="276" y="128" width="62" height="60" fill="transparent"/>
+      <rect class="wood" x="282" y="138" width="52" height="46" rx="4" fill="#fff4e6" stroke="#d9a94e" stroke-width="5"/>
+      <path d="M308 176 C290 165 292 150 301 150 Q306 150 308 156 Q310 150 315 150 C324 150 326 165 308 176 Z" fill="#c9184a"/>
+    </g>
     <rect x="340" y="166" width="9" height="20" rx="2" fill="#fff3d6"/><path class="flame" d="M344.5 154 q6 8 0 12 q-6 -4 0 -12" fill="#ffb347"/>
     <!-- fairy lights -->
     <path d="M0 14 Q90 56 180 14 Q270 56 360 14" fill="none" stroke="#4a2e1f" stroke-width="1.5"/>
@@ -133,12 +137,18 @@
   </form>
 
   <script src="outfit.js?v=6"></script>
+  <dialog id="story-ask" class="ask" aria-labelledby="story-question">
+    <p id="story-question">Do you wanna see our story?</p>
+    <button id="story-yes" type="button">Yes 🥰</button>
+    <button id="story-no" type="button">Not yet</button>
+  </dialog>
+
   <dialog id="ball-ask" aria-labelledby="ball-question">
     <p id="ball-question">Are you sure you want to go to the ballroom?</p>
     <button id="ball-yes" type="button">Yes 💃</button>
     <button id="ball-no" type="button">Not yet</button>
   </dialog>
 
-  <script src="lounge.js?v=5"></script>
+  <script src="lounge.js?v=6"></script>
 </body>
 </html>

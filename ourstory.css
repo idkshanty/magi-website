@@ -1,0 +1,23 @@
+@view-transition { navigation: auto; }
+
+body { margin: 0; background: #2a0a18 radial-gradient(ellipse at 50% 40%, #6b1b3a, #1c0713 75%) fixed; color: #f3d9c4; font-family: "Trebuchet MS", sans-serif; text-align: center; }
+
+a { position: fixed; z-index: 2; top: 12px; left: 12px; padding: 11px 15px; border-radius: 14px; background: rgba(20, 4, 12, 0.7); color: #ffe5ec; text-decoration: none; }
+
+header, footer { display: grid; place-content: center; }
+header { height: 80vh; height: 80svh; }
+header h1 { margin: 0; font: 400 clamp(40px, 12vw, 68px)/1.4 "Pacifico", cursive; }
+header p { margin: 10px 0 0; animation: nudge 1.6s ease-in-out infinite alternate; }
+@keyframes nudge { to { transform: translateY(8px); } }
+footer { height: 60vh; height: 60svh; font-size: 40px; }
+
+/* each picture sticks where it is until the next one slides over it */
+.slide { position: sticky; top: 0; display: grid; place-items: center; height: 100vh; height: 100svh; margin-bottom: 45vh; }
+.slide:last-child { margin-bottom: 0; }
+
+figure { --w: min(84vw, 420px, calc((100vh - 190px) * 0.75)); --w: min(84vw, 420px, calc((100svh - 190px) * 0.75)); width: var(--w); box-sizing: border-box; margin: 0; padding: 12px 12px 6px; background: #fbf3e8; border-radius: 6px; box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.35), 0 18px 45px rgba(0, 0, 0, 0.55); rotate: var(--tilt); }
+img, .empty { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
+.empty { display: grid; place-items: center; background: linear-gradient(160deg, #e9b7c4, #a9536f); color: white; font-size: 22px; }
+figcaption { min-height: 56px; padding: 6px 4px; font: 400 19px/1.5 "Pacifico", cursive; color: #800f2f; }
+
+@media (prefers-reduced-motion: reduce) { header p { animation: none; } }

@@ -84,9 +84,16 @@ h1 { margin: 0 0 10px; color: #ffe5ec; font-size: 26px; }
 #record:hover rect[y="12"], #record:focus-visible rect[y="12"] { stroke: #ffd6e0; stroke-width: 3; }
 .note { animation: note 2.4s ease-out infinite; }
 @keyframes note { from { opacity: 0; transform: translateY(6px); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-16px); } }
-#ball-ask { width: min(320px, 100% - 40px); box-sizing: border-box; padding: 20px; border: 3px solid #d9b36c; border-radius: 20px; background: #fff4e6; color: #800f2f; text-align: center; }
-#ball-ask::backdrop { background: rgba(30, 5, 14, 0.7); }
-#ball-ask p { margin: 0 0 16px; font-size: 18px; font-weight: bold; }
-#ball-ask button { margin: 0 5px; padding: 11px 20px; border: none; border-radius: 30px; background: #c9184a; color: white; font: inherit; font-weight: bold; cursor: pointer; }
-#ball-ask #ball-no { background: #ffe5ec; color: #800f2f; }
+#ball-ask, #story-ask { width: min(320px, 100% - 40px); box-sizing: border-box; padding: 20px; border: 3px solid #d9b36c; border-radius: 20px; background: #fff4e6; color: #800f2f; text-align: center; }
+#ball-ask::backdrop, #story-ask::backdrop { background: rgba(30, 5, 14, 0.7); }
+#ball-ask p, #story-ask p { margin: 0 0 16px; font-size: 18px; font-weight: bold; }
+#ball-ask button, #story-ask button { margin: 0 5px; padding: 11px 20px; border: none; border-radius: 30px; background: #c9184a; color: white; font: inherit; font-weight: bold; cursor: pointer; }
+#ball-ask #ball-no, #story-ask #story-no { background: #ffe5ec; color: #800f2f; }
 @media (prefers-reduced-motion: reduce) { .note { animation: none; } }
+
+/* the photo frame on the mantel */
+#frame { cursor: pointer; outline: none; }
+#frame .wood { animation: glow 2.2s ease-in-out infinite alternate; }
+#frame:hover .wood, #frame:focus-visible .wood { stroke: #ffd6e0; }
+@keyframes glow { to { filter: drop-shadow(0 0 7px #ffd98a); } }
+@media (prefers-reduced-motion: reduce) { #frame .wood { animation: none; } }
