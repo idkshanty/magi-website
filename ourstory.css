@@ -28,3 +28,9 @@ figcaption { min-height: 56px; padding: 8px 4px 2px; font: 600 25px/1.1 "Caveat"
 .wide { position: relative; display: grid; align-items: center; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; }
 .wide::before { content: ""; position: absolute; inset: -20px; background: var(--photo) center / cover; filter: blur(14px) brightness(0.6); }
 .wide img { position: relative; aspect-ratio: auto; height: auto; border-radius: 0; }
+
+/* a long caption shrinks the picture a little, so the words never go behind the player */
+figure { display: flex; flex-direction: column; max-height: calc(100vh - 290px); max-height: calc(100svh - 290px); }
+figure > img, figure > .empty, figure > .wide { flex: 0 1 auto; min-height: 0; }
+figcaption { flex-shrink: 0; }
+.wide { grid-template-rows: 100%; }
