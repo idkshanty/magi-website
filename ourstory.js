@@ -9,6 +9,7 @@ const photos = [
   { src: "story-photos/06.jpg", caption: "Now its one of our go to places in kearney" },
   { src: "story-photos/07.jpg", caption: "When we were in the same team for intramurals and thats the first time I played my favourite sport with you" },
   { src: "story-photos/08.jpg", caption: "Our first birthday together, it was yours" },
+  { src: "story-photos/09.jpg", caption: "I was so happy to get you gifts for the first time!" },
 ];
 
 const album = document.getElementById("album");
