@@ -11,6 +11,7 @@ const photos = [
   { src: "story-photos/08.jpg", caption: "Our first birthday together, it was yours" },
   { src: "story-photos/09.jpg", caption: "I was so happy to get you gifts for the first time!" },
   { src: "story-photos/10.jpg", caption: "Our first time apart together, I was in mexico" },
+  { src: "story-photos/11.jpg", caption: "And you were back in italy!!!" },
 ];
 
 const album = document.getElementById("album");
