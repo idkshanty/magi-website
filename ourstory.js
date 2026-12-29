@@ -21,6 +21,7 @@ const photos = [
   { src: "story-photos/18.jpg", caption: "When we couldnt keep our hands off each other at the semester end party" },
   { src: "story-photos/19.jpg", caption: "And then you followed me thousands of miles away to see my home for the first time" },
   { src: "story-photos/20.jpg", caption: "Our first time going to the bird park together in malaysia" },
+  { src: "story-photos/21.jpg", caption: "We also went to a cute cat cafe together for the very first time, very cute" },
 ];
 
 const album = document.getElementById("album");
