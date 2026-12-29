@@ -16,6 +16,7 @@ const photos = [
   { src: "story-photos/13.jpg", caption: "And just like that we were off to our first vacay together to MIAMIIII" },
   { src: "story-photos/14.jpg", caption: "I miss us in miami, when we had to work through the sickness too", wide: true },
   { src: "story-photos/15.jpg", caption: "Whole time I was admiring how beautiful you looked" },
+  { src: "story-photos/16.jpg", caption: "Best looking couple?", wide: true },
 ];
 
 const album = document.getElementById("album");
@@ -29,7 +30,7 @@ photos.forEach((photo, i) => {
     image.src = photo.src;
     image.alt = photo.caption || `Our photo ${i + 1}`;
     if (photo.wide) {
-      // a sideways picture keeps the same frame, with a soft blur of itself around it
+      // a sideways or extra tall picture keeps the same frame, with a soft blur of itself around it
       const print = document.createElement("div");
       print.className = "wide";
       print.style.setProperty("--photo", `url("${photo.src}")`);
