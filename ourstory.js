@@ -30,6 +30,7 @@ const photos = [
   { src: "story-photos/27.jpg", caption: "Our first international trip together to thailand" },
   { src: "story-photos/28.jpg", caption: "First time I had you officially as my passenger princess" },
   { src: "story-photos/29.jpg", caption: "Prettiest passenger princess" },
+  { src: "story-photos/30.jpg", caption: "Prettiest person in the whole wide worldddddd", wide: true },
 ];
 
 const album = document.getElementById("album");
