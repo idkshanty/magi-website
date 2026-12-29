@@ -2,7 +2,7 @@
 // an empty src shows a placeholder until the picture arrives
 const photos = [
   { src: "story-photos/01.jpg", caption: "Took the flight early, dont know why but something made me" },
-  { src: "", caption: "" },
+  { src: "story-photos/02.jpg", caption: "Our first party together" },
   { src: "", caption: "" },
   { src: "", caption: "" },
 ];

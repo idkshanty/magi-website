@@ -6,7 +6,7 @@ a { position: fixed; z-index: 2; top: 12px; left: 12px; padding: 11px 15px; bord
 
 header, footer { display: grid; place-content: center; }
 header { height: 80vh; height: 80svh; }
-header h1 { margin: 0; font: 400 clamp(40px, 12vw, 68px)/1.4 "Pacifico", cursive; }
+header h1 { margin: 0; font: 600 clamp(52px, 15vw, 84px)/1.2 "Caveat", cursive; }
 header p { margin: 10px 0 0; animation: nudge 1.6s ease-in-out infinite alternate; }
 @keyframes nudge { to { transform: translateY(8px); } }
 footer { height: 80vh; height: 80svh; font-size: 40px; }
@@ -18,7 +18,7 @@ footer { height: 80vh; height: 80svh; font-size: 40px; }
 figure { --w: min(84vw, 420px, calc((100vh - 370px) * 0.75)); --w: min(84vw, 420px, calc((100svh - 370px) * 0.75)); width: var(--w); box-sizing: border-box; margin: 0; padding: 12px 12px 6px; background: #fbf3e8; border-radius: 6px; box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.35), 0 18px 45px rgba(0, 0, 0, 0.55); rotate: var(--tilt); }
 img, .empty { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
 .empty { display: grid; place-items: center; background: linear-gradient(160deg, #e9b7c4, #a9536f); color: white; font-size: 22px; }
-figcaption { min-height: 56px; padding: 6px 4px; font: 400 19px/1.5 "Pacifico", cursive; color: #800f2f; }
+figcaption { min-height: 56px; padding: 8px 4px 2px; font: 600 25px/1.1 "Caveat", cursive; color: #800f2f; }
 
 @media (prefers-reduced-motion: reduce) { header p { animation: none; } }
 
