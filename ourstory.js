@@ -19,6 +19,7 @@ const photos = [
   { src: "story-photos/16.jpg", caption: "Best looking couple?", wide: true },
   { src: "story-photos/17.jpg", caption: "And then we got our tattoos together yay" },
   { src: "story-photos/18.jpg", caption: "When we couldnt keep our hands off each other at the semester end party" },
+  { src: "story-photos/19.jpg", caption: "And then you followed me thousands of miles away to see my home for the first time" },
 ];
 
 const album = document.getElementById("album");
