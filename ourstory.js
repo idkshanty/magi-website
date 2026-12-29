@@ -24,6 +24,7 @@ const photos = [
   { src: "story-photos/21.jpg", caption: "We also went to a cute cat cafe together for the very first time, very cute" },
   { src: "story-photos/22.jpg", caption: "We matched rings like couples do" },
   { src: "story-photos/23.jpg", caption: "And then we went swimming together in a pool for the first time!" },
+  { src: "story-photos/24.jpg", caption: "Here you are already meeting my parents's friends, big step if you ask me" },
 ];
 
 const album = document.getElementById("album");
