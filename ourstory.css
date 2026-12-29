@@ -12,10 +12,10 @@ header p { margin: 10px 0 0; animation: nudge 1.6s ease-in-out infinite alternat
 footer { height: 60vh; height: 60svh; font-size: 40px; }
 
 /* each picture sticks where it is until the next one slides over it */
-.slide { position: sticky; top: 0; display: grid; place-items: center; height: 100vh; height: 100svh; margin-bottom: 45vh; }
+.slide { position: sticky; top: 0; box-sizing: border-box; display: grid; justify-items: center; align-content: start; padding-top: 68px; height: 100vh; height: 100svh; margin-bottom: 45vh; }
 .slide:last-child { margin-bottom: 0; }
 
-figure { --w: min(84vw, 420px, calc((100vh - 190px) * 0.75)); --w: min(84vw, 420px, calc((100svh - 190px) * 0.75)); width: var(--w); box-sizing: border-box; margin: 0; padding: 12px 12px 6px; background: #fbf3e8; border-radius: 6px; box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.35), 0 18px 45px rgba(0, 0, 0, 0.55); rotate: var(--tilt); }
+figure { --w: min(84vw, 420px, calc((100vh - 160px) * 0.75)); --w: min(84vw, 420px, calc((100svh - 160px) * 0.75)); width: var(--w); box-sizing: border-box; margin: 0; padding: 12px 12px 6px; background: #fbf3e8; border-radius: 6px; box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.35), 0 18px 45px rgba(0, 0, 0, 0.55); rotate: var(--tilt); }
 img, .empty { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
 .empty { display: grid; place-items: center; background: linear-gradient(160deg, #e9b7c4, #a9536f); color: white; font-size: 22px; }
 figcaption { min-height: 56px; padding: 6px 4px; font: 400 19px/1.5 "Pacifico", cursive; color: #800f2f; }
