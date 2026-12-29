@@ -14,6 +14,7 @@ const photos = [
   { src: "story-photos/11.jpg", caption: "And you were back in italy!!!" },
   { src: "story-photos/12.jpg", caption: "But after a month, eventhough it felt like an eternity, we made it back together in my first ever flight with you!" },
   { src: "story-photos/13.jpg", caption: "And just like that we were off to our first vacay together to MIAMIIII" },
+  { src: "story-photos/14.jpg", caption: "I miss us in miami, when we had to work through the sickness too", wide: true },
 ];
 
 const album = document.getElementById("album");
