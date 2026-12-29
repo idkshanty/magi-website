@@ -38,6 +38,7 @@ const photos = [
   { src: "story-photos/35.jpg", caption: "We made the best subway story" },
   { src: "story-photos/36.jpg", caption: "My wife looks so cool!" },
   { src: "story-photos/37.jpg", caption: "We walked everywhere, hand in hand" },
+  { src: "story-photos/38.jpg", caption: "And then you came back to kearney!" },
 ];
 
 const album = document.getElementById("album");
