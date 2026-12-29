@@ -1,7 +1,7 @@
 // their photos, in order: { src: "story-photos/01.jpg", caption: "..." }
 // an empty src shows a placeholder until the picture arrives
 const photos = [
-  { src: "", caption: "" },
+  { src: "story-photos/01.jpg", caption: "Took the flight early, dont know why but something made me" },
   { src: "", caption: "" },
   { src: "", caption: "" },
   { src: "", caption: "" },
