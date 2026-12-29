@@ -25,3 +25,7 @@ figcaption { min-height: 56px; padding: 8px 4px 2px; font: 600 25px/1.1 "Caveat"
 /* a small player tucked in the corner, at YouTube's smallest allowed size */
 #song { position: fixed; z-index: 2; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: 200px; height: 200px; overflow: hidden; border: 2px solid #d9b36c; border-radius: 14px; background: #000; }
 #song iframe { width: 100%; height: 100%; border: 0; }
+
+.wide { position: relative; display: grid; align-items: center; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; }
+.wide::before { content: ""; position: absolute; inset: -20px; background: var(--photo) center / cover; filter: blur(14px) brightness(0.6); }
+.wide img { position: relative; aspect-ratio: auto; height: auto; border-radius: 0; }

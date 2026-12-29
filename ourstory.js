@@ -3,8 +3,7 @@
 const photos = [
   { src: "story-photos/01.jpg", caption: "Took the flight early, dont know why but something made me" },
   { src: "story-photos/02.jpg", caption: "Our first party together" },
-  { src: "", caption: "" },
-  { src: "", caption: "" },
+  { src: "story-photos/03.jpg", caption: "When I got you harold at our first state fair together", wide: true },
 ];
 
 const album = document.getElementById("album");
@@ -17,7 +16,14 @@ photos.forEach((photo, i) => {
     const image = document.createElement("img");
     image.src = photo.src;
     image.alt = photo.caption || `Our photo ${i + 1}`;
-    card.append(image);
+    if (photo.wide) {
+      // a sideways picture keeps the same frame, with a soft blur of itself around it
+      const print = document.createElement("div");
+      print.className = "wide";
+      print.style.setProperty("--photo", `url("${photo.src}")`);
+      print.append(image);
+      card.append(print);
+    } else card.append(image);
   } else {
     const empty = document.createElement("div");
     empty.className = "empty";
