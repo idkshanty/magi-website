@@ -6,6 +6,7 @@ const photos = [
   { src: "story-photos/03.jpg", caption: "When I got you harold at our first state fair together", wide: true },
   { src: "story-photos/04.jpg", caption: "Our first trip together, although it wasnt the best but it made me realize a few things!", wide: true },
   { src: "story-photos/05.jpg", caption: "When we had our first date together, we HAD to try out this place suzanne was talking about" },
+  { src: "story-photos/06.jpg", caption: "Now its one of our go to places in kearney" },
 ];
 
 const album = document.getElementById("album");
