@@ -7,7 +7,7 @@ const words = [
   { answer: "KILL", row: 7, col: 3, dir: "across", clue: "When some guy says he likes magi this is what we shall do to him" },
   { answer: "PINGPONG", row: 10, col: 17, dir: "across", clue: "The sport the couple played so much in the cte ground floor" },
   { answer: "DIWALI", row: 12, col: 9, dir: "across", clue: "festival of lights" },
-  { answer: "ROBUR", row: 9, col: 22, dir: "down", clue: "hmm where did magi learn to swim or strength in latin" },
+  { answer: "ROBUR", row: 9, col: 22, dir: "down", clue: "Where Magi found her stroke; to Romans, strength." },
   { answer: "SEYCHELLES", row: 0, col: 6, dir: "down", clue: "The other country magi wants to be married in" },
   { answer: "AIRASIA", row: 2, col: 9, dir: "down", clue: "The airline that the couple took to go to thailand" },
   { answer: "GAGANDEEP", row: 2, col: 17, dir: "down", clue: "Indian name magi knows from italy" },
