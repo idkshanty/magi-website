@@ -90,3 +90,15 @@ record.addEventListener("keydown", e => {
 });
 document.getElementById("ball-yes").addEventListener("click", () => { location.href = "ballroom.html"; });
 document.getElementById("ball-no").addEventListener("click", () => ask.close());
+
+// the photo frame asks too
+const storyAsk = document.getElementById("story-ask");
+const frame = document.getElementById("frame");
+frame.addEventListener("click", () => storyAsk.showModal());
+frame.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  storyAsk.showModal();
+});
+document.getElementById("story-yes").addEventListener("click", () => { location.href = "ourstory.html"; });
+document.getElementById("story-no").addEventListener("click", () => storyAsk.close());
