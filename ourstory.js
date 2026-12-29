@@ -32,6 +32,7 @@ const photos = [
   { src: "story-photos/29.jpg", caption: "Prettiest passenger princess" },
   { src: "story-photos/30.jpg", caption: "Prettiest person in the whole wide worldddddd", wide: true },
   { src: "story-photos/31.jpg", caption: "And then we came back and visited batu caves together, it was sooooo hot", wide: true },
+  { src: "story-photos/32.jpg", caption: "And then you left but I saw you in New York 4 months later, wow I fell in love again" },
 ];
 
 const album = document.getElementById("album");
