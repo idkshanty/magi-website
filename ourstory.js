@@ -4,6 +4,7 @@ const photos = [
   { src: "story-photos/01.jpg", caption: "Took the flight early, dont know why but something made me" },
   { src: "story-photos/02.jpg", caption: "Our first party together" },
   { src: "story-photos/03.jpg", caption: "When I got you harold at our first state fair together", wide: true },
+  { src: "story-photos/04.jpg", caption: "Our first trip together, although it wasnt the best but it made me realize a few things!", wide: true },
 ];
 
 const album = document.getElementById("album");
