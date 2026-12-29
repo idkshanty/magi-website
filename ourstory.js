@@ -51,7 +51,7 @@ settle();
 let player;
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("yt", {
-    videoId: "LjhCEhWiKXk",
+    videoId: "u7XjPmN-tHw",
     playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
     events: {
       onReady: () => player.playVideo(),
