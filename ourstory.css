@@ -32,5 +32,5 @@ figcaption { min-height: 56px; padding: 8px 4px 2px; font: 600 25px/1.1 "Caveat"
 /* a long caption shrinks the picture a little, so the words never go behind the player */
 figure { display: flex; flex-direction: column; max-height: calc(100vh - 290px); max-height: calc(100svh - 290px); }
 figure > img, figure > .empty, figure > .wide { flex: 0 1 auto; min-height: 0; }
-figcaption { flex-shrink: 0; }
+figcaption { text-wrap: balance; flex-shrink: 0; }
 .wide { grid-template-rows: 100%; }
