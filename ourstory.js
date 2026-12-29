@@ -47,13 +47,19 @@ addEventListener("scroll", () => requestAnimationFrame(settle), { passive: true 
 addEventListener("resize", settle);
 settle();
 
-// our song: put the file name here once it arrives, e.g. "our-story.mp3"
-const SONG = "";
-if (SONG) {
-  const song = new Audio(SONG);
-  song.loop = true;
-  // if the phone holds sound back, her first touch starts it
-  const start = () => song.play().then(() => removeEventListener("pointerup", start), () => {});
-  addEventListener("pointerup", start);
-  start();
-}
+// our song, played by YouTube's own player
+let player;
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("yt", {
+    videoId: "LjhCEhWiKXk",
+    playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+    events: {
+      onReady: () => player.playVideo(),
+      onStateChange: e => { if (e.data === 0) player.playVideo(); } // round again
+    }
+  });
+};
+// if a phone holds the sound back, her first touch anywhere starts it
+document.addEventListener("pointerup", () => {
+  if (player && player.getPlayerState && player.getPlayerState() !== 1) player.playVideo();
+}, { once: true });
