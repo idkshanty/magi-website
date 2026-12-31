@@ -34,3 +34,13 @@ figure { display: flex; flex-direction: column; max-height: calc(100vh - 290px);
 figure > img, figure > .empty, figure > .wide { flex: 0 1 auto; min-height: 0; }
 figcaption { text-wrap: balance; flex-shrink: 0; }
 .wide { grid-template-rows: 100%; }
+
+/* the toast at the end covers the whole pile */
+.slide.end { height: 100vh; height: 100lvh; background: #2a0a18 radial-gradient(ellipse at 50% 35%, #7a2043, #1c0713 75%); }
+.toast { max-width: 340px; padding: 0 20px; opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.end.here .toast { opacity: 1; transform: none; }
+.toast svg { height: min(170px, 24svh); }
+.toast p { margin: 14px 0 0; font: 600 32px/1.2 "Caveat", cursive; color: #ffe5ec; text-wrap: balance; }
+.bubble { animation: fizz 2.2s ease-in infinite; opacity: 0; }
+@keyframes fizz { 20% { opacity: 1; } to { transform: translateY(-30px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; transform: none; } .bubble { animation: none; } }
