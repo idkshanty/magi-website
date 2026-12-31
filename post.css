@@ -96,7 +96,7 @@ a {
 
 #name-form label { display: block; margin-bottom: 6px; color: white; font-weight: bold; }
 #name-form div { display: flex; gap: 8px; }
-#name-form[hidden], #track[hidden] { display: none; }
+#name-form[hidden], #to-shop[hidden], #parcel[hidden], #prize[hidden] { display: none; }
 
 #name {
   flex: 1;
@@ -107,7 +107,7 @@ a {
   font-size: 16px; /* stops iPhones zooming in */
 }
 
-#counter button, #tracker button {
+#counter button {
   border: none;
   border-radius: 12px;
   background: #c9184a;
@@ -118,30 +118,53 @@ a {
 }
 
 #name-form button { padding: 0 18px; }
-#track { padding: 16px; font-size: 18px !important; }
+#to-shop { align-self: center; margin-top: auto; background: #c9184a; color: white; font-weight: bold; font-size: 18px; padding: 14px 22px; }
 
-/* the tracking window */
-#tracker {
-  width: min(400px, 100% - 24px);
-  box-sizing: border-box;
-  padding: 16px;
-  border: 3px solid #800f2f;
-  border-radius: 18px;
-  background: #fff8f0;
-  color: #800f2f;
-  text-align: center;
+/* the wrapped package */
+#parcel {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--counter) - 96px);
+  width: 230px;
+  padding: 0;
+  border: none;
+  background: none;
+  translate: -50% 0;
+  cursor: pointer;
+  animation: hand-over 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  -webkit-tap-highlight-color: transparent;
 }
 
-#tracker::backdrop { background: rgba(60, 0, 25, 0.55); }
-#tracker h2 { margin: 4px 36px 10px; }
-#tracker p { margin: 6px 0; }
-#tracker img { display: block; width: 100%; margin-top: 10px; border-radius: 12px; }
-#tracker .route { font-size: 13px; }
-#tracker #tracker-close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; }
+#parcel svg { display: block; width: 100%; overflow: visible; }
+#parcel .tag text { font: 700 14px Caveat, cursive; fill: #800f2f; }
+#parcel .hint { display: inline-block; margin-top: 6px; padding: 5px 12px; border-radius: 20px; background: white; color: #800f2f; font-weight: bold; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes hand-over { from { transform: translateY(-90px) scale(0.35); opacity: 0; } }
+@keyframes nudge { 50% { transform: scale(1.08); } }
 
-#countdown { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
-#countdown span { min-width: 58px; padding: 8px 4px; border-radius: 12px; background: #ffe5ec; font-size: 11px; }
-#countdown b { display: block; font-size: 22px; }
+#parcel .ribbon, #parcel .tag, #parcel .paper, #parcel .fold, #parcel .lid, #parcel .carton { transform-box: fill-box; transition: transform 0.7s ease-in, opacity 0.7s ease-in; }
+#parcel.open .hint { visibility: hidden; }
+#parcel.open .ribbon { transform: translateY(-90px) rotate(14deg) scale(1.15); opacity: 0; }
+#parcel.open .tag { transform: translate(40px, 60px) rotate(30deg); opacity: 0; }
+#parcel.open .fold { opacity: 0; transition-delay: 0.5s; }
+#parcel.open .paper.left { transform: translateX(-70px) rotate(-40deg); opacity: 0; transition-delay: 0.6s; }
+#parcel.open .paper.right { transform: translateX(70px) rotate(40deg); opacity: 0; transition-delay: 0.6s; }
+#parcel.open .lid { transform: translateY(-80px) rotate(-22deg); opacity: 0; transition-delay: 1.4s; }
+#parcel.open .carton { opacity: 0.0; transform: translateY(20px); transition-delay: 2.1s; transition-duration: 0.45s; }
+
+#prize {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--counter) - 62px);
+  width: 250px;
+  translate: -50% 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+#prize svg { display: block; width: 100%; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45)); }
+#prize span { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 20px; background: white; color: #800f2f; font-weight: bold; }
+@keyframes rise { from { transform: translateY(60px) scale(0.4) rotate(-12deg); opacity: 0; } }
 
 body { padding: 68px 10px 10px; }
 #home-link { position: absolute; top: 14px; left: 66px; }

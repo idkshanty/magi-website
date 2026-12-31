@@ -184,13 +184,32 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // coming back from the post office: skip the intro
-if (location.hash === "#home") {
+if (location.hash === "#home" || location.hash === "#shop") {
   splash.style.display = "none";
   lock.classList.add("hide");
   me.classList.add("show", "home");
   bubble.textContent = "Welcome back!";
   countVisit();
 }
+
+// the tape recorder sits beside him once she has bought it
+const recorderIcon =
+  `<svg viewBox="0 0 100 80" aria-hidden="true">` +
+  `<path d="M28 18 V8 Q28 4 34 4 H66 Q72 4 72 8 V18" fill="none" stroke="#5a4248" stroke-width="5"/>` +
+  `<rect x="4" y="16" width="92" height="60" rx="9" fill="#c9c4c8" stroke="#5a4248" stroke-width="3"/>` +
+  `<rect x="30" y="24" width="60" height="32" rx="4" fill="#2a2024"/>` +
+  `<circle cx="46" cy="40" r="8" fill="#f4efe6"/><circle cx="74" cy="40" r="8" fill="#f4efe6"/><circle cx="46" cy="40" r="3" fill="#2a2024"/><circle cx="74" cy="40" r="3" fill="#2a2024"/>` +
+  `<path d="M10 28 H24 M10 35 H24 M10 42 H24 M10 49 H24" stroke="#5a4248" stroke-width="3" stroke-linecap="round"/>` +
+  `<path d="M31 66 h9 M45 66 h9 M59 66 h9 M73 66 h9" stroke="#800f2f" stroke-width="8"/>` +
+  `</svg>`;
+
+function showRecorder() {
+  const deck = document.getElementById("deck");
+  deck.innerHTML = recorderIcon + "<span>Tape recorder</span>";
+  deck.hidden = !loadWardrobe().owned.includes("gadget:recorder");
+}
+showRecorder();
+addEventListener("pageshow", showRecorder);
 
 // days apart, counted from the last time we saw each other
 const lastSeen = new Date(2026, 0, 11); // 11 January 2026 (months start at 0)

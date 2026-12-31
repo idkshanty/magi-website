@@ -6,8 +6,8 @@
   <title>Post Office</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="post.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="post.css?v=4">
   <link rel="stylesheet" href="theme.css?v=6">
 </head>
 <body>
@@ -37,20 +37,49 @@
           <button type="submit">Check</button>
         </div>
       </form>
-      <button id="track" type="button" hidden>📍 Track package</button>
+      <a id="to-shop" href="MagiHTML.html#shop" hidden>🛍️ Go to the store</a>
     </div>
+
+    <button id="parcel" type="button" hidden aria-label="Unwrap your package">
+      <svg viewBox="0 0 200 170">
+        <g class="carton">
+          <path d="M34 72 H166 V160 H34 Z" fill="#c8955f"/>
+          <path d="M34 72 H166 V86 H34 Z" fill="#8a5f38"/>
+        </g>
+        <g class="lid"><rect x="28" y="60" width="144" height="18" rx="3" fill="#d9a873" stroke="#8a5f38" stroke-width="2"/></g>
+        <g class="paper left">
+          <path d="M28 60 H100 V162 H34 V78 H28 Z" fill="#c9184a"/>
+          <path d="M46 98 h.1 M76 82 h.1 M58 144 h.1 M88 128 h.1 M44 122 h.1" stroke="#ffc2d1" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g class="paper right">
+          <path d="M100 60 H172 V78 H166 V162 H100 Z" fill="#c9184a"/>
+          <path d="M118 82 h.1 M150 100 h.1 M124 130 h.1 M154 146 h.1 M138 66 h.1" stroke="#ffc2d1" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <path class="fold" d="M28 78 H172" stroke="#800f2f" stroke-width="3"/>
+        <g class="ribbon">
+          <rect x="92" y="60" width="16" height="102" fill="#ffd166"/>
+          <rect x="34" y="104" width="132" height="14" fill="#ffd166"/>
+          <path d="M100 60 C66 22 48 52 100 60 C152 52 134 22 100 60 Z" fill="#ffd166" stroke="#d99a1c" stroke-width="2"/>
+          <path d="M96 60 L82 80 M104 60 L118 80" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="100" cy="58" r="8" fill="#f4b731"/>
+        </g>
+        <g class="tag">
+          <path d="M100 58 Q128 82 122 100" fill="none" stroke="#7a5200" stroke-width="1.5"/>
+          <g transform="rotate(-6 122 126)">
+            <rect x="72" y="100" width="100" height="52" rx="6" fill="#fff8f0" stroke="#d99a1c" stroke-width="2"/>
+            <circle cx="122" cy="106" r="2.5" fill="#d99a1c"/>
+            <text x="122" y="126" text-anchor="middle">with love from</text>
+            <text x="122" y="144" text-anchor="middle">your husband 💗</text>
+          </g>
+        </g>
+      </svg>
+      <span class="hint">Tap to unwrap</span>
+    </button>
+
+    <div id="prize" hidden></div>
   </div>
 
-  <dialog id="tracker" aria-labelledby="tracker-title">
-    <button id="tracker-close" type="button" aria-label="Close">✕</button>
-    <h2 id="tracker-title">Package in transit</h2>
-    <p>Shipping ID - <b>080911ILY</b></p>
-    <p>Expected delivery <b>Jan 1, 2027</b></p>
-    <div id="countdown"></div>
-    <img src="post-map.svg" alt="Map showing the parcel on its way from Kuala Lumpur, Malaysia to Aosta Valley, Italy">
-    <p class="route">Kuala Lumpur, Malaysia ✈️ Aosta Valley, Italy</p>
-  </dialog>
-
-  <script src="post.js?v=2"></script>
+  <script src="cassette.js?v=1"></script>
+  <script src="post.js?v=3"></script>
 </body>
 </html>

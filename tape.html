@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tape recorder</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tape.css?v=1">
+</head>
+<body>
+  <a id="back" href="MagiHTML.html#home">← Back home</a>
+  <p id="screen" aria-live="polite">Put the tape in the recorder</p>
+
+  <div id="recorder">
+    <div id="grille" aria-hidden="true"></div>
+    <div id="top">
+      <span id="led" aria-hidden="true"></span>
+      <span id="brand">SHANTY-CORDER</span>
+      <span id="counter" aria-label="Tape counter">000</span>
+    </div>
+    <div id="door"><div id="slot"></div></div>
+    <div id="keys">
+      <button type="button" id="rec"><b>●</b>REC</button>
+      <button type="button" id="play" aria-pressed="false"><b>▶</b>PLAY</button>
+      <button type="button" id="rew" aria-pressed="false"><b>◀◀</b>REW</button>
+      <button type="button" id="ff" aria-pressed="false"><b>▶▶</b>F.FWD</button>
+      <button type="button" id="stop"><b>■⏏</b>STOP</button>
+      <button type="button" id="pause" aria-pressed="false"><b>❚❚</b>PAUSE</button>
+    </div>
+    <label id="volume">VOLUME <input type="range" min="0" max="100" value="85"></label>
+  </div>
+
+  <button id="loose" type="button" aria-label="Put the tape in"></button>
+
+  <script src="cassette.js?v=1"></script>
+  <script src="tape.js?v=1"></script>
+</body>
+</html>
