@@ -96,7 +96,7 @@ a {
 
 #name-form label { display: block; margin-bottom: 6px; color: white; font-weight: bold; }
 #name-form div { display: flex; gap: 8px; }
-#name-form[hidden], #to-shop[hidden], #parcel[hidden], #prize[hidden] { display: none; }
+#name-form[hidden], #letter-open[hidden], #to-shop[hidden], #parcel[hidden], #prize[hidden] { display: none; }
 
 #name {
   flex: 1;
@@ -118,7 +118,7 @@ a {
 }
 
 #name-form button { padding: 0 18px; }
-#to-shop { align-self: center; margin-top: auto; background: #c9184a; color: white; font-weight: bold; font-size: 18px; padding: 14px 22px; }
+#to-shop { align-self: center; margin-top: 8px; background: #c9184a; color: white; font-weight: bold; font-size: 18px; padding: 14px 22px; }
 
 /* the wrapped package */
 #parcel {
@@ -156,7 +156,7 @@ a {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: calc(var(--counter) - 62px);
+  bottom: calc(var(--counter) - 12px);
   width: 250px;
   translate: -50% 0;
   animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25);
@@ -214,3 +214,15 @@ body { padding: 68px 10px 10px; }
   font: inherit;
   text-align: left;
 }
+
+#letter-open { align-self: center; margin-top: auto; padding: 11px 22px; font-size: 17px !important; background: #fff8f0 !important; color: #800f2f !important; }
+
+/* his handwritten letter */
+#letter { width: min(560px, 100% - 12px); max-height: 92vh; max-height: 92dvh; box-sizing: border-box; padding: 0 8px 8px; border: 3px solid #d9b36c; border-radius: 14px; background: #fff4e6; color: #800f2f; }
+#letter::backdrop { background: rgba(60, 0, 25, 0.65); }
+#zoom-hint { margin: 0; padding: 14px 0 10px; font-size: 13px; text-align: center; }
+/* each page can be tapped bigger and dragged around */
+#pages { clear: both; padding-top: 6px; overflow-x: auto; }
+#pages img { display: block; width: 100%; margin-bottom: 8px; border-radius: 6px; cursor: zoom-in; }
+#pages img.zoomed { width: 220%; max-width: none; cursor: zoom-out; }
+#letter-close { position: sticky; top: 8px; float: right; margin-top: 8px; width: 34px; height: 34px; border: none; border-radius: 10px; background: #c9184a; color: white; cursor: pointer; }

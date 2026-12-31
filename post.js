@@ -4,6 +4,30 @@ const nameForm = document.getElementById("name-form");
 const parcel = document.getElementById("parcel");
 const prize = document.getElementById("prize");
 const toShop = document.getElementById("to-shop");
+const letter = document.getElementById("letter");
+const letterButton = document.getElementById("letter-open");
+
+// once she has collected the tape, his letter is here for her
+const saved = key => {
+  try {
+    return localStorage.getItem(key) || "";
+  } catch {
+    return "";
+  }
+};
+
+function storeLink() {
+  const hasRecorder = saved("wardrobe").includes("gadget:recorder");
+  toShop.textContent = hasRecorder ? "🏠 Go home" : "🛍️ Go to the store";
+  toShop.href = hasRecorder ? "MagiHTML.html#home" : "MagiHTML.html#shop";
+  toShop.hidden = false;
+  return hasRecorder;
+}
+
+document.querySelectorAll("#pages img").forEach(page =>
+  page.addEventListener("click", () => page.classList.toggle("zoomed")));
+letterButton.addEventListener("click", () => letter.showModal());
+document.getElementById("letter-close").addEventListener("click", () => letter.close());
 
 says.textContent = "Hello yes, welcome to shantys post office, expecting a mail? can I get a name so I can check for you?";
 
@@ -13,6 +37,12 @@ nameForm.addEventListener("submit", e => {
   nameForm.hidden = true;
   says.textContent = "Checking...";
   setTimeout(() => {
+    if (saved("tape")) {
+      says.textContent = "There is a letter for you";
+      letterButton.hidden = false;
+      storeLink();
+      return;
+    }
     says.textContent = "There is a package for you";
     parcel.hidden = false; // he hands it over the counter
   }, 1200);
@@ -26,17 +56,13 @@ parcel.addEventListener("click", () => {
     parcel.hidden = true;
     prize.innerHTML = cassetteArt() + "<span>A tape for a tape recorder!</span>";
     prize.hidden = false;
-    let hasRecorder = false;
     try {
       localStorage.setItem("tape", "1");
-      hasRecorder = JSON.parse(localStorage.getItem("wardrobe")).owned.includes("gadget:recorder");
     } catch {}
-    says.textContent = hasRecorder
-      ? "Go pop it in your tape recorder at home"
-      : "Please purchase the recorder from the store";
-    toShop.textContent = hasRecorder ? "🏠 Go home" : "🛍️ Go to the store";
-    toShop.href = hasRecorder ? "MagiHTML.html#home" : "MagiHTML.html#shop";
-    toShop.hidden = false;
+    says.textContent = storeLink()
+      ? "Go pop it in your tape recorder at home, and there is a letter for you too"
+      : "Please purchase the recorder from the store, and there is a letter for you too";
+    letterButton.hidden = false;
   }, 2600);
 });
 

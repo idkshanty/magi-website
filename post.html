@@ -7,7 +7,7 @@
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="post.css?v=4">
+  <link rel="stylesheet" href="post.css?v=6">
   <link rel="stylesheet" href="theme.css?v=6">
 </head>
 <body>
@@ -37,6 +37,7 @@
           <button type="submit">Check</button>
         </div>
       </form>
+      <button id="letter-open" type="button" hidden>💌 Read your letter</button>
       <a id="to-shop" href="MagiHTML.html#shop" hidden>🛍️ Go to the store</a>
     </div>
 
@@ -79,7 +80,16 @@
     <div id="prize" hidden></div>
   </div>
 
+  <dialog id="letter" aria-label="Your letter">
+    <button id="letter-close" type="button" aria-label="Close">✕</button>
+    <p id="zoom-hint">Tap a page to zoom</p>
+    <div id="pages">
+      <img src="letter-1.jpg" alt="Shanty's handwritten letter, page 1" loading="lazy">
+      <img src="letter-2.jpg" alt="Shanty's handwritten letter, page 2" loading="lazy">
+    </div>
+  </dialog>
+
   <script src="cassette.js?v=1"></script>
-  <script src="post.js?v=3"></script>
+  <script src="post.js?v=5"></script>
 </body>
 </html>
