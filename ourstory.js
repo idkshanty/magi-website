@@ -49,6 +49,7 @@ photos.forEach((photo, i) => {
   card.style.setProperty("--tilt", `${i % 2 ? 2 : -2}deg`);
   if (photo.src) {
     const image = document.createElement("img");
+    image.decoding = "async";
     image.src = photo.src;
     image.alt = photo.caption || `Our photo ${i + 1}`;
     if (photo.wide) {
@@ -72,10 +73,32 @@ photos.forEach((photo, i) => {
   album.append(slide);
 });
 
+// the very last page: a toast to what comes next
+const end = document.createElement("section");
+end.className = "slide end";
+end.innerHTML =
+  `<div class="toast">` +
+  `<svg viewBox="0 0 80 160" aria-hidden="true">` +
+  `<path d="M24 12 H56 Q60 70 40 88 Q20 70 24 12 Z" fill="#ffffff22" stroke="#ffe9c4" stroke-width="2.5"/>` +
+  `<path d="M24.8 34 H55.2 Q55 70 40 85 Q25 70 24.8 34 Z" fill="#f4c95d"/>` +
+  `<path d="M40 88 V140 M22 148 Q40 134 58 148 Z" fill="none" stroke="#ffe9c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
+  [[36, 74, 0], [44, 66, 0.5], [39, 58, 1], [47, 76, 1.4], [33, 62, 1.8]].map(([x, y, wait]) =>
+    `<circle class="bubble" cx="${x}" cy="${y}" r="2" fill="#fff6d8" style="animation-delay:${wait}s"/>`).join("") +
+  `<path d="M14 24 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z M66 46 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="#ffe9a8"/>` +
+  `</svg>` +
+  `<p>heres to continuing our story and making more memories together, I love you</p>` +
+  `</div>`;
+album.append(end);
+// it shows itself once she has scrolled all the way down
+new IntersectionObserver(([entry]) => end.classList.toggle("here", entry.intersectionRatio > 0.85), { threshold: [0, 0.85, 1] }).observe(end);
+
 // the picture underneath sinks back and dims as the next one slides over it
 const slides = [...album.children];
 function settle() {
   slides.forEach((slide, i) => {
+    // pictures buried two deep are not drawn at all, so a phone isn't holding the whole pile
+    const above = slides[i + 2];
+    slide.style.visibility = above && above.getBoundingClientRect().top <= 1 ? "hidden" : "";
     const next = slides[i + 1];
     if (!next) return;
     const covered = Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / innerHeight));
