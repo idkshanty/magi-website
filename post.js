@@ -24,7 +24,8 @@ function storeLink() {
   return hasRecorder;
 }
 
-document.getElementById("letter-text").textContent = LETTER || "Shanty is still writing this one 💌";
+document.querySelectorAll("#pages img").forEach(page =>
+  page.addEventListener("click", () => page.classList.toggle("zoomed")));
 letterButton.addEventListener("click", () => letter.showModal());
 document.getElementById("letter-close").addEventListener("click", () => letter.close());
 
