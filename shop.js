@@ -9,11 +9,15 @@
   let wardrobe = loadWardrobe();
   let trying = { ...wardrobe.wearing }; // includes things not paid for yet
   let slot = "cap";
+  let wantsRecorder = false; // in the basket, not paid for yet
+  const RECORDER = { slot: "gadget", id: "recorder", name: "Tape recorder", price: 50 };
+  const hasRecorder = () => wardrobe.owned.includes("gadget:recorder");
 
   const owns = (s, id) => id === "none" || (getItem(s, id).price === 0 && !locked(getItem(s, id))) || wardrobe.owned.includes(`${s}:${id}`);
   const unpaid = () => Object.keys(SHOP)
     .filter(s => trying[s] !== "none" && !owns(s, trying[s]))
-    .map(s => ({ slot: s, ...getItem(s, trying[s]) }));
+    .map(s => ({ slot: s, ...getItem(s, trying[s]) }))
+    .concat(wantsRecorder && !hasRecorder() ? [RECORDER] : []);
   const total = () => unpaid().reduce((sum, item) => sum + item.price, 0);
 
   // only clothes he owns stay on him after leaving the shop
@@ -32,7 +36,17 @@
     // peek under the pants while picking underwear
     dress(slot === "underwear" ? { ...trying, pants: "none" } : trying, shop);
     [...tabs.children].forEach(tab => tab.classList.toggle("on", tab.dataset.slot === slot));
-    options.replaceChildren(...SHOP[slot].map(item => {
+    if (slot === "gadget") {
+      const button = document.createElement("button");
+      const tag = hasRecorder() ? "Owned" : `$${RECORDER.price}`;
+      button.innerHTML = `${recorderIcon}<span>${RECORDER.name}</span><b>${tag}</b>`;
+      button.classList.toggle("on", wantsRecorder || hasRecorder());
+      button.addEventListener("click", () => {
+        if (!hasRecorder()) wantsRecorder = !wantsRecorder;
+        render();
+      });
+      options.replaceChildren(button);
+    } else options.replaceChildren(...SHOP[slot].map(item => {
       const button = document.createElement("button");
       const tag = locked(item) ? `🔒 ${item.unlock} logins` : item.id === "none" ? "Free" : owns(slot, item.id) ? "Owned" : `$${item.price}`;
       button.innerHTML = `<svg viewBox="${icons[slot]}">${item.art}</svg><span>${item.name}</span><b>${tag}</b>`;
@@ -50,10 +64,11 @@
       total() ? `Lets check out ($${total()})` : "Lets check out";
   }
 
-  ["cap", "bow", "shirt", "underwear", "pants", "shoes"].forEach(s => {
+  ["cap", "bow", "shirt", "underwear", "pants", "shoes", "gadget"].forEach(s => {
     const tab = document.createElement("button");
     tab.dataset.slot = s;
-    tab.textContent = s[0].toUpperCase() + s.slice(1);
+    tab.textContent = s === "gadget" ? "📼" : s[0].toUpperCase() + s.slice(1);
+    if (s === "gadget") tab.setAttribute("aria-label", "Tape recorder");
     tab.addEventListener("click", () => {
       slot = s;
       options.scrollLeft = 0;
@@ -91,7 +106,8 @@
       remove.textContent = "✕";
       remove.setAttribute("aria-label", `Remove ${item.name}`);
       remove.addEventListener("click", () => {
-        trying[item.slot] = wardrobe.wearing[item.slot];
+        if (item.slot === "gadget") wantsRecorder = false;
+        else trying[item.slot] = wardrobe.wearing[item.slot];
         render();
         showCheckout();
       });
@@ -120,10 +136,15 @@
     try {
       localStorage.setItem("travelFund", fund);
     } catch {}
+    const boughtRecorder = wantsRecorder && hasRecorder();
+    wantsRecorder = false;
     save();
     showFund();
+    showRecorder();
     render();
-    showCheckout(`Paid $${cost}. Shanty is looking sharp! 💗`);
+    showCheckout(boughtRecorder
+      ? `Paid $${cost}. Your tape recorder is waiting at home! 📼`
+      : `Paid $${cost}. Shanty is looking sharp! 💗`);
   });
 
   // walking between the house and the shop
@@ -145,6 +166,7 @@
     wardrobe = loadWardrobe();
     trying = { ...wardrobe.wearing };
     slot = "cap";
+    wantsRecorder = false;
     faceBack(false);
     render();
     shop.hidden = false;
@@ -156,4 +178,12 @@
     faceBack(false);
     dress(wardrobe.wearing);
   });
+
+  // sent here by the post office to buy the recorder
+  if (location.hash === "#shop") {
+    arrow.click();
+    document.getElementById("storefront").click();
+    slot = "gadget";
+    render();
+  }
 }
