@@ -26,19 +26,6 @@ function noise(seconds) {
   return buffer;
 }
 
-// a few soft notes, used until the real recording is added
-function standIn() {
-  const notes = [392, 494, 587, 494, 440, 523, 659, 523, 392, 494, 587, 784];
-  const buffer = ctx.createBuffer(1, ctx.sampleRate * notes.length, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) {
-    const t = i / ctx.sampleRate;
-    const into = t % 1;
-    data[i] = 0.35 * Math.sin(2 * Math.PI * notes[Math.floor(t)] * t) * Math.min(1, into * 30) * Math.exp(-2.5 * into);
-  }
-  return buffer;
-}
-
 // set up the sound on the first touch, as browsers require
 function wake() {
   if (ctx) {
@@ -57,8 +44,9 @@ function wake() {
   file.then(data => data ? ctx.decodeAudioData(data) : null)
     .catch(() => null)
     .then(buffer => {
-      tape = buffer || standIn();
-      if (mode === "play" && !paused) start();
+      tape = buffer;
+      if (!tape) say("The tape got tangled, reload the page and try again");
+      else if (mode === "play" && !paused) start();
     });
 }
 
@@ -71,7 +59,7 @@ function worn() {
   const curve = new Float32Array(1024);
   for (let i = 0; i < curve.length; i++) {
     const x = i / (curve.length - 1) * 2 - 1;
-    curve[i] = Math.tanh(2.4 * x) / Math.tanh(2.4);
+    curve[i] = Math.tanh(1.8 * x) / Math.tanh(1.8);
   }
   crunch.curve = curve;
   const high = ctx.createBiquadFilter();
