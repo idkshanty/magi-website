@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The shelf room</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css?v=6">
+  <link rel="stylesheet" href="library.css?v=1">
+</head>
+<body>
+  <a id="back" href="lounge.html">← Back to the lounge</a>
+  <h1>Our shelf</h1>
+  <div id="lights" aria-hidden="true"></div>
+
+  <main id="room">
+    <div id="top" aria-hidden="true"><span class="plant">🪴</span><span class="cat">🐈</span><span class="candle">🕯️</span></div>
+
+    <div id="bookcase">
+      <section class="shelf" id="tape-shelf">
+        <span class="trinket" aria-hidden="true">📻</span>
+        <div id="tapes"></div>
+        <span class="trinket" aria-hidden="true">🧸</span>
+      </section>
+      <p class="note single">Tapes</p>
+
+      <section class="shelf books">
+        <div class="side">
+          <div class="row" id="hers"></div>
+          <button class="add" type="button" aria-label="Add one of your books">+ Add a book</button>
+        </div>
+        <div class="side">
+          <div class="row" id="his"></div>
+        </div>
+      </section>
+      <div class="notes">
+        <p class="note">Magis fav books</p>
+        <p class="note">Shantys favourite books</p>
+      </div>
+
+      <section class="shelf decor" aria-hidden="true">
+        <span>🌷</span><span>📷</span><span>💌</span><span>🕰️</span><span>🌿</span>
+      </section>
+    </div>
+    <button id="send-books" type="button" hidden>Send my books to Shanty</button>
+    <p id="sent" role="status"></p>
+    <div id="rug" aria-hidden="true"></div>
+  </main>
+
+  <dialog id="add-ask" aria-labelledby="add-title">
+    <form id="add">
+      <p id="add-title">Add a favourite book</p>
+      <input id="book" type="text" placeholder="Book title" maxlength="60" autocomplete="off" required>
+      <input id="author" type="text" placeholder="Author (if you like)" maxlength="40" autocomplete="off">
+      <button type="submit">Put it on the shelf</button>
+      <button type="button" class="close">Cancel</button>
+    </form>
+  </dialog>
+
+  <dialog id="book-card">
+    <p id="book-name"></p>
+    <p id="book-author"></p>
+    <button type="button" id="take">Take it off the shelf</button>
+    <button type="button" class="close">Close</button>
+  </dialog>
+
+  <dialog id="tape-ask">
+    <p id="tape-question"></p>
+    <a id="tape-go"></a>
+    <button type="button" class="close">Not yet</button>
+  </dialog>
+
+  <script src="cassette.js?v=1"></script>
+  <script src="library.js?v=1"></script>
+</body>
+</html>
