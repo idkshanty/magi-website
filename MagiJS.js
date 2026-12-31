@@ -21,8 +21,21 @@ function updateDots() {
   });
 }
 
+// once she has typed it, she isn't asked again until the tab is closed
+let unlocked = false;
+try {
+  unlocked = sessionStorage.getItem("unlocked") === "1";
+} catch {}
+
 function checkPassword() {
   if (typed === PASSWORD) {
+    try {
+      sessionStorage.setItem("unlocked", "1");
+    } catch {}
+    // sent here from another page: carry on to where she was going
+    const next = new URLSearchParams(location.search).get("next");
+    if (/^[\w-]+\.html(#\w*)?$/.test(next || "")) return location.replace(next);
+    if (location.hash) return location.reload();
     lock.classList.add("hide");
     showMe();
   } else {
@@ -184,7 +197,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // coming back from the post office: skip the intro
-if (location.hash === "#home" || location.hash === "#shop") {
+if (unlocked && (location.hash === "#home" || location.hash === "#shop")) {
   splash.style.display = "none";
   lock.classList.add("hide");
   me.classList.add("show", "home");
