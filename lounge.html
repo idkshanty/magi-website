@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="mini.css?v=4">
   <link rel="stylesheet" href="theme.css?v=6">
-  <link rel="stylesheet" href="lounge.css?v=5">
+  <link rel="stylesheet" href="lounge.css?v=6">
 </head>
 <body>
   <button id="menu-btn" aria-label="Open menu">☰</button>
@@ -28,6 +28,8 @@
 
   <p id="greeting">Hellooooo welcome to shantys lounge, if you ever feel bored or miss shanty and shanty is not available, you can come hang out with me and talk to me if you want!!!</p>
 
+  <div id="room-wrap">
+  <a id="room-arrow" href="library.html" aria-label="Go to the shelf room">❮</a>
   <svg id="room" viewBox="0 0 360 370" role="group" aria-label="Shanty on the sofa in a warm room, swinging his legs and holding a lollipop">
     <defs>
       <clipPath id="thighs"><rect x="0" y="0" width="100" height="84"/></clipPath>
@@ -61,9 +63,9 @@
     <path d="M294 310 l42 6 M294 316 l42 -6" stroke="#6f4429" stroke-width="6" stroke-linecap="round"/>
     <!-- picture and candle on the mantel -->
     <g id="frame" role="button" tabindex="0" aria-label="See our story">
-      <rect x="276" y="128" width="62" height="60" fill="transparent"/>
-      <rect class="wood" x="282" y="138" width="52" height="46" rx="4" fill="#fff4e6" stroke="#d9a94e" stroke-width="5"/>
-      <path d="M308 176 C290 165 292 150 301 150 Q306 150 308 156 Q310 150 315 150 C324 150 326 165 308 176 Z" fill="#c9184a"/>
+      <rect class="wood" x="274" y="129" width="62" height="55" rx="4" fill="#fff4e6" stroke="#d9a94e" stroke-width="5"/>
+      <image href="lounge-frame.jpg" x="278" y="133" width="54" height="47" preserveAspectRatio="xMidYMid slice"/>
+      <path transform="translate(330 182) scale(0.45) translate(-308 -162)" d="M308 176 C290 165 292 150 301 150 Q306 150 308 156 Q310 150 315 150 C324 150 326 165 308 176 Z" fill="#c9184a"/>
     </g>
     <rect x="340" y="166" width="9" height="20" rx="2" fill="#fff3d6"/><path class="flame" d="M344.5 154 q6 8 0 12 q-6 -4 0 -12" fill="#ffb347"/>
     <!-- fairy lights -->
@@ -128,6 +130,7 @@
         <text class="note" x="14" y="0" font-size="17" fill="#ffd6e0">♪</text><text class="note" x="40" y="-6" font-size="14" fill="#ffd6e0" style="animation-delay:-1.2s">♫</text>
       </g>
   </svg>
+  </div>
 
   <form id="talk" class="card">
     <label for="thought">Have anything on your mind that you would want to discuss?</label>

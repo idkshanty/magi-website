@@ -2,6 +2,11 @@
 const RECORDING = "tape.mp3?v=1";
 
 const screen = document.getElementById("screen");
+if (location.hash === "#shelf") {
+  const back = document.getElementById("back");
+  back.href = "library.html";
+  back.textContent = "← Back to the shelf";
+}
 const slot = document.getElementById("slot");
 const loose = document.getElementById("loose");
 const led = document.getElementById("led");
