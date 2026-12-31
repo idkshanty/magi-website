@@ -1,5 +1,11 @@
 // Shanty's favourite books. Add an entry here: { title: "...", author: "..." }
-const HIS = [];
+const HIS = [
+  { title: "1984", author: "George Orwell" },
+  { title: "The Iliad", author: "Homer" },
+  { title: "Animal Farm", author: "George Orwell" },
+  { title: "Maze Runner", author: "James Dashner" },
+  { title: "The Big Four", author: "Agatha Christie" },
+];
 
 const COLOURS = ["#c9184a", "#2f6f62", "#e8b84a", "#6d597a", "#b5651d", "#33618a", "#8f2d3b"];
 const $ = id => document.getElementById(id);
