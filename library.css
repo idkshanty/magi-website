@@ -38,7 +38,7 @@ h1 { margin: 6px 0 0; font: 400 32px Pacifico, cursive; color: #ffe5ec; text-sha
 .side { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .side:first-child { cursor: pointer; border-right: 6px solid #a9744f; padding-right: 6px; }
 .row { display: flex; align-items: flex-end; gap: 3px; min-height: 150px; overflow-x: auto; }
-.book { flex: 0 0 28px; padding: 6px 0; border: none; border-radius: 3px 3px 0 0; border-top: 4px solid #ffffff55; border-bottom: 8px solid #00000033; color: white; cursor: pointer; overflow: hidden; }
+.book { flex: 0 1 28px; min-width: 22px; padding: 6px 0; border: none; border-radius: 3px 3px 0 0; border-top: 4px solid #ffffff55; border-bottom: 8px solid #00000033; color: white; cursor: pointer; overflow: hidden; }
 .book span { display: inline-block; max-height: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; writing-mode: vertical-rl; font: bold 11px "Trebuchet MS", sans-serif; }
 .soon { margin: auto; font: 700 18px/1.2 Caveat, cursive; color: #ffd6e0; }
 .add { align-self: center; margin: 4px 0; padding: 5px 10px; border: none; border-radius: 20px; background: #ffe5ec; color: #800f2f; font-size: 12px; font-weight: bold; cursor: pointer; }
