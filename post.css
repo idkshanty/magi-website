@@ -96,7 +96,7 @@ a {
 
 #name-form label { display: block; margin-bottom: 6px; color: white; font-weight: bold; }
 #name-form div { display: flex; gap: 8px; }
-#name-form[hidden], #to-shop[hidden], #parcel[hidden], #prize[hidden] { display: none; }
+#name-form[hidden], #letter-open[hidden], #to-shop[hidden], #parcel[hidden], #prize[hidden] { display: none; }
 
 #name {
   flex: 1;
@@ -118,7 +118,7 @@ a {
 }
 
 #name-form button { padding: 0 18px; }
-#to-shop { align-self: center; margin-top: auto; background: #c9184a; color: white; font-weight: bold; font-size: 18px; padding: 14px 22px; }
+#to-shop { align-self: center; margin-top: 8px; background: #c9184a; color: white; font-weight: bold; font-size: 18px; padding: 14px 22px; }
 
 /* the wrapped package */
 #parcel {
@@ -156,7 +156,7 @@ a {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: calc(var(--counter) - 62px);
+  bottom: calc(var(--counter) - 12px);
   width: 250px;
   translate: -50% 0;
   animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25);
@@ -214,3 +214,11 @@ body { padding: 68px 10px 10px; }
   font: inherit;
   text-align: left;
 }
+
+#letter-open { align-self: center; margin-top: auto; padding: 11px 22px; font-size: 17px !important; background: #fff8f0 !important; color: #800f2f !important; }
+
+/* his letter, on lined paper */
+#letter { width: min(420px, 100% - 24px); max-height: 85vh; box-sizing: border-box; padding: 46px 22px 22px; border: 3px solid #d9b36c; border-radius: 14px; background: #fffdf6; color: #800f2f; text-align: left; }
+#letter::backdrop { background: rgba(60, 0, 25, 0.65); }
+#letter-text { white-space: pre-wrap; overflow-wrap: break-word; font: 700 22px/32px Caveat, cursive; background: repeating-linear-gradient(transparent 0 31px, #f1d9c0 31px 32px); }
+#letter-close { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border: none; border-radius: 10px; background: #c9184a; color: white; cursor: pointer; }
