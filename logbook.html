@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="gate.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Logbook</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="logbook.css?v=1">
+</head>
+<body>
+  <canvas id="map" aria-label="World map. Tap a country to colour it in."></canvas>
+
+  <header>
+    <a href="MagiHTML.html#home">← Back home</a>
+    <h1>Logbook</h1>
+    <p id="count"></p>
+  </header>
+
+  <div id="name" role="status"></div>
+  <p id="loading">Unfolding the map…</p>
+
+  <div id="zoom">
+    <button id="in" aria-label="Zoom in">+</button>
+    <button id="out" aria-label="Zoom out">−</button>
+    <button id="world" aria-label="Show the whole world">🌍</button>
+  </div>
+
+  <script src="logbook.js?v=1"></script>
+</body>
+</html>
