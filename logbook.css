@@ -19,7 +19,7 @@ h1 { font-family: Pacifico, cursive; font-weight: 400; font-size: 26px; margin-t
 /* the leather cover, with the stacked pages showing round the edge */
 #book {
   position: fixed; left: 6px; right: 6px;
-  top: calc(112px + env(safe-area-inset-top)); bottom: calc(10px + env(safe-area-inset-bottom));
+  top: calc(112px + env(safe-area-inset-top)); bottom: calc(66px + env(safe-area-inset-bottom));
   padding: 9px 9px 13px; border-radius: 16px; background: #7d5f4a;
   border: 2px solid #3f3026; box-shadow: 0 6px 0 #3f3026, 0 14px 24px rgba(0, 0, 0, 0.35);
 }
@@ -56,10 +56,20 @@ h1 { font-family: Pacifico, cursive; font-weight: 400; font-size: 26px; margin-t
 }
 #zoom button:active, header a:active { translate: 0 3px; box-shadow: 0 1px 0 #a99c87; }
 
+footer {
+  position: fixed; left: 4px; right: 4px; bottom: calc(6px + env(safe-area-inset-bottom));
+  text-align: center; color: #f6f0e4; font-size: 12px;
+}
+#legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; padding: 0; list-style: none; }
+#legend li { display: flex; align-items: center; gap: 5px; }
+#legend i { width: 14px; height: 14px; border-radius: 4px; border: 2px solid #f6f0e4; }
+#saved { margin-top: 4px; font-size: 11px; opacity: 0.7; }
+
 /* a phone turned sideways: give the book the whole height */
 @media (max-height: 500px) {
   h1, #count { display: none; }
   header { right: auto; z-index: 1; padding: 0; }
   header a { left: 20px; top: 20px; white-space: nowrap; }
-  #book { top: 8px; }
+  #book { top: 8px; bottom: 28px; }
+  #saved { display: none; }
 }
