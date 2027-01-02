@@ -1,37 +1,65 @@
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-body { background: #efeae0; color: #5d554b; font-family: Fredoka, ui-rounded, "Arial Rounded MT Bold", sans-serif; }
-
-#map { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+body {
+  background: radial-gradient(circle at 50% 30%, #8a7560, #574636);
+  color: #5d554b; font-family: Fredoka, ui-rounded, "Arial Rounded MT Bold", sans-serif;
+}
 
 header {
   position: fixed; top: env(safe-area-inset-top); left: 0; right: 0;
-  padding: 12px; text-align: center; pointer-events: none;
-  text-shadow: 0 0 6px #efeae0, 0 0 6px #efeae0, 0 0 12px #efeae0;
+  padding: 10px 12px; text-align: center; color: #f6f0e4;
 }
 header a {
-  position: absolute; left: 12px; top: 14px; pointer-events: auto;
-  color: inherit; text-decoration: none; font-size: 14px;
-  background: #faf7f0; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87; border-radius: 20px; padding: 8px 12px;
+  position: absolute; left: 10px; top: 12px; color: #5d554b; text-decoration: none; font-size: 14px;
+  background: #faf7f0; border: 2px solid #5f5548; border-radius: 20px; padding: 7px 11px; box-shadow: 0 4px 0 #a99c87;
 }
-h1 { font-family: Pacifico, cursive; font-weight: 400; text-shadow: 0 3px 0 #cfc4af; font-size: 28px; margin-top: 40px; }
-#count { font-size: 14px; font-style: italic; opacity: 0.75; }
+h1 { font-family: Pacifico, cursive; font-weight: 400; font-size: 26px; margin-top: 34px; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
+#count { font-size: 14px; opacity: 0.85; }
+
+/* the leather cover, with the stacked pages showing round the edge */
+#book {
+  position: fixed; left: 6px; right: 6px;
+  top: calc(112px + env(safe-area-inset-top)); bottom: calc(10px + env(safe-area-inset-bottom));
+  padding: 9px 9px 13px; border-radius: 16px; background: #7d5f4a;
+  border: 2px solid #3f3026; box-shadow: 0 6px 0 #3f3026, 0 14px 24px rgba(0, 0, 0, 0.35);
+}
+#pages {
+  position: relative; height: 100%; overflow: hidden; border-radius: 9px; background: #efeae0;
+  border: 2px solid #5f5548;
+  box-shadow: 0 2px 0 #f6f0e4, 0 3px 0 #b7aa95, 0 5px 0 #f6f0e4, 0 6px 0 #b7aa95;
+}
+#map { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+
+/* the fold down the middle, and the curl of each page */
+#spine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(80, 60, 40, 0.16), transparent 7%, transparent 40%,
+    rgba(80, 60, 40, 0.1) 46%, rgba(80, 60, 40, 0.34) 49.8%, rgba(60, 40, 25, 0.5) 50%,
+    rgba(255, 255, 255, 0.35) 51%, rgba(80, 60, 40, 0.08) 55%, transparent 61%,
+    transparent 93%, rgba(80, 60, 40, 0.16));
+}
 
 #name {
-  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0;
-  max-width: 60%; padding: 8px 18px; border-radius: 20px; text-align: center;
-  background: #faf7f0; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87; pointer-events: none;
+  position: absolute; left: 12px; bottom: 16px; max-width: calc(100% - 90px);
+  padding: 8px 18px; border-radius: 20px; pointer-events: none;
+  background: #faf7f0; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87;
   opacity: 0; transition: opacity 0.3s;
 }
 #name.show { opacity: 1; }
-#loading { position: fixed; top: 50%; width: 100%; text-align: center; font-style: italic; }
+#loading { position: absolute; top: 45%; width: 100%; text-align: center; }
 
-#zoom {
-  position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom));
-  display: flex; flex-direction: column; gap: 12px;
-}
+#zoom { position: absolute; right: 10px; bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
 #zoom button {
   width: 42px; height: 42px; border-radius: 50%; font-size: 20px; cursor: pointer;
-  background: #faf7f0; color: inherit; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87;
+  background: #faf7f0; color: #5d554b; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87;
 }
 #zoom button:active, header a:active { translate: 0 3px; box-shadow: 0 1px 0 #a99c87; }
+
+/* a phone turned sideways: give the book the whole height */
+@media (max-height: 500px) {
+  h1, #count { display: none; }
+  header { right: auto; z-index: 1; padding: 0; }
+  header a { left: 20px; top: 20px; white-space: nowrap; }
+  #book { top: 8px; }
+}
