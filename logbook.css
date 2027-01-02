@@ -92,6 +92,12 @@ footer {
   background: transparent; border: 0; border-bottom: 1.5px solid #b7aa95; border-radius: 0; outline: none;
 }
 .box input:focus { border-bottom-color: #5f5548; }
+.box li { position: relative; }
+.box li::after {
+  content: ""; position: absolute; left: 2px; top: 17px; width: 0; height: 2.5px; border-radius: 2px;
+  background: #8c3b3b; rotate: -1.5deg; pointer-events: none;
+}
+.box li.struck::after { width: var(--strike); transition: width 0.7s ease-out; }
 
 .page-two #notes { display: block; }
 .page-two #map, .page-two #zoom, .page-two #name { visibility: hidden; }
