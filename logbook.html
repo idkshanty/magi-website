@@ -7,19 +7,31 @@
   <title>Logbook</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="logbook.css?v=5">
+  <link rel="stylesheet" href="logbook.css?v=7">
 </head>
 <body>
   <header>
     <a href="MagiHTML.html#home">← Back home</a>
     <h1>Logbook</h1>
+    <p id="wish">Please color the country gray that you want to visit with me in 2027</p>
     <p id="count"></p>
   </header>
 
   <main id="book">
     <div id="pages">
       <canvas id="map" aria-label="World map. Tap a country to colour it in."></canvas>
+      <section id="notes" aria-label="Page two">
+        <h2>Best countries you have visited</h2>
+        <div class="two">
+          <div class="box"><h3>Magi</h3><ol data-list="magi-country" aria-label="Magi's country"></ol></div>
+          <div class="box"><h3>Shanty</h3><ol data-list="shanty-country" aria-label="Shanty's country"></ol></div>
+        </div>
+        <h2>Favourite cuisines</h2>
+        <div class="two">
+          <div class="box"><h3>Magi</h3><ol data-list="magi-cuisine" aria-label="Magi's cuisine"></ol></div>
+          <div class="box"><h3>Shanty</h3><ol data-list="shanty-cuisine" aria-label="Shanty's cuisine"></ol></div>
+        </div>
+      </section>
       <div id="spine"></div>
       <p id="loading">Unfolding the map…</p>
       <div id="name" role="status"></div>
@@ -32,14 +44,16 @@
   </main>
 
   <footer>
+    <button id="turn">Next page →</button>
     <ul id="legend">
       <li><i style="background: #7fb49a"></i>Visited together</li>
       <li><i style="background: #d77b7c"></i>Magi's adventures</li>
       <li><i style="background: #a892bd"></i>Shanty's adventures</li>
+      <li><i style="background: #a5a29d"></i>Visit together in 2027</li>
     </ul>
     <p id="saved" role="status"></p>
   </footer>
 
-  <script src="logbook.js?v=6"></script>
+  <script src="logbook.js?v=7"></script>
 </body>
 </html>
