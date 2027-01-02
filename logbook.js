@@ -302,7 +302,53 @@ function keepNotes() {
   } catch {}
 }
 function fillLines() {
-  for (const [key, line] of lines) if (line !== document.activeElement) line.value = notes[key] || "";
+  for (const [key, line] of lines) {
+    if (line === document.activeElement || line.readOnly) continue;
+    line.value = notes[key] || "";
+    if (banned(line.value)) crossOutSoon(key, line);
+  }
+}
+
+// one country can't be written in this book, however it's spelled
+function banned(text) {
+  const plain = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/(.)\1+/g, "$1");
+  return /\bgr(e|ea|ei|ey|ie|i)(c|s|k|z|q)|\b(helas|helen(ic|es)|elada|yunani)|ελλ|ελλάδα/.test(plain);
+}
+
+function forget(key) {
+  delete notes[key];
+  unsentNotes[key] = null;
+  keepNotes();
+}
+
+const crossing = new Map(); // line -> the pause before it gets crossed out
+const pause = time => new Promise(done => setTimeout(done, time));
+function crossOutSoon(key, line) {
+  clearTimeout(crossing.get(line));
+  crossing.set(line, setTimeout(() => crossOut(key, line), 700));
+}
+
+// a pen stroke goes through the word, then it rubs away letter by letter
+async function crossOut(key, line) {
+  if (line.readOnly || !banned(line.value)) return;
+  line.readOnly = true;
+  line.blur();
+  forget(key);
+  const row = line.parentElement;
+  const pen = document.createElement("canvas").getContext("2d");
+  pen.font = getComputedStyle(line).font;
+  const full = Math.min(pen.measureText(line.value).width, line.clientWidth - 8);
+  row.style.setProperty("--strike", `${full + 6}px`);
+  row.classList.add("struck");
+  await pause(1400);
+  while (line.value) {
+    line.value = line.value.slice(0, -1);
+    row.style.setProperty("--strike", `${line.value ? Math.min(pen.measureText(line.value).width + 6, full + 6) : 0}px`);
+    await pause(220);
+  }
+  row.classList.remove("struck");
+  line.readOnly = false;
+  sync();
 }
 
 let typing;
@@ -318,6 +364,11 @@ for (const list of document.querySelectorAll("ol[data-list]")) {
       else delete notes[key];
       unsentNotes[key] = line.value || null;
       keepNotes();
+      clearTimeout(crossing.get(line));
+      if (banned(line.value)) {
+        forget(key); // never saved
+        crossOutSoon(key, line);
+      }
       clearTimeout(typing);
       typing = setTimeout(sync, 800);
     });
