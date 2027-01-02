@@ -34,6 +34,31 @@ function colourOf(id) {
   return COLOURS[n % COLOURS.length];
 }
 
+// a darker shade of a colour, for the side of a raised country
+function shade(hex, amount) {
+  const n = parseInt(hex.slice(1), 16);
+  const part = shift => Math.round(((n >> shift) & 255) * amount);
+  return `rgb(${part(16)}, ${part(8)}, ${part(0)})`;
+}
+
+// a coloured country pops up with a little bounce
+const popped = new Map(); // id -> when it was tapped
+function rise(id) {
+  const t = Math.min(1, (performance.now() - (popped.get(id) || -1000)) / 420);
+  if (t < 1) redraw();
+  else popped.delete(id);
+  return 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2; // overshoots, then settles
+}
+
+// fill a shape moved down the screen by some pixels
+function fillAt(path, pixels, colour) {
+  ctx.save();
+  ctx.translate(0, pixels / scale);
+  ctx.fillStyle = colour;
+  ctx.fill(path);
+  ctx.restore();
+}
+
 function draw() {
   waiting = false;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -42,44 +67,77 @@ function draw() {
   ctx.lineJoin = ctx.lineCap = "round";
 
   const view = [-left / scale, -top_ / scale, (width - left) / scale, (height - top_) / scale];
-  const seen = ({ box }) => box[2] >= view[0] && box[0] <= view[2] && box[3] >= view[1] && box[1] <= view[3];
+  const margin = 20 / scale; // room for the sides and shadow
+  const seen = ({ box }) =>
+    box[2] >= view[0] - margin && box[0] <= view[2] + margin && box[3] >= view[1] - margin && box[1] <= view[3] + margin;
   const shown = countries.filter(seen);
 
-  for (const c of shown) {
-    if (!visited.has(c.id)) continue;
-    const colour = colourOf(c.id);
-    const wash = ctx.createLinearGradient(c.box[0], c.box[1], c.box[2], c.box[3]);
-    wash.addColorStop(0, colour + "b8");
-    wash.addColorStop(0.5, colour);
-    wash.addColorStop(1, colour + "cc");
-    ctx.fillStyle = wash;
-    ctx.fill(c.path);
-    ctx.save();
-    ctx.clip(c.path);
-    ctx.setTransform(ratio, 0, 0, ratio, left * ratio, top_ * ratio); // grain stays fine at any zoom
-    ctx.fillStyle = speckle;
-    ctx.fillRect(-left, -top_, width, height);
-    ctx.restore();
-  }
+  const zoom = scale / minScale;
+  const depth = Math.min(8, 2 + Math.log2(zoom) * 1.1); // how thick the land looks, in pixels
+  const lift = depth * 0.9; // how much higher a coloured country stands
+  const outline = Math.min(2.2, 0.7 + Math.log2(zoom) * 0.28);
 
   // state borders fade in once she is close
-  const closeness = Math.min(1, Math.max(0, (scale / minScale - 3.5) / 2));
-  if (closeness > 0) {
-    if (!statesAsked) loadStates();
-    if (states) {
-      ctx.globalAlpha = closeness * 0.7;
-      ctx.strokeStyle = "#8f877a";
-      ctx.lineWidth = 0.7 / scale;
-      ctx.setLineDash([4 / scale, 3 / scale]);
-      for (const s of states) if (seen(s)) ctx.stroke(s.path);
+  const closeness = Math.min(1, Math.max(0, (zoom - 3.5) / 2));
+  if (closeness > 0 && !statesAsked) loadStates();
+
+  function top(c, colour) {
+    ctx.fillStyle = "#faf7f0";
+    ctx.fill(c.path);
+    if (colour) {
+      const wash = ctx.createLinearGradient(c.box[0], c.box[1], c.box[2], c.box[3]);
+      wash.addColorStop(0, colour + "b8");
+      wash.addColorStop(0.5, colour);
+      wash.addColorStop(1, colour + "cc");
+      ctx.fillStyle = wash;
+      ctx.fill(c.path);
+      ctx.save();
+      ctx.clip(c.path);
+      // a glossy rim along the top edges
+      ctx.translate(0, 3 / scale);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.lineWidth = 5 / scale;
+      ctx.stroke(c.path);
+      ctx.setTransform(ratio, 0, 0, ratio, left * ratio, top_ * ratio); // grain stays fine at any zoom
+      ctx.fillStyle = speckle;
+      ctx.fillRect(-left, -top_, width, height);
+      ctx.restore();
+    }
+    const borders = closeness > 0 && states && states.get(c.id);
+    if (borders) {
+      ctx.globalAlpha = closeness * 0.75;
+      ctx.strokeStyle = "#8a7f6e";
+      ctx.lineWidth = 1 / scale;
+      ctx.setLineDash([1 / scale, 4 / scale]);
+      ctx.stroke(borders.path);
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
     }
+    ctx.strokeStyle = "#5f5548";
+    ctx.lineWidth = outline / scale;
+    ctx.stroke(c.path);
   }
 
-  ctx.strokeStyle = "#776e61";
-  ctx.lineWidth = Math.min(1.3, 0.6 + (scale / minScale) * 0.08) / scale;
-  for (const c of shown) ctx.stroke(c.path);
+  // first the soft shadow on the sea, then the sides, then the tops
+  for (const c of shown) fillAt(c.path, depth * 2, "rgba(95, 80, 60, 0.13)");
+  for (const c of shown) {
+    fillAt(c.path, depth, "#a99c87");
+    fillAt(c.path, depth / 2, "#b9ad99");
+  }
+  const raised = shown.filter(c => visited.has(c.id));
+  for (const c of shown) if (!visited.has(c.id)) top(c);
+
+  raised.sort((a, b) => a.box[3] - b.box[3]); // the nearer ones overlap the farther ones
+  for (const c of raised) {
+    const colour = colourOf(c.id);
+    const up = lift * rise(c.id);
+    const side = shade(colour, 0.68);
+    for (let step = 0; step <= 3; step++) fillAt(c.path, depth - ((depth + up) * step) / 3, side);
+    ctx.save();
+    ctx.translate(0, -up / scale);
+    top(c, colour);
+    ctx.restore();
+  }
 }
 
 function redraw() {
@@ -167,7 +225,11 @@ function countryAt(x, y) {
 function tap(x, y) {
   const country = countryAt(x, y);
   if (!country) return;
-  visited.has(country.id) ? visited.delete(country.id) : visited.add(country.id);
+  if (visited.has(country.id)) visited.delete(country.id);
+  else {
+    visited.add(country.id);
+    popped.set(country.id, performance.now());
+  }
   try {
     localStorage.setItem("logbook", JSON.stringify([...visited]));
   } catch {}
@@ -234,8 +296,8 @@ async function load(file) {
 
 function loadStates() {
   statesAsked = true;
-  load("map-states.json?v=1")
-    .then(list => { states = list; redraw(); })
+  load("map-states.json?v=2")
+    .then(list => { states = new Map(list.map(s => [s.id, s])); redraw(); })
     .catch(() => setTimeout(() => (statesAsked = false), 3000));
 }
 

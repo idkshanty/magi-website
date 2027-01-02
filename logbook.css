@@ -1,6 +1,6 @@
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-body { background: #efeae0; color: #5d554b; font-family: Georgia, serif; }
+body { background: #efeae0; color: #5d554b; font-family: Fredoka, ui-rounded, "Arial Rounded MT Bold", sans-serif; }
 
 #map { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 
@@ -12,15 +12,15 @@ header {
 header a {
   position: absolute; left: 12px; top: 14px; pointer-events: auto;
   color: inherit; text-decoration: none; font-size: 14px;
-  background: #f8f5ee; border: 1px solid #cfc6b6; border-radius: 20px; padding: 8px 12px;
+  background: #faf7f0; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87; border-radius: 20px; padding: 8px 12px;
 }
-h1 { font-family: Pacifico, cursive; font-weight: 400; font-size: 28px; margin-top: 40px; }
+h1 { font-family: Pacifico, cursive; font-weight: 400; text-shadow: 0 3px 0 #cfc4af; font-size: 28px; margin-top: 40px; }
 #count { font-size: 14px; font-style: italic; opacity: 0.75; }
 
 #name {
   position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0;
   max-width: 60%; padding: 8px 18px; border-radius: 20px; text-align: center;
-  background: #f8f5ee; border: 1px solid #cfc6b6; pointer-events: none;
+  background: #faf7f0; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87; pointer-events: none;
   opacity: 0; transition: opacity 0.3s;
 }
 #name.show { opacity: 1; }
@@ -28,9 +28,10 @@ h1 { font-family: Pacifico, cursive; font-weight: 400; font-size: 28px; margin-t
 
 #zoom {
   position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom));
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex; flex-direction: column; gap: 12px;
 }
 #zoom button {
   width: 42px; height: 42px; border-radius: 50%; font-size: 20px; cursor: pointer;
-  background: #f8f5ee; color: inherit; border: 1px solid #cfc6b6;
+  background: #faf7f0; color: inherit; border: 2px solid #5f5548; box-shadow: 0 4px 0 #a99c87;
 }
+#zoom button:active, header a:active { translate: 0 3px; box-shadow: 0 1px 0 #a99c87; }
