@@ -1,10 +1,8 @@
 // the logbook: a world map she can zoom into and colour, countries from far away
 // and states up close. Map data: Natural Earth (public domain).
 
-// To see the same colours on every phone, paste the address of a Firebase
-// Realtime Database here (it ends in .firebaseio.com or .firebasedatabase.app).
-// Left empty, colours are saved on this phone only.
-const SYNC_URL = "";
+// The colours are kept in a Firebase Realtime Database, so every phone sees the same ones.
+const SYNC_URL = "https://logbook-20031-default-rtdb.asia-southeast1.firebasedatabase.app";
 
 const canvas = document.getElementById("map");
 const ctx = canvas.getContext("2d");
