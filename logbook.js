@@ -3,7 +3,7 @@
 const canvas = document.getElementById("map");
 const ctx = canvas.getContext("2d");
 const COLOURS = ["#c9ab9a", "#a9b59d", "#bfa5a8", "#a3b1bb", "#cdb98d", "#b6adbd", "#9db5ae", "#c7a98b"];
-const WORLD = { x: 0, y: 4000, w: 100000, h: 57000 }; // the inhabited part of the map
+const WORLD = { x: 0, y: 800, w: 100000, h: 50700 }; // the inhabited part of the map
 
 let countries = [];
 let states = null; // fetched the first time she zooms in
@@ -16,6 +16,7 @@ try {
 let width = 0, height = 0, ratio = 1;
 let scale = 1, left = 0, top_ = 0; // screen = map * scale + offset
 let minScale = 1, maxScale = 1;
+let baseScale = 1; // the scale at which the whole width of the world would fit
 let waiting = false;
 
 // a speckle of paper grain, so the colours look washed on
@@ -72,13 +73,13 @@ function draw() {
     box[2] >= view[0] - margin && box[0] <= view[2] + margin && box[3] >= view[1] - margin && box[1] <= view[3] + margin;
   const shown = countries.filter(seen);
 
-  const zoom = scale / minScale;
+  const zoom = scale / baseScale;
   const depth = Math.min(8, 2 + Math.log2(zoom) * 1.1); // how thick the land looks, in pixels
   const lift = depth * 0.9; // how much higher a coloured country stands
   const outline = Math.min(2.2, 0.7 + Math.log2(zoom) * 0.28);
 
   // state borders fade in once she is close
-  const closeness = Math.min(1, Math.max(0, (zoom - 3.5) / 2));
+  const closeness = Math.min(1, Math.max(0, (zoom - 5) / 2));
   if (closeness > 0 && !statesAsked) loadStates();
 
   function top(c, colour) {
@@ -147,11 +148,9 @@ function redraw() {
 
 function clamp() {
   scale = Math.min(maxScale, Math.max(minScale, scale));
-  const keep = (offset, size, start, length) => {
-    const drawn = length * scale;
-    if (drawn <= size) return (size - drawn) / 2 - start * scale; // small enough: centre it
-    return Math.min(size / 2 - start * scale, Math.max(size / 2 - (start + length) * scale, offset));
-  };
+  // the map always covers both pages, so she can't drag past its edge
+  const keep = (offset, size, start, length) =>
+    Math.min(-start * scale, Math.max(size - (start + length) * scale, offset));
   left = keep(left, width, WORLD.x, WORLD.w);
   top_ = keep(top_, height, WORLD.y, WORLD.h);
 }
@@ -165,17 +164,11 @@ function zoomAt(x, y, factor) {
   redraw();
 }
 
+// as far out as the book goes, between Italy and Malaysia on an upright phone
 function showWorld() {
   scale = minScale;
-  clamp();
-  redraw();
-}
-
-// open a little closer than the whole world on a phone, between Italy and Malaysia
-function showStart() {
-  scale = Math.max(minScale, Math.min(minScale * 2.2, height / WORLD.h));
   left = width / 2 - ((55 + 180) / 360) * WORLD.w * scale;
-  top_ = height / 2 - (WORLD.y + WORLD.h / 2) * scale;
+  top_ = -WORLD.y * scale;
   clamp();
   redraw();
 }
@@ -186,9 +179,10 @@ function resize() {
   height = canvas.clientHeight;
   canvas.width = width * ratio;
   canvas.height = height * ratio;
-  minScale = Math.min(width / WORLD.w, height / WORLD.h);
-  maxScale = minScale * 500; // close enough to tap Singapore
-  showStart();
+  baseScale = width / WORLD.w;
+  minScale = Math.max(width / WORLD.w, height / WORLD.h); // fill the pages
+  maxScale = baseScale * 500; // close enough to tap Singapore
+  showWorld();
 }
 
 function countText() {
@@ -239,6 +233,10 @@ function tap(x, y) {
 }
 
 // one finger drags, two fingers pinch, a still touch is a tap
+const onPage = e => {
+  const page = canvas.getBoundingClientRect();
+  return { x: e.clientX - page.left, y: e.clientY - page.top };
+};
 const fingers = new Map();
 let travelled = 0, pinched = false;
 
@@ -250,16 +248,16 @@ const spread = () => {
 canvas.addEventListener("pointerdown", e => {
   if (!fingers.size) (travelled = 0), (pinched = false);
   canvas.setPointerCapture(e.pointerId);
-  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  fingers.set(e.pointerId, onPage(e));
 });
 
 canvas.addEventListener("pointermove", e => {
   const finger = fingers.get(e.pointerId);
   if (!finger) return;
   const before = fingers.size > 1 ? spread() : { ...finger };
-  travelled += Math.hypot(e.clientX - finger.x, e.clientY - finger.y);
-  finger.x = e.clientX;
-  finger.y = e.clientY;
+  const now = onPage(e);
+  travelled += Math.hypot(now.x - finger.x, now.y - finger.y);
+  Object.assign(finger, now);
   const after = fingers.size > 1 ? spread() : finger;
   left += after.x - before.x;
   top_ += after.y - before.y;
@@ -273,12 +271,16 @@ canvas.addEventListener("pointermove", e => {
 });
 
 canvas.addEventListener("pointerup", e => {
-  if (fingers.delete(e.pointerId) && !fingers.size && !pinched && travelled < 10) tap(e.clientX, e.clientY);
+  if (fingers.delete(e.pointerId) && !fingers.size && !pinched && travelled < 10) {
+    const { x, y } = onPage(e);
+    tap(x, y);
+  }
 });
 canvas.addEventListener("pointercancel", e => fingers.delete(e.pointerId));
 canvas.addEventListener("wheel", e => {
   e.preventDefault();
-  zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.002));
+  const { x, y } = onPage(e);
+  zoomAt(x, y, Math.exp(-e.deltaY * 0.002));
 }, { passive: false });
 
 document.getElementById("in").addEventListener("click", () => zoomAt(width / 2, height / 2, 2));
@@ -296,14 +298,14 @@ async function load(file) {
 
 function loadStates() {
   statesAsked = true;
-  load("map-states.json?v=2")
+  load("map-states.json?v=3")
     .then(list => { states = new Map(list.map(s => [s.id, s])); redraw(); })
     .catch(() => setTimeout(() => (statesAsked = false), 3000));
 }
 
 countText();
 resize();
-load("map-countries.json?v=1")
+load("map-countries.json?v=2")
   .then(list => {
     countries = list;
     document.getElementById("loading").remove();
