@@ -6,12 +6,13 @@ const SYNC_URL = "https://logbook-20031-default-rtdb.asia-southeast1.firebasedat
 
 const canvas = document.getElementById("map");
 const ctx = canvas.getContext("2d");
-// one tap, two taps, three taps; a fourth tap clears
+// one to four taps; a fifth tap clears
 const MARKS = [
   null,
   { name: "Visited together", colour: "#7fb49a" }, // jade
   { name: "Magi's adventures", colour: "#d77b7c" }, // the pink of her lips
   { name: "Shanty's adventures", colour: "#a892bd" }, // purple
+  { name: "Visit together in 2027", colour: "#a5a29d" }, // gray
 ];
 const WORLD = { x: 0, y: 800, w: 100000, h: 50700 }; // the inhabited part of the map
 
@@ -218,6 +219,7 @@ function showWorld() {
 }
 
 function resize() {
+  if (document.body.classList.contains("page-two")) return;
   ratio = Math.min(window.devicePixelRatio || 1, 2);
   width = canvas.clientWidth;
   height = canvas.clientHeight;
@@ -289,34 +291,95 @@ function tap(x, y) {
   sync();
 }
 
-// send what's new, then fetch what the other phone has coloured
+// page two: what each of them likes best, written on the lines
+let notes = read("logbookNotes", {}); // { "magi-country-0": "Italy" }
+let unsentNotes = read("logbookUnsentNotes", {});
+const lines = new Map();
+function keepNotes() {
+  try {
+    localStorage.setItem("logbookNotes", JSON.stringify(notes));
+    localStorage.setItem("logbookUnsentNotes", JSON.stringify(unsentNotes));
+  } catch {}
+}
+function fillLines() {
+  for (const [key, line] of lines) if (line !== document.activeElement) line.value = notes[key] || "";
+}
+
+let typing;
+for (const list of document.querySelectorAll("ol[data-list]")) {
+  for (let i = 0; i < 5; i++) {
+    const key = `${list.dataset.list}-${i}`;
+    const line = document.createElement("input");
+    line.maxLength = 40;
+    line.autocomplete = "off";
+    line.setAttribute("aria-label", `${list.getAttribute("aria-label")} ${i + 1}`);
+    line.addEventListener("input", () => {
+      if (line.value) notes[key] = line.value;
+      else delete notes[key];
+      unsentNotes[key] = line.value || null;
+      keepNotes();
+      clearTimeout(typing);
+      typing = setTimeout(sync, 800);
+    });
+    lines.set(key, line);
+    list.appendChild(document.createElement("li")).appendChild(line);
+  }
+}
+fillLines();
+
+document.getElementById("turn").addEventListener("click", e => {
+  const open = document.body.classList.toggle("page-two");
+  e.currentTarget.textContent = open ? "← Map" : "Next page →";
+  if (!open) resize();
+  sync();
+});
+
+// send what's new, then fetch what the other phone has. Returns what is online now.
+async function trade(path, pending, valid) {
+  const address = `${SYNC_URL.replace(/\/$/, "")}/${path}.json`;
+  const sending = { ...pending };
+  let refused = false;
+  if (Object.keys(sending).length) {
+    const sent = await fetch(address, { method: "PATCH", body: JSON.stringify(sending) });
+    if (sent.ok) {
+      for (const id in sending) if (pending[id] === sending[id]) delete pending[id];
+    } else refused = true; // still show what the other phone has
+  }
+  const response = await fetch(address, { cache: "no-store" });
+  if (!response.ok) throw new Error(response.status);
+  const online = (await response.json()) || {};
+  for (const id in online) if (!valid(online[id])) delete online[id];
+  for (const id in pending) pending[id] ? (online[id] = pending[id]) : delete online[id];
+  return { online, refused };
+}
+
 let syncing = false, again = false;
 async function sync() {
   const note = document.getElementById("saved");
   if (!SYNC_URL) return (note.textContent = "Saved on this phone only");
   if (syncing) return (again = true);
   syncing = true;
+  let refused = false;
   try {
-    const address = `${SYNC_URL.replace(/\/$/, "")}/logbook.json`;
-    const sending = { ...unsent };
-    if (Object.keys(sending).length) {
-      const sent = await fetch(address, { method: "PATCH", body: JSON.stringify(sending) });
-      if (!sent.ok) throw new Error(sent.status);
-      for (const id in sending) if (unsent[id] === sending[id]) delete unsent[id];
-    }
-    const response = await fetch(address, { cache: "no-store" });
-    if (!response.ok) throw new Error(response.status);
-    const online = (await response.json()) || {};
-    for (const id in online) if (!MARKS[online[id]]) delete online[id];
-    for (const id in unsent) unsent[id] ? (online[id] = unsent[id]) : delete online[id]; // tapped just now
-    marks = online;
+    const map = await trade("logbook", unsent, value => Boolean(MARKS[value]));
+    marks = map.online;
     keep();
     countText();
     redraw();
-    note.textContent = "Saved for both of you";
+    refused = map.refused;
   } catch {
-    note.textContent = "Not saved online yet, will try again";
+    refused = true;
   }
+  try {
+    const page = await trade("favourites", unsentNotes, value => typeof value === "string");
+    notes = page.online;
+    keepNotes();
+    fillLines();
+    refused = refused || page.refused;
+  } catch {
+    refused = true;
+  }
+  note.textContent = refused ? "Not saved online yet, will try again" : "Saved for both of you";
   syncing = false;
   if (again) (again = false), sync();
 }
