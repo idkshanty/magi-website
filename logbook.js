@@ -298,14 +298,14 @@ async function load(file) {
 
 function loadStates() {
   statesAsked = true;
-  load("map-states.json?v=2")
+  load("map-states.json?v=3")
     .then(list => { states = new Map(list.map(s => [s.id, s])); redraw(); })
     .catch(() => setTimeout(() => (statesAsked = false), 3000));
 }
 
 countText();
 resize();
-load("map-countries.json?v=1")
+load("map-countries.json?v=2")
   .then(list => {
     countries = list;
     document.getElementById("loading").remove();
