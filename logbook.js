@@ -1,17 +1,46 @@
-// the logbook: a world map she can zoom into and colour, one country at a time.
-// Map data: Natural Earth (public domain).
+// the logbook: a world map she can zoom into and colour, countries from far away
+// and states up close. Map data: Natural Earth (public domain).
+
+// The colours are kept in a Firebase Realtime Database, so every phone sees the same ones.
+const SYNC_URL = "https://logbook-20031-default-rtdb.asia-southeast1.firebasedatabase.app";
+
 const canvas = document.getElementById("map");
 const ctx = canvas.getContext("2d");
-const COLOURS = ["#c9ab9a", "#a9b59d", "#bfa5a8", "#a3b1bb", "#cdb98d", "#b6adbd", "#9db5ae", "#c7a98b"];
+// one tap, two taps, three taps; a fourth tap clears
+const MARKS = [
+  null,
+  { name: "Visited together", colour: "#7fb49a" }, // jade
+  { name: "Magi's adventures", colour: "#d77b7c" }, // the pink of her lips
+  { name: "Shanty's adventures", colour: "#a892bd" }, // purple
+];
 const WORLD = { x: 0, y: 800, w: 100000, h: 50700 }; // the inhabited part of the map
 
 let countries = [];
 let states = null; // fetched the first time she zooms in
 let statesAsked = false;
-let visited = new Set();
-try {
-  visited = new Set(JSON.parse(localStorage.getItem("logbook")) || []);
-} catch {}
+
+// what has been coloured: { "ITA": 1, "ITA-5260": 2 }, and what isn't online yet
+const read = (key, fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
+  }
+};
+let marks = read("logbookMarks", null);
+let unsent = read("logbookUnsent", {});
+if (!marks) {
+  // countries coloured before there were three colours count as visited together
+  marks = Object.fromEntries(read("logbook", []).map(id => [id, 1]));
+  unsent = { ...marks };
+}
+function keep() {
+  try {
+    localStorage.setItem("logbookMarks", JSON.stringify(marks));
+    localStorage.setItem("logbookUnsent", JSON.stringify(unsent));
+  } catch {}
+}
+keep();
 
 let width = 0, height = 0, ratio = 1;
 let scale = 1, left = 0, top_ = 0; // screen = map * scale + offset
@@ -29,12 +58,6 @@ for (let i = 0; i < 1400; i++) {
 }
 const speckle = ctx.createPattern(grain, "repeat");
 
-function colourOf(id) {
-  let n = 0;
-  for (const letter of id) n = n * 31 + letter.charCodeAt(0);
-  return COLOURS[n % COLOURS.length];
-}
-
 // a darker shade of a colour, for the side of a raised country
 function shade(hex, amount) {
   const n = parseInt(hex.slice(1), 16);
@@ -49,6 +72,36 @@ function rise(id) {
   if (t < 1) redraw();
   else popped.delete(id);
   return 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2; // overshoots, then settles
+}
+
+// 0 while a country is seen from far away, 1 once she has zoomed into it.
+// Its colour fades out on the way and its states take over.
+function closeUp(c) {
+  const states_ = states && states[c.id];
+  if (!states_ || c.size * scale < 110) return 0;
+  return Math.min(1, Math.max(0, (scale / baseScale - 6) / 1.5));
+}
+
+// a colour with a little paper grain, washed over a shape
+function washOver({ path, box }, colour, strength) {
+  ctx.save();
+  ctx.globalAlpha = strength;
+  const wash = ctx.createLinearGradient(box[0], box[1], box[2], box[3]);
+  wash.addColorStop(0, colour + "c4");
+  wash.addColorStop(0.5, colour);
+  wash.addColorStop(1, colour + "d8");
+  ctx.fillStyle = wash;
+  ctx.fill(path);
+  ctx.clip(path);
+  // a glossy rim along the top edges
+  ctx.translate(0, 3 / scale);
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+  ctx.lineWidth = 5 / scale;
+  ctx.stroke(path);
+  ctx.setTransform(ratio, 0, 0, ratio, left * ratio, top_ * ratio); // grain stays fine at any zoom
+  ctx.fillStyle = speckle;
+  ctx.fillRect(-left, -top_, width, height);
+  ctx.restore();
 }
 
 // fill a shape moved down the screen by some pixels
@@ -82,35 +135,26 @@ function draw() {
   const closeness = Math.min(1, Math.max(0, (zoom - 5) / 2));
   if (closeness > 0 && !statesAsked) loadStates();
 
-  function top(c, colour) {
+  function top(c) {
     ctx.fillStyle = "#faf7f0";
     ctx.fill(c.path);
-    if (colour) {
-      const wash = ctx.createLinearGradient(c.box[0], c.box[1], c.box[2], c.box[3]);
-      wash.addColorStop(0, colour + "b8");
-      wash.addColorStop(0.5, colour);
-      wash.addColorStop(1, colour + "cc");
-      ctx.fillStyle = wash;
-      ctx.fill(c.path);
+    const near = closeUp(c);
+    const own = states && states[c.id];
+    if (near > 0) {
       ctx.save();
       ctx.clip(c.path);
-      // a glossy rim along the top edges
-      ctx.translate(0, 3 / scale);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
-      ctx.lineWidth = 5 / scale;
-      ctx.stroke(c.path);
-      ctx.setTransform(ratio, 0, 0, ratio, left * ratio, top_ * ratio); // grain stays fine at any zoom
-      ctx.fillStyle = speckle;
-      ctx.fillRect(-left, -top_, width, height);
+      for (const s of own.areas) {
+        if (marks[s.id] && seen(s)) washOver(s, MARKS[marks[s.id]].colour, near * Math.min(1, Math.max(0, rise(s.id))));
+      }
       ctx.restore();
     }
-    const borders = closeness > 0 && states && states.get(c.id);
-    if (borders) {
+    if (marks[c.id] && near < 1) washOver(c, MARKS[marks[c.id]].colour, 1 - near);
+    if (closeness > 0 && own) {
       ctx.globalAlpha = closeness * 0.75;
       ctx.strokeStyle = "#8a7f6e";
       ctx.lineWidth = 1 / scale;
       ctx.setLineDash([1 / scale, 4 / scale]);
-      ctx.stroke(borders.path);
+      ctx.stroke(own.path);
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
     }
@@ -125,18 +169,18 @@ function draw() {
     fillAt(c.path, depth, "#a99c87");
     fillAt(c.path, depth / 2, "#b9ad99");
   }
-  const raised = shown.filter(c => visited.has(c.id));
-  for (const c of shown) if (!visited.has(c.id)) top(c);
+  // coloured countries stand higher, and settle flat as she zooms into them
+  const raised = shown.filter(c => marks[c.id] && closeUp(c) < 1);
+  for (const c of shown) if (!raised.includes(c)) top(c);
 
   raised.sort((a, b) => a.box[3] - b.box[3]); // the nearer ones overlap the farther ones
   for (const c of raised) {
-    const colour = colourOf(c.id);
-    const up = lift * rise(c.id);
-    const side = shade(colour, 0.68);
+    const up = lift * Math.min(rise(c.id), 1.2) * (1 - closeUp(c));
+    const side = shade(MARKS[marks[c.id]].colour, 0.68);
     for (let step = 0; step <= 3; step++) fillAt(c.path, depth - ((depth + up) * step) / 3, side);
     ctx.save();
     ctx.translate(0, -up / scale);
-    top(c, colour);
+    top(c);
     ctx.restore();
   }
 }
@@ -186,9 +230,13 @@ function resize() {
 }
 
 function countText() {
-  const n = visited.size;
-  document.getElementById("count").textContent =
-    n === 0 ? "Tap a country to colour it in" : `${n} ${n === 1 ? "country" : "countries"} coloured in`;
+  const keys = Object.keys(marks);
+  const inStates = keys.filter(k => k.includes("-") && /\d|X/.test(k.split("-")[1])).length;
+  const inCountries = keys.length - inStates;
+  const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+  document.getElementById("count").textContent = keys.length
+    ? `${many(inCountries, "country", "countries")} · ${many(inStates, "state", "states")}`
+    : "Tap to colour, zoom in for states";
 }
 
 let nameTimer;
@@ -197,7 +245,7 @@ function showName(text) {
   label.textContent = text;
   label.classList.add("show");
   clearTimeout(nameTimer);
-  nameTimer = setTimeout(() => label.classList.remove("show"), 2000);
+  nameTimer = setTimeout(() => label.classList.remove("show"), 2200);
 }
 
 function countryAt(x, y) {
@@ -216,21 +264,65 @@ function countryAt(x, y) {
   return best;
 }
 
-function tap(x, y) {
+// the country under her finger, or the state if she has zoomed into it
+function placeAt(x, y) {
   const country = countryAt(x, y);
-  if (!country) return;
-  if (visited.has(country.id)) visited.delete(country.id);
-  else {
-    visited.add(country.id);
-    popped.set(country.id, performance.now());
-  }
-  try {
-    localStorage.setItem("logbook", JSON.stringify([...visited]));
-  } catch {}
-  showName(country.name);
+  if (!country || closeUp(country) < 0.5) return country;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const mx = (x - left) / scale, my = (y - top_) / scale;
+  const state = states[country.id].areas.find(s => ctx.isPointInPath(s.path, mx, my));
+  return state && { id: state.id, name: [state.name, country.name].filter(Boolean).join(", ") };
+}
+
+function tap(x, y) {
+  const place = placeAt(x, y);
+  if (!place) return;
+  const next = ((marks[place.id] || 0) + 1) % MARKS.length;
+  if (next) marks[place.id] = next;
+  else delete marks[place.id];
+  unsent[place.id] = next || null;
+  keep();
+  popped.set(place.id, performance.now());
+  showName(next ? `${place.name} · ${MARKS[next].name}` : `${place.name} · cleared`);
   countText();
   redraw();
+  sync();
 }
+
+// send what's new, then fetch what the other phone has coloured
+let syncing = false, again = false;
+async function sync() {
+  const note = document.getElementById("saved");
+  if (!SYNC_URL) return (note.textContent = "Saved on this phone only");
+  if (syncing) return (again = true);
+  syncing = true;
+  try {
+    const address = `${SYNC_URL.replace(/\/$/, "")}/logbook.json`;
+    const sending = { ...unsent };
+    if (Object.keys(sending).length) {
+      const sent = await fetch(address, { method: "PATCH", body: JSON.stringify(sending) });
+      if (!sent.ok) throw new Error(sent.status);
+      for (const id in sending) if (unsent[id] === sending[id]) delete unsent[id];
+    }
+    const response = await fetch(address, { cache: "no-store" });
+    if (!response.ok) throw new Error(response.status);
+    const online = (await response.json()) || {};
+    for (const id in online) if (!MARKS[online[id]]) delete online[id];
+    for (const id in unsent) unsent[id] ? (online[id] = unsent[id]) : delete online[id]; // tapped just now
+    marks = online;
+    keep();
+    countText();
+    redraw();
+    note.textContent = "Saved for both of you";
+  } catch {
+    note.textContent = "Not saved online yet, will try again";
+  }
+  syncing = false;
+  if (again) (again = false), sync();
+}
+setInterval(() => document.hidden || sync(), 15000);
+document.addEventListener("visibilitychange", () => document.hidden || sync());
+window.addEventListener("online", sync);
 
 // one finger drags, two fingers pinch, a still touch is a tap
 const onPage = e => {
@@ -291,22 +383,29 @@ window.addEventListener("resize", resize);
 async function load(file) {
   const response = await fetch(file);
   if (!response.ok) throw new Error(file);
-  const list = await response.json();
-  for (const item of list) item.path = new Path2D(item.d);
-  return list;
+  return response.json();
 }
 
 function loadStates() {
   statesAsked = true;
-  load("map-states.json?v=3")
-    .then(list => { states = new Map(list.map(s => [s.id, s])); redraw(); })
+  load("map-states.json?v=4")
+    .then(all => {
+      for (const country of Object.values(all)) {
+        country.path = new Path2D(country.lines);
+        for (const area of country.areas) area.path = new Path2D(area.d);
+      }
+      states = all;
+      redraw();
+    })
     .catch(() => setTimeout(() => (statesAsked = false), 3000));
 }
 
 countText();
 resize();
-load("map-countries.json?v=2")
+sync();
+load("map-countries.json?v=3")
   .then(list => {
+    for (const c of list) c.path = new Path2D(c.d);
     countries = list;
     document.getElementById("loading").remove();
     redraw();
