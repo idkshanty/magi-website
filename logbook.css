@@ -18,7 +18,9 @@ h1 { font-family: Pacifico, cursive; font-weight: 400; font-size: 26px; margin-t
 
 /* the leather cover, with the stacked pages showing round the edge */
 #book {
-  position: fixed; left: 6px; right: 6px;
+  position: fixed; left: 12px; right: 12px;
+  /* upright phones: a roughly square spread set back on the desk, so more of the world fits */
+  height: min(calc(100vw + 10px), calc(100% - 184px)); margin: auto 0;
   top: calc(112px + env(safe-area-inset-top)); bottom: calc(66px + env(safe-area-inset-bottom));
   padding: 9px 9px 13px; border-radius: 16px; background: #7d5f4a;
   border: 2px solid #3f3026; box-shadow: 0 6px 0 #3f3026, 0 14px 24px rgba(0, 0, 0, 0.35);
@@ -70,6 +72,6 @@ footer {
   h1, #count { display: none; }
   header { right: auto; z-index: 1; padding: 0; }
   header a { left: 20px; top: 20px; white-space: nowrap; }
-  #book { top: 8px; bottom: 28px; }
+  #book { top: 8px; bottom: 28px; height: auto; }
   #saved { display: none; }
 }

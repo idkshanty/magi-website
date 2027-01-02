@@ -79,7 +79,7 @@ function rise(id) {
 function closeUp(c) {
   const states_ = states && states[c.id];
   if (!states_ || c.size * scale < 110) return 0;
-  return Math.min(1, Math.max(0, (scale / baseScale - 6) / 1.5));
+  return Math.min(1, Math.max(0, (scale / baseScale - 9) / 1.5));
 }
 
 // a colour with a little paper grain, washed over a shape
@@ -132,7 +132,7 @@ function draw() {
   const outline = Math.min(2.2, 0.7 + Math.log2(zoom) * 0.28);
 
   // state borders fade in once she is close
-  const closeness = Math.min(1, Math.max(0, (zoom - 5) / 2));
+  const closeness = Math.min(1, Math.max(0, (zoom - 8) / 2));
   if (closeness > 0 && !statesAsked) loadStates();
 
   function top(c) {
