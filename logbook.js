@@ -78,7 +78,7 @@ function rise(id) {
 // Its colour fades out on the way and its states take over.
 function closeUp(c) {
   const states_ = states && states[c.id];
-  if (!states_ || c.size * scale < 160) return 0;
+  if (!states_ || c.size * scale < 110) return 0;
   return Math.min(1, Math.max(0, (scale / baseScale - 9) / 1.5));
 }
 
