@@ -83,6 +83,9 @@ footer {
 .two { display: grid; grid-template-columns: 1fr 1fr; }
 .box { min-width: 0; padding: 0 14px 8px; }
 .box h3 { font-weight: 500; font-size: 24px; text-decoration: underline; }
+/* each name in their own map colour, a shade darker so it reads well */
+.box:first-child h3 { color: #b4575a; }
+.box:last-child h3 { color: #76599a; }
 .box ol { padding-left: 18px; text-align: left; font-size: 19px; }
 .box input {
   width: 100%; height: 31px; padding: 0 4px; font-size: 21px; color: inherit;
